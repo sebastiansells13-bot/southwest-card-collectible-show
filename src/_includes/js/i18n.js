@@ -33,6 +33,7 @@
   const DATE_FORMATS = {
     long: { weekday: "long", month: "long", day: "numeric", year: "numeric" },
     longNoYear: { weekday: "long", month: "long", day: "numeric" },
+    weekdayShort: { weekday: "short" },
     readable: { day: "2-digit", month: "short", year: "numeric" },
     month: { month: "short" },
   };

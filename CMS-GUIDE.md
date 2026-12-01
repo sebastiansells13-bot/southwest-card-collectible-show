@@ -22,7 +22,10 @@ You can update the Southwest Card & Collectible Show website yourself — no cod
   as long as Hours looks like "10 AM – 5 PM". Don't know the hours yet? Leave Hours
   blank: the site shows "Hours TBA" and calendar invites are all-day until you fill it in.
   For a show that runs more than one day, set **Last Day** to the final day; the hours
-  then apply to each day.
+  then apply to each day. If the last day has different hours, put them in **Last Day
+  Hours** and the site lists each day separately (and calendars get one entry per day).
+  Hours means general entry; if VIP gets in early, put that in **VIP Early Entry** (and
+  **Last Day VIP Early Entry** if it differs), e.g. "10 AM – 11 AM".
 - **News** — announcements and recaps (basically your Instagram posts). Each one has a
   title, short summary, date, image and text.
 - **Home Page** — the intro paragraph, the three perks, the table-by-table breakdown and

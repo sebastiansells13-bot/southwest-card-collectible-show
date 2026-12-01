@@ -45,7 +45,11 @@ the site diverges from the template.
   (`isAccessibleForFree`, offer price) all follow it. Optional `endDate` makes a
   multi-day show (it stays upcoming through its last day; dates render via
   `macros/event-when.njk`). A blank `time` shows "Hours TBA", skips the countdown and
-  makes the .ics/Google entries all-day.
+  makes the .ics/Google entries all-day. `time` is general-entry hours; optional
+  `endTime` is the last day's hours when they differ, and `vipTime`/`endVipTime` add a
+  "VIP early entry" line. `eventTimes(date, time, endDate, endTime)` returns `days`
+  (each day's start/end), which gives a multi-day show one .ics VEVENT and one Google
+  link per day, and lets the countdown skip the night between days.
 - **Flyers & maps**: events take `promos` (`image`, `alt`, `altEs`) for giveaway flyers,
   vendor maps and other pre-show graphics, shown in a "Flyers & maps" section with the
   same gallery component and lightbox.
