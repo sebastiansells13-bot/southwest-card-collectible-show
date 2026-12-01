@@ -16,7 +16,10 @@ the site diverges from the template.
   flyers. Fonts are Anton (headings), Bangers (the "Free Entry!" script) and Inter
   (body), self-hosted. Every colour lives in `src/_includes/css/variables.scss`
   (the pre-winter neon-orange palette is in git history if the client goes back).
-  The old round logo `img/brand/logo.jpg` and the favicons are still orange.
+  Icons are cut from the logo: `favicon-32.png` (the mountain mark) and
+  `apple-touch-icon.png` (the full logo on navy). Pages without their own flyer or
+  image share `img/brand/social-preview.jpg` (1200×630, `metadata.defaultImage`);
+  show pages and news posts keep their flyer as the link preview.
 - **Hosting**: GitHub Pages at the custom domain https://swccshows.com, behind the
   Cloudflare proxy (registered and DNS on Cloudflare: apex A/AAAA records to GitHub
   Pages and a `www` CNAME to `sebastiansells13-bot.github.io`, all proxied).
