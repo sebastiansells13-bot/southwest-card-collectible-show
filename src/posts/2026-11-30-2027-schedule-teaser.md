@@ -11,6 +11,7 @@ bodyEs: |
   <p>El próximo año tendremos <strong>cuatro shows grandes</strong>, todos en el Las Cruces Convention Center. ¡Aparta las fechas en cuanto las anunciemos!</p>
   <p>La información para vendedores y los detalles de las mesas llegarán muy pronto.</p>
   <p><a href="https://www.instagram.com/southwestcardcollectibleshows/">Síguenos en Instagram</a> para ver las fechas primero.</p>
+  <p><strong>Actualización:</strong> ¡ya salieron las fechas! Míralas en <a href="/news/2027-schedule/">nuestro calendario 2027</a>.</p>
 ---
 Be on the lookout! 👀 Our **2027 schedule** drops **Monday, November 30 at 5 PM**.
 
@@ -19,3 +20,5 @@ Next year brings **four major shows**, all at the Las Cruces Convention Center. 
 Vendor info and table details are coming soon.
 
 [Follow us on Instagram](https://www.instagram.com/southwestcardcollectibleshows/) to see the dates first.
+
+**Update:** the dates are out! See [our 2027 schedule](/news/2027-schedule/).
