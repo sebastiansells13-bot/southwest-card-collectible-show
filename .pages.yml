@@ -149,10 +149,17 @@ content:
         options:
           format: yyyy-MM-dd
           time: false
+      - name: endDate
+        label: Last Day (multi-day shows)
+        type: date
+        description: Only for a show that runs more than one day, e.g. the second day of a weekend show. Leave blank for a one-day show.
+        options:
+          format: yyyy-MM-dd
+          time: false
       - name: time
         label: Hours
         type: string
-        description: e.g. 10 AM – 5 PM
+        description: e.g. 10 AM – 5 PM. Leave blank until the hours are announced; the site shows "Hours TBA".
       - name: venue
         label: Venue
         type: string

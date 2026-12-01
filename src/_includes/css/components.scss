@@ -409,9 +409,12 @@
     text-shadow: $glow;
     font-size: clamp(1.4rem, 5.5vw, 2.3rem);
     margin-top: 0.6rem !important;
+
+    // A two-day range wraps between the days, not inside one
+    time { white-space: nowrap; }
   }
 
-  &__time span {
+  &__time > span {
     display: inline-block;
     margin-top: 0.6rem;
     font-family: $font-heading;

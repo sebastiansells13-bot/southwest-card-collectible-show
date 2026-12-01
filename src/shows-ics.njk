@@ -8,7 +8,7 @@ eleventyExcludeFromCollections: true
 ---
 {#- One calendar file per show, for the "Add to calendar" buttons. Times come
     from the CMS "Hours" field via the same eventTimes filter the JSON-LD uses. -#}
-{%- set times = show.date | eventTimes(show.data.time) -%}
+{%- set times = show.date | eventTimes(show.data.time, show.data.endDate) -%}
 {%- set url = metadata.url + show.url -%}
 {%- set entryText = ("Entry $" + show.data.entryPrice + ((" (" + show.data.entryNote + ")") if show.data.entryNote else "") + ". ") if show.data.entryPrice else "Free entry. " -%}
 BEGIN:VCALENDAR
@@ -18,9 +18,11 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:{{ show.date | htmlDateString }}-{{ show.fileSlug }}@swccshows.com
-DTSTAMP:{{ times.start | utcStamp }}
+{% if times.allDay %}DTSTAMP:{{ times.start | icsDate }}T000000Z
+DTSTART;VALUE=DATE:{{ times.start | icsDate }}
+DTEND;VALUE=DATE:{{ times.end | icsEndDate }}{% else %}DTSTAMP:{{ times.start | utcStamp }}
 DTSTART:{{ times.start | utcStamp }}
-DTEND:{{ times.end | utcStamp }}
+DTEND:{{ times.end | utcStamp }}{% endif %}
 SUMMARY:{{ show.data.title | icsText | safe }}
 LOCATION:{{ (show.data.venue + ", " + show.data.address) | icsText | safe }}
 DESCRIPTION:{{ (entryText + url) | icsText | safe }}

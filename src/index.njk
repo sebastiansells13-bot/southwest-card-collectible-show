@@ -3,6 +3,7 @@ layout: layouts/page.njk
 title: Home
 ---
 {% from "macros/bilingual.njk" import bilingual %}
+{% from "macros/event-when.njk" import eventDates, eventHours %}
 {% set next = collections.events | upcoming | first %}
 {% set recent = collections.events | past | first %}
 <section class="hero">
@@ -15,16 +16,16 @@ title: Home
       <div class="hero__when">
         {% if next.data.title != business.name %}<p class="hero__event">{{ bilingual(next.data.title, next.data.titleEs) }}</p>{% endif %}
         <p class="hero__venue">{{ next.data.venue }}<br><span>{{ next.data.address }}</span></p>
-        <p class="hero__date"><time datetime="{{ next.date | htmlDateString }}" data-i18n-date="long">{{ next.date | longDate }}</time></p>
-        <p class="hero__time"><span>{{ next.data.time }}</span></p>
+        <p class="hero__date">{{ eventDates(next.date, next.data.endDate) }}</p>
+        <p class="hero__time">{% if next.data.time %}<span>{{ next.data.time }}</span>{% else %}{{ eventHours() }}{% endif %}</p>
         {% if next.data.entryPrice %}
         <p class="script" data-i18n="hero.paidEntry" data-i18n-vars="{{ { price: '$' + next.data.entryPrice } | dump }}">${{ next.data.entryPrice }} Entry!</p>
         {% if next.data.entryNote %}<p class="hero__note">{{ bilingual(next.data.entryNote, next.data.entryNoteEs) }}</p>{% endif %}
         {% else %}
         <p class="script" data-i18n="hero.freeEntry">Free Entry!</p>
         {% endif %}
-        {% set times = next.date | eventTimes(next.data.time) %}
-        <p class="countdown" data-countdown="{{ times.start }}" data-countdown-end="{{ times.end }}" hidden><span data-countdown-text></span></p>
+        {% set times = next.date | eventTimes(next.data.time, next.data.endDate) %}
+        {% if not times.allDay %}<p class="countdown" data-countdown="{{ times.start }}" data-countdown-end="{{ times.end }}" hidden><span data-countdown-text></span></p>{% endif %}
       </div>
       <p class="actions">
         <a class="btn" href="{{ next.url }}" data-i18n="hero.showDetails">Show details</a>
@@ -120,4 +121,4 @@ title: Home
     <a class="btn" href="{{ business.social.discord | safeUrl }}" rel="noopener" data-i18n="cta.joinDiscord">Join the Discord</a>
   </div>
 </section>
-{% if next %}<script src="/js/countdown.js" defer></script>{% endif %}
+{% if next and next.data.time %}<script src="/js/countdown.js" defer></script>{% endif %}

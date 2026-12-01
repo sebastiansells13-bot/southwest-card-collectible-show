@@ -1,0 +1,14 @@
+{#
+  Dates and hours for a show, shared by the home hero, show pages, event
+  cards and the Visit page. `endDate` (optional) makes it a multi-day show:
+  "Saturday, February 27 – Sunday, February 28, 2027" (the year shows once
+  when both days fall in the same year). Each date is its
+  own <time data-i18n-date> so the Spanish toggle localizes both. A blank
+  Hours field shows "Hours TBA" until the organizer announces them.
+#}
+{% macro eventDates(date, endDate) %}
+{%- set sameYear = endDate and (date | yearNum) == (endDate | yearNum) -%}
+<time datetime="{{ date | htmlDateString }}" data-i18n-date="{{ 'longNoYear' if sameYear else 'long' }}">{{ (date | longDateNoYear) if sameYear else (date | longDate) }}</time>
+{%- if endDate %} – <time datetime="{{ endDate | htmlDateString }}" data-i18n-date="long">{{ endDate | longDate }}</time>{% endif -%}
+{% endmacro %}
+{% macro eventHours(time) %}{% if time %}{{ time }}{% else %}<span data-i18n="event.hoursTba">Hours TBA</span>{% endif %}{% endmacro %}

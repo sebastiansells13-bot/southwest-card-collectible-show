@@ -19,7 +19,10 @@ You can update the Southwest Card & Collectible Show website yourself — no cod
   appear on the show page. After a show, add **Recap Photos** (and a photo credit) to it: they appear on the
   show page, and the most recent show's photos appear on the home page too. Upcoming
   shows get "Add to calendar" buttons and a countdown on the home page automatically,
-  as long as Hours looks like "10 AM – 5 PM".
+  as long as Hours looks like "10 AM – 5 PM". Don't know the hours yet? Leave Hours
+  blank: the site shows "Hours TBA" and calendar invites are all-day until you fill it in.
+  For a show that runs more than one day, set **Last Day** to the final day; the hours
+  then apply to each day.
 - **News** — announcements and recaps (basically your Instagram posts). Each one has a
   title, short summary, date, image and text.
 - **Home Page** — the intro paragraph, the three perks, the table-by-table breakdown and
