@@ -99,6 +99,7 @@
   "landmark.rest-area": { "en": "Rest Area", "es": "Área de descanso" },
   "landmark.not-for-sale": { "en": "Not for sale", "es": "No disponible" },
   "landmark.entrance": { "en": "Entrance", "es": "Entrada" },
+  "landmark.walkway-to-entrance": { "en": "Walkway to entrance", "es": "Pasillo a la entrada" },
 
   "form.name": { "en": "Your name", "es": "Tu nombre" },
   "form.business": { "en": "Business / shop name", "es": "Nombre de tu negocio" },

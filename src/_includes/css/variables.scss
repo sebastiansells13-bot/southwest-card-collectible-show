@@ -14,6 +14,12 @@ $color-navy-deep: #0a1a3c;
 $color-border: #1b2a42;
 $color-snow: #f4fbff;
 $color-tube: #e6f8ff;
+$color-taken: #ff3b3b;
+
+// Two corner-to-corner strokes: the red X on booked tables in the floor map.
+$red-x:
+  linear-gradient(to top right, transparent calc(50% - 1.5px), $color-taken calc(50% - 1.5px), $color-taken calc(50% + 1.5px), transparent calc(50% + 1.5px)),
+  linear-gradient(to bottom right, transparent calc(50% - 1.5px), $color-taken calc(50% - 1.5px), $color-taken calc(50% + 1.5px), transparent calc(50% + 1.5px));
 
 $font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 $font-heading: "Anton", Impact, "Arial Narrow", sans-serif;

@@ -71,8 +71,11 @@ the site diverges from the template.
 - **News**: `src/posts/*.md`, served at `/news/<file-slug>/`, shown as an
   Instagram-style grid.
 - **Table picker**: `/vendors/#pick-a-table`. Floor geometry is in
-  `src/_data/floorLayout.js` (traced from the October 2026 vendor map, 141 tables);
-  which tables are taken lives in `booking.json` (CMS "Table Booking"), which lists only
+  `src/_data/floorLayout.js` (traced from the February 27–28, 2027 show map, 155
+  tables, in the map image's own 2000×849 pixel units; the October 2026 layout is in
+  git history). A landmark with `image` draws decorative art (the logo) in the empty
+  corner, and `minWidth` keeps the map wide enough to read on phones (it scrolls).
+  Taken tables get a red X (`$red-x` in `variables.scss`). Which tables are taken lives in `booking.json` (CMS "Table Booking"), which lists only
   non-open tables. The form posts to `booking.formEndpoint`: FormSubmit's AJAX endpoint for
   tables@swccshows.com (forwarded by Cloudflare Email Routing to swccshow@gmail.com).
   A response counts as sent only when its JSON says `success: "true"`, since FormSubmit
