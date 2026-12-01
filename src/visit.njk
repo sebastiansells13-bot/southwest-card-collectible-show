@@ -8,6 +8,7 @@ description: Hours, location, what to bring and answers to common questions for 
 permalink: /visit/
 ---
 {% from "macros/bilingual.njk" import bilingual %}
+{% from "macros/event-when.njk" import eventDates, eventHours %}
 {% set next = collections.events | upcoming | first %}
 <section class="page-hero wrapper">
   <p class="kicker" data-i18n="visit.kicker">Buy · Sell · Trade</p>
@@ -20,8 +21,8 @@ permalink: /visit/
     <div class="visit-card">
       <h2 data-i18n="visit.nextShow">Next show</h2>
       {% if next %}
-      <p class="visit-card__big"><time datetime="{{ next.date | htmlDateString }}" data-i18n-date="long">{{ next.date | longDate }}</time></p>
-      <p>{{ next.data.time }}<br>{{ next.data.venue }}<br><span class="muted">{{ next.data.address }}</span></p>
+      <p class="visit-card__big">{{ eventDates(next.date, next.data.endDate) }}</p>
+      <p>{{ eventHours(next.data.time) }}<br>{{ next.data.venue }}<br><span class="muted">{{ next.data.address }}</span></p>
       <p class="actions actions--start">
         <a class="btn btn--small" href="{{ next.url }}" data-i18n="hero.showDetails">Show details</a>
         {% if next.data.mapLink %}<a class="btn btn--small btn--ghost" href="{{ next.data.mapLink | safeUrl }}" rel="noopener" data-i18n="event.directions">Get directions</a>{% endif %}

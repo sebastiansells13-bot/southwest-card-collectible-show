@@ -45,6 +45,7 @@
 
   "event.date": { "en": "Date", "es": "Fecha" },
   "event.time": { "en": "Time", "es": "Horario" },
+  "event.hoursTba": { "en": "Hours TBA", "es": "Horario por confirmar" },
   "event.where": { "en": "Where", "es": "Lugar" },
   "event.tables": { "en": "Tables", "es": "Mesas" },
   "event.entry": { "en": "Entry", "es": "Entrada" },

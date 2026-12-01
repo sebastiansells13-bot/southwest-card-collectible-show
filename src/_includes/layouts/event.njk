@@ -2,6 +2,7 @@
 layout: layouts/base.njk
 ---
 {% from "macros/bilingual.njk" import bilingual %}
+{% from "macros/event-when.njk" import eventDates, eventHours %}
 <section class="page-hero wrapper">
   <p class="kicker" data-i18n="kind.{{ kind | slugify }}">{{ kind }}</p>
   <h1 class="glow">{{ bilingual(title, titleEs) }}</h1>
@@ -12,8 +13,8 @@ layout: layouts/base.njk
   </div>
   <div class="event-detail__info">
     <dl class="facts">
-      <div><dt data-i18n="event.date">Date</dt><dd><time datetime="{{ page.date | htmlDateString }}" data-i18n-date="long">{{ page.date | longDate }}</time></dd></div>
-      <div><dt data-i18n="event.time">Time</dt><dd>{{ time }}</dd></div>
+      <div><dt data-i18n="event.date">Date</dt><dd>{{ eventDates(page.date, endDate) }}</dd></div>
+      <div><dt data-i18n="event.time">Time</dt><dd>{{ eventHours(time) }}</dd></div>
       <div><dt data-i18n="event.where">Where</dt><dd>{{ venue }}<br><span class="muted">{{ address }}</span></dd></div>
       {% if tables %}<div><dt data-i18n="event.tables">Tables</dt><dd>{{ tables }}</dd></div>{% endif %}
       <div><dt data-i18n="event.entry">Entry</dt><dd>{% if entryPrice %}<span class="fire">${{ entryPrice }}</span>{% else %}<span class="fire" data-i18n="event.free">Free</span>{% endif %}{% if entryNote %}<br><span class="muted">{{ bilingual(entryNote, entryNoteEs) }}</span>{% endif %}</dd></div>
@@ -29,7 +30,7 @@ layout: layouts/base.njk
       <a class="btn btn--ghost" href="/visit/" data-i18n="event.planVisit">Plan your visit</a>
       <a class="btn btn--ghost" href="/shows/" data-i18n="event.allShows">All shows</a>
     </p>
-    {% if page.date | isUpcoming %}
+    {% if (endDate or page.date) | isUpcoming %}
     {% set ev = collections.events | getCollectionItem(page) %}
     {% if ev %}{% include "components/calendar-buttons.njk" %}{% endif %}
     {% endif %}

@@ -48,6 +48,10 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter("longDate", (dateObj) =>
     DateTime.fromJSDate(dateObj, { zone: "utc" }).toFormat("cccc, LLLL d, yyyy")
   );
+  // First day of a same-year range: "Saturday, February 27 – Sunday, February 28, 2027"
+  eleventyConfig.addFilter("longDateNoYear", (dateObj) =>
+    DateTime.fromJSDate(dateObj, { zone: "utc" }).toFormat("cccc, LLLL d")
+  );
   eleventyConfig.addFilter("usDate", (dateObj) =>
     DateTime.fromJSDate(dateObj, { zone: "utc" }).toFormat("LLL d, yyyy")
   );
@@ -56,6 +60,9 @@ module.exports = function (eleventyConfig) {
   );
   eleventyConfig.addFilter("monthShort", (dateObj) =>
     DateTime.fromJSDate(dateObj, { zone: "utc" }).toFormat("LLL")
+  );
+  eleventyConfig.addFilter("yearNum", (dateObj) =>
+    DateTime.fromJSDate(dateObj, { zone: "utc" }).year
   );
   eleventyConfig.addFilter("dayNum", (dateObj) =>
     DateTime.fromJSDate(dateObj, { zone: "utc" }).toFormat("d")
@@ -69,10 +76,12 @@ module.exports = function (eleventyConfig) {
   );
   const startOfToday = () =>
     DateTime.fromISO(DateTime.now().setZone("America/Denver").toISODate(), { zone: "utc" }).toJSDate();
-  eleventyConfig.addFilter("upcoming", (events) => events.filter((e) => e.date >= startOfToday()));
+  // A multi-day show (optional `endDate`) stays upcoming through its last day.
+  const lastDay = (e) => e.data.endDate || e.date;
+  eleventyConfig.addFilter("upcoming", (events) => events.filter((e) => lastDay(e) >= startOfToday()));
   eleventyConfig.addFilter("isUpcoming", (date) => date >= startOfToday());
   eleventyConfig.addFilter("past", (events) =>
-    events.filter((e) => e.date < startOfToday()).reverse()
+    events.filter((e) => lastDay(e) < startOfToday()).reverse()
   );
 
   // booking.json lists only tables that aren't open; key them by number so
@@ -82,19 +91,32 @@ module.exports = function (eleventyConfig) {
   );
 
   // Structured data helpers for event pages. Hours come from the CMS as text
-  // ("10 AM – 5 PM"); turn them into ISO times in Las Cruces time.
-  eleventyConfig.addFilter("eventTimes", (dateObj, hours) => {
-    const day = DateTime.fromJSDate(dateObj, { zone: "utc" });
-    const times = [...String(hours || "").matchAll(/(\d{1,2})(?::(\d{2}))?\s*([AP])\.?M/gi)].map((m) => {
+  // ("10 AM – 5 PM"); turn them into ISO times in Las Cruces time. A two-day
+  // show passes its `endDate`: it opens on the first day and closes on the
+  // last. With no hours yet (blank field) the times are plain dates and
+  // `allDay` is true, so calendars get an all-day entry.
+  eleventyConfig.addFilter("eventTimes", (dateObj, hours, endDateObj) => {
+    const first = DateTime.fromJSDate(dateObj, { zone: "utc" });
+    const last = endDateObj ? DateTime.fromJSDate(endDateObj, { zone: "utc" }) : first;
+    const at = (day, m) => {
       let hour = Number(m[1]) % 12;
       if (m[3].toUpperCase() === "P") hour += 12;
       return DateTime.fromObject(
         { year: day.year, month: day.month, day: day.day, hour, minute: Number(m[2] || 0) },
         { zone: "America/Denver" }
       ).toISO({ suppressMilliseconds: true });
-    });
-    return { start: times[0] || day.toISODate(), end: times[1] || times[0] || day.toISODate() };
+    };
+    const found = [...String(hours || "").matchAll(/(\d{1,2})(?::(\d{2}))?\s*([AP])\.?M/gi)];
+    if (!found.length) return { start: first.toISODate(), end: last.toISODate(), allDay: true };
+    return { start: at(first, found[0]), end: at(last, found[1] || found[0]), allDay: false };
   });
+
+  // All-day calendar dates: "20270227". `icsEndDate` is the day after the last
+  // day, since .ics and Google Calendar treat an all-day end as exclusive.
+  eleventyConfig.addFilter("icsDate", (iso) => DateTime.fromISO(String(iso)).toFormat("yyyyLLdd"));
+  eleventyConfig.addFilter("icsEndDate", (iso) =>
+    DateTime.fromISO(String(iso)).plus({ days: 1 }).toFormat("yyyyLLdd")
+  );
 
   // "680 E University Ave, Las Cruces, NM 88001" → schema.org PostalAddress parts
   eleventyConfig.addFilter("addressParts", (address) => {
