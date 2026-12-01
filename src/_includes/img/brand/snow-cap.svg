@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 44" width="120" height="44">
+  <defs>
+    <linearGradient id="s" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#eef8ff"/>
+      <stop offset="1" stop-color="#b9e6ff"/>
+    </linearGradient>
+    <linearGradient id="i" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9f7ff"/>
+      <stop offset="1" stop-color="#8fd8ff" stop-opacity="0.85"/>
+    </linearGradient>
+  </defs>
+  <!-- icicles -->
+  <path d="M14 18 L18 41 L22 18 Z" fill="url(#i)"/>
+  <path d="M40 19 L42.5 31 L45 19 Z" fill="url(#i)"/>
+  <path d="M92 18 L96 37 L100 18 Z" fill="url(#i)"/>
+  <!-- drift -->
+  <path d="M2 22 C1 13 9 8 17 9 C22 3 33 2 39 7 C46 2 58 3 63 8 C71 3 84 4 89 9 C97 6 108 7 113 13 C119 15 120 22 116 25 C100 27 24 27 6 26 C3 25.5 2 24 2 22 Z"
+        fill="url(#s)" stroke="#9fdcff" stroke-width="1"/>
+  <path d="M10 14 C18 11 26 11 32 13 M50 10 C57 8 64 9 70 12 M86 12 C94 10 102 11 108 15"
+        fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+</svg>

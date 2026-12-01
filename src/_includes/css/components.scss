@@ -8,7 +8,7 @@
   padding: 0.7rem 1.4rem;
   border-radius: 999px;
   background: $color-accent;
-  color: #120800;
+  color: $color-on-accent;
   text-decoration: none;
   box-shadow: 0 0 18px rgba($color-accent, 0.45);
   transition: transform 0.15s, box-shadow 0.15s;
@@ -80,6 +80,34 @@
   color: $color-text;
 }
 
+// ---------- Snow caps (from the winter logo) ----------
+// Drifts of snow with icicles sitting on the top corners of a panel. The
+// element gets position: relative; the caps use ::before / ::after.
+@mixin snow-caps($size: 4.5rem, $lift: 0.85rem, $out: 0.6rem) {
+  position: relative;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: -$lift;
+    width: $size;
+    height: $size * 0.367;
+    background: url("/img/brand/snow-cap.svg") no-repeat center / contain;
+    pointer-events: none;
+    filter: drop-shadow(0 0 6px rgba($color-accent, 0.35));
+  }
+
+  &::before {
+    left: -$out;
+  }
+
+  &::after {
+    right: -$out;
+    transform: scaleX(-1);
+  }
+}
+
 // ---------- Ribbon banner (navy, from the flyer footer) ----------
 .ribbon {
   display: flex;
@@ -98,13 +126,8 @@
     border: 2px solid $color-accent;
     border-radius: 0.4rem;
     text-align: center;
-
-    &::before,
-    &::after {
-      content: "✦";
-      color: $color-accent;
-      margin: 0 0.6rem;
-    }
+    box-shadow: 0 0 16px rgba($color-accent, 0.35);
+    @include snow-caps(3.6rem, 0.75rem);
   }
 
   &--inset {
@@ -124,14 +147,14 @@
     margin: 0 auto;
     padding: clamp(3rem, 9vw, 5.5rem) clamp(1rem, 5vw, 3rem) 2rem;
     text-align: center;
-    background: linear-gradient(180deg, #121217 0%, #1d0f08 70%, #2a1206 100%);
+    background: linear-gradient(180deg, #070d18 0%, #0a1830 70%, #0d2248 100%);
     border-radius: 50% 50% 1.5rem 1.5rem / 8rem 8rem 1.5rem 1.5rem;
 
     @media (min-width: 48rem) {
       border-radius: 50% 50% 1.5rem 1.5rem / 18rem 18rem 1.5rem 1.5rem;
       background:
-        radial-gradient(circle at 11% 30%, rgba(#ff6a1a, 0.35) 0 2.6rem, transparent 2.7rem),
-        linear-gradient(180deg, #121217 0%, #1d0f08 70%, #2a1206 100%);
+        radial-gradient(ellipse 60% 40% at 50% 38%, rgba($color-accent, 0.14), transparent 70%),
+        linear-gradient(180deg, #070d18 0%, #0a1830 70%, #0d2248 100%);
     }
   }
 
@@ -141,48 +164,12 @@
   }
 }
 
-// ---------- Neon sign logo ----------
+// ---------- Neon sign logo (image) ----------
 .neon-logo {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  font-family: $font-heading;
-  text-transform: uppercase;
-  color: #ffe2c4;
-  text-shadow: $glow;
-  line-height: 0.95;
-  margin: 0.5rem 0 1.5rem;
-  padding: 0.6rem 1.2rem 0.8rem;
-  border: 3px solid $color-accent;
-  border-radius: 0.6rem;
-  box-shadow: $glow-box;
-  transform: skewX(-8deg);
-
-  &__top {
-    font-size: clamp(1.4rem, 5.2vw, 2.4rem);
-    letter-spacing: 0.03em;
-  }
-
-  &__bottom {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-size: clamp(2.6rem, 11vw, 4.6rem);
-  }
-
-  &__bars {
-    display: inline-flex;
-    gap: 0.25rem;
-
-    i {
-      display: block;
-      width: 0.5em;
-      height: 0.55em;
-      border: 3px solid $color-accent;
-      border-radius: 0.1em;
-      box-shadow: 0 0 10px rgba($color-accent, 0.7);
-    }
-  }
+  display: block;
+  width: min(100%, 34rem);
+  margin: 0.25rem auto 1.25rem;
+  filter: drop-shadow(0 0 18px rgba($color-accent, 0.35));
 
   @media (prefers-reduced-motion: no-preference) {
     animation: flicker 6s infinite;
@@ -270,7 +257,7 @@
 
     &[aria-pressed="true"] {
       background: $color-accent;
-      color: #120800;
+      color: $color-on-accent;
     }
 
     &:focus-visible {
@@ -288,9 +275,10 @@
   min-width: 0;
 
   img {
-    border-radius: 50%;
-    box-shadow: 0 0 0 2px $color-accent;
     flex: none;
+    width: auto;
+    height: 2.75rem;
+    filter: drop-shadow(0 0 6px rgba($color-accent, 0.45));
   }
 
   &__text {
@@ -637,8 +625,10 @@
 }
 
 .about .arch--logo {
-  max-width: 22rem;
+  max-width: 24rem;
   margin: 0 auto;
+  padding: 3.5rem 1.5rem 2rem;
+  background: linear-gradient(180deg, #070d18 0%, #0a1830 70%, #0d2248 100%);
 }
 
 .facts {
@@ -676,7 +666,7 @@
     position: relative;
 
     &::before {
-      content: "✦";
+      content: "\2744\FE0E";
       position: absolute;
       left: 0;
       color: $color-accent;
@@ -758,6 +748,7 @@
   background: linear-gradient(135deg, $color-navy, $color-navy-deep);
   border: 2px solid $color-accent;
   box-shadow: 0 0 30px rgba($color-accent, 0.25);
+  @include snow-caps(5.5rem, 1rem, 0rem);  // flush: the panel is full-bleed on phones
 
   h2 {
     margin: 0 0 0.5rem;
@@ -904,9 +895,9 @@
   }
 
   &__logo {
-    border-radius: 50%;
-    box-shadow: 0 0 0 2px $color-accent, 0 0 20px rgba($color-accent, 0.4);
+    width: 11rem;
     margin-bottom: 1rem;
+    filter: drop-shadow(0 0 12px rgba($color-accent, 0.35));
   }
 
   h2 {
@@ -1091,7 +1082,7 @@
 
     &.is-selected {
       background: $color-accent;
-      color: #120800;
+      color: $color-on-accent;
       box-shadow: 0 0 14px rgba($color-accent, 0.9);
     }
 
@@ -1469,7 +1460,7 @@
   &.is-active {
     background: $color-accent;
     border-color: $color-accent;
-    color: #120800;
+    color: $color-on-accent;
   }
 }
 
@@ -1555,6 +1546,18 @@
   &--featured {
     box-shadow: $glow-box;
     border-color: transparent;
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: -0.85rem;
+      right: 0;
+      width: 4.5rem;
+      height: 1.65rem;
+      background: url("/img/brand/snow-cap.svg") no-repeat center / contain;
+      transform: scaleX(-1);
+      pointer-events: none;
+    }
   }
 
   &__badge {
@@ -1565,7 +1568,7 @@
     padding: 0.2rem 0.75rem;
     border-radius: 999px;
     background: $color-accent;
-    color: #120800;
+    color: $color-on-accent;
     font-family: $font-heading;
     text-transform: uppercase;
     font-size: 0.8rem;

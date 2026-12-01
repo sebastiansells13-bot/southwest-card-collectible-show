@@ -7,10 +7,16 @@ the site diverges from the template.
 
 ## This site
 
-- **Brand**: matches the client's Instagram flyers — black background, neon-orange
-  glowing sign type, rounded-top "arch" flyer panels, navy ribbon banners. Fonts are
-  Anton (headings), Bangers (the "Free Entry!" script) and Inter (body), self-hosted.
-  Palette lives in `src/_includes/css/variables.scss`.
+- **Brand**: matches the client's winter neon logo (`img/brand/logo-winter.png`,
+  transparent, used in the hero, header, footer and About page): a near-black
+  background, electric-blue sign glow with white-hot cores, dark navy panels, and
+  snow caps with icicles (`img/brand/snow-cap.svg`, the `snow-caps` mixin in
+  `components.scss`) on ribbon banners, the CTA panel and the featured sponsor tier.
+  The rounded-top "arch" panels and navy ribbon banners come from the original
+  flyers. Fonts are Anton (headings), Bangers (the "Free Entry!" script) and Inter
+  (body), self-hosted. Every colour lives in `src/_includes/css/variables.scss`
+  (the pre-winter neon-orange palette is in git history if the client goes back).
+  The old round logo `img/brand/logo.jpg` and the favicons are still orange.
 - **Hosting**: GitHub Pages at the custom domain https://swccshows.com, behind the
   Cloudflare proxy (registered and DNS on Cloudflare: apex A/AAAA records to GitHub
   Pages and a `www` CNAME to `sebastiansells13-bot.github.io`, all proxied).
@@ -108,8 +114,8 @@ the site diverges from the template.
 - **Page copy**: `src/_data/{home,vendors,sponsors,about,business}.json`, all editable
   in the CMS.
 - **Images**: flyers from Instagram live in `src/_includes/img/posts/`; sponsor logos go
-  in `src/_includes/img/sponsors/`. The logo is `img/brand/logo.jpg` (only 150px — ask
-  the client for a full-size file).
+  in `src/_includes/img/sponsors/`. The logo is `img/brand/logo-winter.png` (1200px, trimmed
+  from the client's file).
 
 ## Commands
 
