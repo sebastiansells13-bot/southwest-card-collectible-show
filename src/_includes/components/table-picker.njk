@@ -21,9 +21,13 @@
   </ul>
 
   <div class="floor-scroll" tabindex="0" aria-label="Floor map, scrolls sideways" data-i18n-attr="aria-label:picker.mapLabel">
-    <div class="floor" style="aspect-ratio: {{ W }} / {{ H }}">
+    <div class="floor" style="aspect-ratio: {{ W }} / {{ H }}{% if floorLayout.minWidth %}; min-width: {{ floorLayout.minWidth }}{% endif %}">
       {% for l in floorLayout.landmarks %}
+      {% if l.image %}
+      <img class="floor__art" src="{{ l.image }}" alt="" loading="lazy" style="left:{{ floorLayout.pct(l.x, W) }};top:{{ floorLayout.pct(l.y, H) }};width:{{ floorLayout.pct(l.w, W) }}">
+      {% else %}
       <div class="floor__landmark{% if l.muted %} floor__landmark--muted{% endif %}{% if l.entrance %} floor__landmark--entrance{% endif %}" style="left:{{ floorLayout.pct(l.x, W) }};top:{{ floorLayout.pct(l.y, H) }};width:{{ floorLayout.pct(l.w, W) }};height:{{ floorLayout.pct(l.h, H) }}" aria-hidden="true"><span data-i18n="landmark.{{ l.label | slugify }}">{{ l.label }}</span></div>
+      {% endif %}
       {% endfor %}
       {% for t in floorLayout.tables %}
       {% set r = reserved[t.n] %}

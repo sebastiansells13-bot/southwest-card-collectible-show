@@ -36,8 +36,10 @@ You can update the Southwest Card & Collectible Show website yourself — no cod
     Vendors page. Turn it OFF and they disappear; vendors see your "Message While
     Closed" instead (and the "Banner While Closed", e.g. "Tables are SOLD OUT").
   - When you confirm a vendor, add their table under **Reserved Tables** (number,
-    status "Taken", vendor name) and it greys out on the map. Use "Pending" while
-    you're waiting on payment.
+    status "Taken", vendor name) and it gets a red X on the map about a minute
+    later, once the site rebuilds. Use "Pending" while you're waiting on payment
+    (striped on the map). Nothing changes on the map by itself when a request comes
+    in or when you reply to it: the map only follows this list.
   - For a new show, update the show name and date and clear Reserved Tables to start
     with a blank map.
   - Table requests arrive by email at **tables@swccshows.com**, which forwards to
