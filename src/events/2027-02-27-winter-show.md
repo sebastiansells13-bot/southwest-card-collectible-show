@@ -1,0 +1,30 @@
+---
+title: Southwest Card & Collectible Show
+kind: Show
+date: 2027-02-27
+endDate: 2027-02-28
+time: ""
+venue: Las Cruces Convention Center
+address: 680 E University Ave, Las Cruces, NM 88001
+mapLink: https://maps.google.com/?q=Las+Cruces+Convention+Center+680+E+University+Ave
+flyer: /img/posts/2027-schedule.jpg
+highlights:
+  - Two-day show celebrating two years of SWCCS
+  - Sports cards, Pokémon, TCG, comics, Hot Wheels & more
+  - Vendor table map drops December 7
+titleEs: Southwest Card & Collectible Show
+highlightsEs:
+  - Show de dos días para celebrar dos años de SWCCS
+  - Cartas deportivas, Pokémon, TCG, cómics, Hot Wheels y más
+  - El mapa de mesas para vendedores sale el 7 de diciembre
+bodyEs: |
+  <p>¡Arrancamos el 2027 con nuestro primer <strong>show de dos días</strong> para celebrar dos años de SWCCS! Compra, vende e intercambia cartas deportivas, Pokémon, TCG, cómics, Hot Wheels, juguetes y coleccionables con vendedores de todo el suroeste.</p>
+  <p>Muy pronto anunciamos el horario. <strong>Vendedores:</strong> el mapa de mesas de este show sale el lunes 7 de diciembre aquí en la página. ¿Quieres la primera opción para escoger mesa? Revisa nuestros <a href="/sponsors/packages/">paquetes de patrocinio</a>.</p>
+promos:
+  - image: /img/posts/2027-february-sponsor-flyer.jpg
+    alt: "Wanna be a sponsor? First choice at table selection for the February 27–28 show"
+    altEs: "¿Quieres ser patrocinador? Primera opción para escoger mesa en el show del 27 y 28 de febrero"
+---
+We're kicking off 2027 with our first-ever **two-day show**, celebrating two years of SWCCS! Buy, sell and trade sports cards, Pokémon, TCG, comics, Hot Wheels, toys and collectibles with vendors from across the Southwest.
+
+Hours are coming soon. **Vendors:** the table map for this show drops Monday, December 7, here on the website. Want first choice at table selection? See our [sponsor packages](/sponsors/packages/).

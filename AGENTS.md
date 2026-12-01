@@ -33,7 +33,10 @@ the site diverges from the template.
   hero, with its title shown under the neon logo when it isn't the flagship show. Each event gets a page at `/shows/<file-slug>/`. Optional `entryPrice` (number)
   and `entryNote`/`entryNoteEs` make an event paid; blank means free, and the event
   page, home hero, calendar text, computed description and JSON-LD
-  (`isAccessibleForFree`, offer price) all follow it.
+  (`isAccessibleForFree`, offer price) all follow it. Optional `endDate` makes a
+  multi-day show (it stays upcoming through its last day; dates render via
+  `macros/event-when.njk`). A blank `time` shows "Hours TBA", skips the countdown and
+  makes the .ics/Google entries all-day.
 - **Flyers & maps**: events take `promos` (`image`, `alt`, `altEs`) for giveaway flyers,
   vendor maps and other pre-show graphics, shown in a "Flyers & maps" section with the
   same gallery component and lightbox.
