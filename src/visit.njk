@@ -22,7 +22,7 @@ permalink: /visit/
       <h2 data-i18n="visit.nextShow">Next show</h2>
       {% if next %}
       <p class="visit-card__big">{{ eventDates(next.date, next.data.endDate) }}</p>
-      <p>{{ eventHours(next.data.time) }}<br>{{ next.data.venue }}<br><span class="muted">{{ next.data.address }}</span></p>
+      <p>{{ eventHours(next.data, next.date) }}<br>{{ next.data.venue }}<br><span class="muted">{{ next.data.address }}</span></p>
       <p class="actions actions--start">
         <a class="btn btn--small" href="{{ next.url }}" data-i18n="hero.showDetails">Show details</a>
         {% if next.data.mapLink %}<a class="btn btn--small btn--ghost" href="{{ next.data.mapLink | safeUrl }}" rel="noopener" data-i18n="event.directions">Get directions</a>{% endif %}

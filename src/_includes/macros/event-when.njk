@@ -5,10 +5,40 @@
   when both days fall in the same year). Each date is its
   own <time data-i18n-date> so the Spanish toggle localizes both. A blank
   Hours field shows "Hours TBA" until the organizer announces them.
+
+  eventHours(d, date, mode) takes the event's data (time, endDate, endTime,
+  vipTime, endVipTime) and its first date. `time` is general-entry hours.
+  When the last day's hours differ (endTime / endVipTime), each day gets its
+  own line labelled with the weekday ("Sat 11 AM – 6 PM"). VIP early entry
+  goes on its own line. mode: "block" (default, lines with <br>), "inline"
+  (one line, for event cards) or "hero" (each day in the hero's ruled box).
 #}
 {% macro eventDates(date, endDate) %}
 {%- set sameYear = endDate and (date | yearNum) == (endDate | yearNum) -%}
 <time datetime="{{ date | htmlDateString }}" data-i18n-date="{{ 'longNoYear' if sameYear else 'long' }}">{{ (date | longDateNoYear) if sameYear else (date | longDate) }}</time>
 {%- if endDate %} – <time datetime="{{ endDate | htmlDateString }}" data-i18n-date="long">{{ endDate | longDate }}</time>{% endif -%}
 {% endmacro %}
-{% macro eventHours(time) %}{% if time %}{{ time }}{% else %}<span data-i18n="event.hoursTba">Hours TBA</span>{% endif %}{% endmacro %}
+{% macro dayLabel(iso) %}<time datetime="{{ iso }}" data-i18n-date="weekdayShort">{{ iso | weekdayShort }}</time>{% endmacro %}
+{% macro eventHours(d, date, mode="block") %}
+{%- set sep = ", " if mode == "inline" else "<br>" -%}
+{%- if not d.time -%}
+<span data-i18n="event.hoursTba">Hours TBA</span>
+{%- else -%}
+{%- set perDay = d.endDate and (d.endTime or d.endVipTime) -%}
+{%- set firstIso = date | htmlDateString -%}
+{%- set lastIso = (d.endDate | htmlDateString) if d.endDate else firstIso -%}
+{%- if perDay -%}
+{%- for day in [[firstIso, d.time], [lastIso, d.endTime or d.time]] -%}
+{%- if mode == "hero" %}<span>{{ dayLabel(day[0]) }} {{ day[1] }}</span>{% else %}<span class="hours-day">{{ dayLabel(day[0]) }} {{ day[1] }}</span>{% endif -%}
+{%- if not loop.last %}{{ sep | safe }}{% endif -%}
+{%- endfor -%}
+{%- elif mode == "hero" -%}
+<span>{{ d.time }}</span>
+{%- else -%}
+{{ d.time }}
+{%- endif -%}
+{%- if d.vipTime and mode != "inline" -%}
+{{ sep | safe }}<small class="hours-vip"><span data-i18n="event.vipEarly">VIP early entry</span>{% if perDay %} {{ dayLabel(firstIso) }} {{ d.vipTime }} · {{ dayLabel(lastIso) }} {{ d.endVipTime or d.vipTime }}{% else %} {{ d.vipTime }}{% endif %}</small>
+{%- endif -%}
+{%- endif -%}
+{% endmacro %}

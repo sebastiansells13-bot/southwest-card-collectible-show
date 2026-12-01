@@ -32,7 +32,7 @@
   }) -%}
 {%- endif -%}
 {%- if "/events/" in page.inputPath -%}
-  {%- set times = page.date | eventTimes(time, endDate) -%}
+  {%- set times = page.date | eventTimes(time, endDate, endTime) -%}
   {%- set _ = graph.push({
     "@type": "Event",
     "name": title,

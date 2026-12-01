@@ -61,6 +61,10 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter("monthShort", (dateObj) =>
     DateTime.fromJSDate(dateObj, { zone: "utc" }).toFormat("LLL")
   );
+  // "Sat" — labels each day's hours on a multi-day show.
+  eleventyConfig.addFilter("weekdayShort", (date) =>
+    (date instanceof Date ? DateTime.fromJSDate(date, { zone: "utc" }) : DateTime.fromISO(String(date))).toFormat("ccc")
+  );
   eleventyConfig.addFilter("yearNum", (dateObj) =>
     DateTime.fromJSDate(dateObj, { zone: "utc" }).year
   );
@@ -93,9 +97,12 @@ module.exports = function (eleventyConfig) {
   // Structured data helpers for event pages. Hours come from the CMS as text
   // ("10 AM – 5 PM"); turn them into ISO times in Las Cruces time. A two-day
   // show passes its `endDate`: it opens on the first day and closes on the
-  // last. With no hours yet (blank field) the times are plain dates and
-  // `allDay` is true, so calendars get an all-day entry.
-  eleventyConfig.addFilter("eventTimes", (dateObj, hours, endDateObj) => {
+  // last. `endHours` (optional "Last Day Hours") is the last day's hours when
+  // they differ; any days in between use `hours`. `days` lists each day's own
+  // start and end, for per-day calendar entries and the countdown. With no
+  // hours yet (blank field) the times are plain dates and `allDay` is true,
+  // so calendars get an all-day entry.
+  eleventyConfig.addFilter("eventTimes", (dateObj, hours, endDateObj, endHours) => {
     const first = DateTime.fromJSDate(dateObj, { zone: "utc" });
     const last = endDateObj ? DateTime.fromJSDate(endDateObj, { zone: "utc" }) : first;
     const at = (day, m) => {
@@ -106,9 +113,16 @@ module.exports = function (eleventyConfig) {
         { zone: "America/Denver" }
       ).toISO({ suppressMilliseconds: true });
     };
-    const found = [...String(hours || "").matchAll(/(\d{1,2})(?::(\d{2}))?\s*([AP])\.?M/gi)];
-    if (!found.length) return { start: first.toISODate(), end: last.toISODate(), allDay: true };
-    return { start: at(first, found[0]), end: at(last, found[1] || found[0]), allDay: false };
+    const parse = (text) => [...String(text || "").matchAll(/(\d{1,2})(?::(\d{2}))?\s*([AP])\.?M/gi)];
+    const found = parse(hours);
+    if (!found.length) return { start: first.toISODate(), end: last.toISODate(), allDay: true, days: [] };
+    const lastFound = parse(endHours).length ? parse(endHours) : found;
+    const days = [];
+    for (let day = first; day <= last; day = day.plus({ days: 1 })) {
+      const f = +day === +last && +last !== +first ? lastFound : found;
+      days.push({ date: day.toISODate(), start: at(day, f[0]), end: at(day, f[1] || f[0]) });
+    }
+    return { start: days[0].start, end: days[days.length - 1].end, allDay: false, days };
   });
 
   // All-day calendar dates: "20270227". `icsEndDate` is the day after the last

@@ -4,18 +4,30 @@
 document.addEventListener("DOMContentLoaded", () => {
   const el = document.querySelector("[data-countdown]");
   if (!el) return;
-  const start = new Date(el.dataset.countdown);
-  const end = new Date(el.dataset.countdownEnd || el.dataset.countdown);
-  if (isNaN(start)) return;
+  // A multi-day show lists each day's [start, end] in data-countdown-days, so
+  // overnight between days counts down to the next day's doors instead of
+  // saying the show is open.
+  let windows = [];
+  try {
+    windows = JSON.parse(el.dataset.countdownDays || "[]").map((d) => [new Date(d.start), new Date(d.end)]);
+  } catch (err) {
+    windows = [];
+  }
+  if (!windows.length) {
+    windows = [[new Date(el.dataset.countdown), new Date(el.dataset.countdownEnd || el.dataset.countdown)]];
+  }
+  if (windows.some(([s, e]) => isNaN(s) || isNaN(e))) return;
   const t = window.t || ((key) => key);
   const out = el.querySelector("[data-countdown-text]");
 
   function render() {
     const now = new Date();
-    if (now >= end) {
+    const current = windows.find(([, e]) => now < e);
+    if (!current) {
       el.hidden = true;
       return;
     }
+    const start = current[0];
     el.hidden = false;
     if (now >= start) {
       out.textContent = t("countdown.open");

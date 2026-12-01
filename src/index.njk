@@ -17,15 +17,15 @@ title: Home
         {% if next.data.title != business.name %}<p class="hero__event">{{ bilingual(next.data.title, next.data.titleEs) }}</p>{% endif %}
         <p class="hero__venue">{{ next.data.venue }}<br><span>{{ next.data.address }}</span></p>
         <p class="hero__date">{{ eventDates(next.date, next.data.endDate) }}</p>
-        <p class="hero__time">{% if next.data.time %}<span>{{ next.data.time }}</span>{% else %}{{ eventHours() }}{% endif %}</p>
+        <p class="hero__time">{{ eventHours(next.data, next.date, "hero") }}</p>
         {% if next.data.entryPrice %}
         <p class="script" data-i18n="hero.paidEntry" data-i18n-vars="{{ { price: '$' + next.data.entryPrice } | dump }}">${{ next.data.entryPrice }} Entry!</p>
         {% if next.data.entryNote %}<p class="hero__note">{{ bilingual(next.data.entryNote, next.data.entryNoteEs) }}</p>{% endif %}
         {% else %}
         <p class="script" data-i18n="hero.freeEntry">Free Entry!</p>
         {% endif %}
-        {% set times = next.date | eventTimes(next.data.time, next.data.endDate) %}
-        {% if not times.allDay %}<p class="countdown" data-countdown="{{ times.start }}" data-countdown-end="{{ times.end }}" hidden><span data-countdown-text></span></p>{% endif %}
+        {% set times = next.date | eventTimes(next.data.time, next.data.endDate, next.data.endTime) %}
+        {% if not times.allDay %}<p class="countdown" data-countdown="{{ times.start }}" data-countdown-end="{{ times.end }}" data-countdown-days="{{ times.days | dump }}" hidden><span data-countdown-text></span></p>{% endif %}
       </div>
       <p class="actions">
         <a class="btn" href="{{ next.url }}" data-i18n="hero.showDetails">Show details</a>

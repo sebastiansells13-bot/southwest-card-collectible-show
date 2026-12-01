@@ -1,14 +1,22 @@
 {#- "Add to calendar" for one show. Expects `ev` (an events collection item).
-    Google Calendar gets a prefilled link; Apple/Outlook get the .ics file
-    from shows-ics.njk. -#}
-{%- set times = ev.date | eventTimes(ev.data.time, ev.data.endDate) -%}
+    Google Calendar gets a prefilled link (one per day for a multi-day show
+    with hours, since a link holds one event); Apple/Outlook get the .ics file
+    from shows-ics.njk, which has every day. -#}
+{%- set times = ev.date | eventTimes(ev.data.time, ev.data.endDate, ev.data.endTime) -%}
 {%- set entryText = ("Entry $" + ev.data.entryPrice + ((" (" + ev.data.entryNote + ")") if ev.data.entryNote else "") + ". ") if ev.data.entryPrice else "Free entry. " -%}
-{%- set gcal = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + (ev.data.title | urlencode)
-  + "&dates=" + (((times.start | icsDate) + "/" + (times.end | icsEndDate)) if times.allDay else ((times.start | utcStamp) + "/" + (times.end | utcStamp)))
+{%- set gcalBase = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + (ev.data.title | urlencode)
   + "&location=" + ((ev.data.venue + ", " + ev.data.address) | urlencode)
   + "&details=" + ((entryText + metadata.url + ev.url) | urlencode) -%}
 <div class="cal-buttons" role="group" aria-label="Add to calendar" data-i18n-attr="aria-label:cal.label">
   <span class="cal-buttons__label" data-i18n="cal.label">Add to calendar</span>
-  <a class="btn btn--small btn--ghost" href="{{ gcal }}" rel="noopener" data-i18n="cal.google">Google</a>
+  {%- if times.allDay %}
+  <a class="btn btn--small btn--ghost" href="{{ gcalBase }}&dates={{ times.start | icsDate }}/{{ times.end | icsEndDate }}" rel="noopener" data-i18n="cal.google">Google</a>
+  {%- elif times.days.length > 1 %}
+  {%- for day in times.days %}
+  <a class="btn btn--small btn--ghost" href="{{ gcalBase }}&dates={{ day.start | utcStamp }}/{{ day.end | utcStamp }}" rel="noopener">Google · <time datetime="{{ day.date }}" data-i18n-date="weekdayShort">{{ day.date | weekdayShort }}</time></a>
+  {%- endfor %}
+  {%- else %}
+  <a class="btn btn--small btn--ghost" href="{{ gcalBase }}&dates={{ times.start | utcStamp }}/{{ times.end | utcStamp }}" rel="noopener" data-i18n="cal.google">Google</a>
+  {%- endif %}
   <a class="btn btn--small btn--ghost" href="/shows/{{ ev.date | htmlDateString }}-{{ ev.fileSlug }}.ics" download data-i18n="cal.apple">Apple / Outlook</a>
 </div>

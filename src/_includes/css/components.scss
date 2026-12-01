@@ -413,6 +413,21 @@
     border-bottom: 2px solid $color-text;
   }
 
+  // Two-day show: each day sits on its own ruled line, VIP early entry below.
+  &__time > span + br + span {
+    margin-top: 0.4rem;
+  }
+
+  &__time .hours-vip {
+    display: inline-block;
+    margin-top: 0.6rem;
+    font-family: $font-heading;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: clamp(0.85rem, 3vw, 1rem);
+    color: $color-accent-hot;
+  }
+
   &__intro {
     color: $color-muted;
   }
@@ -1581,4 +1596,15 @@
   margin: 0.25rem 0 0 !important;
   font-weight: 600;
   color: $color-text;
+}
+
+// Show hours: per-day lines and the VIP early-entry note (event page, Visit
+// page, event cards).
+.hours-day time {
+  font-weight: 700;
+}
+
+.hours-vip {
+  font-size: 0.9em;
+  color: $color-accent-hot;
 }

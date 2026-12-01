@@ -7,8 +7,10 @@ permalink: "/shows/{{ show.date | htmlDateString }}-{{ show.fileSlug }}.ics"
 eleventyExcludeFromCollections: true
 ---
 {#- One calendar file per show, for the "Add to calendar" buttons. Times come
-    from the CMS "Hours" field via the same eventTimes filter the JSON-LD uses. -#}
-{%- set times = show.date | eventTimes(show.data.time, show.data.endDate) -%}
+    from the CMS "Hours" fields via the same eventTimes filter the JSON-LD uses.
+    A multi-day show with hours gets one entry per day, so the calendar doesn't
+    block out the night in between. -#}
+{%- set times = show.date | eventTimes(show.data.time, show.data.endDate, show.data.endTime) -%}
 {%- set url = metadata.url + show.url -%}
 {%- set entryText = ("Entry $" + show.data.entryPrice + ((" (" + show.data.entryNote + ")") if show.data.entryNote else "") + ". ") if show.data.entryPrice else "Free entry. " -%}
 BEGIN:VCALENDAR
@@ -16,16 +18,30 @@ VERSION:2.0
 PRODID:-//{{ business.name | icsText | safe }}//Shows//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
+{%- if times.allDay %}
 BEGIN:VEVENT
 UID:{{ show.date | htmlDateString }}-{{ show.fileSlug }}@swccshows.com
-{% if times.allDay %}DTSTAMP:{{ times.start | icsDate }}T000000Z
+DTSTAMP:{{ times.start | icsDate }}T000000Z
 DTSTART;VALUE=DATE:{{ times.start | icsDate }}
-DTEND;VALUE=DATE:{{ times.end | icsEndDate }}{% else %}DTSTAMP:{{ times.start | utcStamp }}
-DTSTART:{{ times.start | utcStamp }}
-DTEND:{{ times.end | utcStamp }}{% endif %}
+DTEND;VALUE=DATE:{{ times.end | icsEndDate }}
 SUMMARY:{{ show.data.title | icsText | safe }}
 LOCATION:{{ (show.data.venue + ", " + show.data.address) | icsText | safe }}
 DESCRIPTION:{{ (entryText + url) | icsText | safe }}
 URL:{{ url }}
 END:VEVENT
+{%- else %}
+{%- for day in times.days %}
+{%- set vip = ((show.data.endVipTime or show.data.vipTime) if (loop.last and not loop.first) else show.data.vipTime) %}
+BEGIN:VEVENT
+UID:{{ show.date | htmlDateString }}-{{ show.fileSlug }}{% if times.days.length > 1 %}-day{{ loop.index }}{% endif %}@swccshows.com
+DTSTAMP:{{ day.start | utcStamp }}
+DTSTART:{{ day.start | utcStamp }}
+DTEND:{{ day.end | utcStamp }}
+SUMMARY:{{ (show.data.title + ((" (Day " + loop.index + ")") if times.days.length > 1 else "")) | icsText | safe }}
+LOCATION:{{ (show.data.venue + ", " + show.data.address) | icsText | safe }}
+DESCRIPTION:{{ (entryText + (("VIP early entry " + vip + ". ") if vip else "") + url) | icsText | safe }}
+URL:{{ url }}
+END:VEVENT
+{%- endfor %}
+{%- endif %}
 END:VCALENDAR
