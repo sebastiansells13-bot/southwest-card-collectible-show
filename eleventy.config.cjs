@@ -52,6 +52,16 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter("longDateNoYear", (dateObj) =>
     DateTime.fromJSDate(dateObj, { zone: "utc" }).toFormat("cccc, LLLL d")
   );
+  // Plain-text date range for meta descriptions: "Saturday–Sunday, February
+  // 27–28, 2027" within one month, else two full dates.
+  eleventyConfig.addFilter("dateRangeText", (dateObj, endObj) => {
+    const a = DateTime.fromJSDate(dateObj, { zone: "utc" });
+    if (!endObj) return a.toFormat("cccc, LLLL d, yyyy");
+    const b = DateTime.fromJSDate(endObj, { zone: "utc" });
+    return a.hasSame(b, "month")
+      ? `${a.toFormat("cccc")}–${b.toFormat("cccc")}, ${a.toFormat("LLLL d")}–${b.toFormat("d, yyyy")}`
+      : `${a.toFormat("cccc, LLLL d, yyyy")} – ${b.toFormat("cccc, LLLL d, yyyy")}`;
+  });
   eleventyConfig.addFilter("usDate", (dateObj) =>
     DateTime.fromJSDate(dateObj, { zone: "utc" }).toFormat("LLL d, yyyy")
   );
@@ -232,6 +242,36 @@ module.exports = function (eleventyConfig) {
       mkdirSync(path.dirname(output), { recursive: true });
       await sharp(input).resize({ width: THUMB_WIDTH, withoutEnlargement: true }).jpeg({ quality: 78 }).toFile(output);
     }
+  });
+
+  // Give every local <img> that lacks them its real width and height, read
+  // from the source file, so the browser reserves space before it loads (no
+  // layout jump as flyers come in). CSS still sizes the image; the attributes
+  // only set its aspect ratio. Covers CMS images, whose size isn't known in
+  // the template.
+  const imageSizes = new Map();
+  eleventyConfig.addTransform("img-dimensions", async function (content) {
+    if (!(this.page.outputPath || "").endsWith(".html")) return content;
+    const sharp = require("sharp");
+    const tags = [...content.matchAll(/<img\b[^>]*>/g)].filter(
+      (m) => !/\swidth=/.test(m[0]) && /\ssrc="\/(?:img|thumbs)\/[^"]+"/.test(m[0])
+    );
+    for (const m of tags) {
+      // Thumbnails (/thumbs/...) share their original's aspect ratio.
+      const src = m[0].match(/\ssrc="\/(?:img|thumbs)\/([^"?#]+)"/)[1];
+      if (!imageSizes.has(src)) {
+        const file = "src/_includes/img/" + decodeURIComponent(src);
+        imageSizes.set(src, existsSync(file) ? await sharp(file).metadata().catch(() => null) : null);
+      }
+    }
+    return content.replace(/<img\b[^>]*>/g, (tag) => {
+      if (/\swidth=/.test(tag)) return tag;
+      const src = (tag.match(/\ssrc="\/(?:img|thumbs)\/([^"?#]+)"/) || [])[1];
+      const meta = src && imageSizes.get(src);
+      if (!meta || !meta.width) return tag;
+      const wide = meta.width > meta.height * 1.2 ? " data-landscape" : "";
+      return tag.replace(/^<img/, `<img width="${meta.width}" height="${meta.height}"${wide}`);
+    });
   });
 
   eleventyConfig.addPassthroughCopy({ "src/_includes/img": "img" });

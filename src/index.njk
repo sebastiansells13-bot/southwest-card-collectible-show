@@ -75,10 +75,14 @@ title: Home
 
 <section class="wrapper section">
   <h2 class="section-title"><span data-i18n="home.showsTitle">Shows &amp; Trade Days</span></h2>
+  {#- The next three shows, then the latest past ones to make four cards; the
+      full list is on /shows/. -#}
+  {% set soon = collections.events | upcoming | head(3) %}
   <div class="event-grid">
-    {% for event in collections.events | upcoming %}{% include "components/event-card.njk" %}{% endfor %}
-    {% for event in collections.events | past | head(2) %}{% set past = true %}{% include "components/event-card.njk" %}{% endfor %}
+    {% for event in soon %}{% include "components/event-card.njk" %}{% endfor %}
+    {% for event in collections.events | past | head(4 - soon.length) %}{% set past = true %}{% include "components/event-card.njk" %}{% endfor %}
   </div>
+  <p class="actions"><a class="btn btn--ghost" href="/shows/" data-i18n="event.allShows">All shows</a></p>
 </section>
 
 {% set recap = collections.events | past | first %}

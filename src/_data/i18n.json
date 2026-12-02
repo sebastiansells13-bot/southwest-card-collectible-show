@@ -69,8 +69,8 @@
   "vendors.pickTable": { "en": "Pick your table", "es": "Elige tu mesa" },
   "vendors.dm": { "en": "DM us on Instagram", "es": "Escríbenos en Instagram" },
   "vendors.closedTitle": { "en": "Table requests open soon", "es": "Muy pronto abrimos la reserva de mesas" },
-  "vendors.lastMap": { "en": "Last show's vendor map", "es": "Mapa de vendedores del último show" },
-  "vendors.lastMapAlt": { "en": "Vendor floor map from the last show", "es": "Mapa del piso de vendedores del último show" },
+  "vendors.lastMap": { "en": "Official show map", "es": "Mapa oficial del show" },
+  "vendors.lastMapAlt": { "en": "Official vendor floor map", "es": "Mapa oficial de mesas de vendedores" },
   "vendors.faq": { "en": "Vendor FAQ", "es": "Preguntas frecuentes" },
 
   "picker.title": { "en": "Pick your table", "es": "Elige tu mesa" },

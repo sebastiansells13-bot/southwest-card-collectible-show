@@ -418,6 +418,10 @@
     margin-top: 0.4rem;
   }
 
+  &__time .hours-vip__label {
+    display: block;
+  }
+
   &__time .hours-vip {
     display: inline-block;
     margin-top: 0.6rem;
@@ -435,7 +439,11 @@
 
 // ---------- Sections ----------
 .section {
-  padding: 3rem 0;
+  // Top and bottom only: most sections are also .wrapper, whose side gutter
+  // a "padding: 3rem 0" shorthand would wipe out (content touched the screen
+  // edges on phones).
+  padding-top: 3rem;
+  padding-bottom: 3rem;
 
   &--band {
     background: linear-gradient(180deg, transparent, rgba($color-navy-deep, 0.55), transparent);
@@ -1324,6 +1332,25 @@
 }
 
 // ---------- Recap gallery + lightbox ----------
+// Flyers & maps: whole images at their own shape; a landscape map gets two
+// columns so its table numbers stay legible.
+.gallery--natural {
+  align-items: start;
+
+  .gallery__item {
+    aspect-ratio: auto;
+
+    img {
+      height: auto;
+      object-fit: contain;
+    }
+  }
+
+  li:has(img[data-landscape]) {
+    grid-column: span 2;
+  }
+}
+
 .gallery {
   list-style: none;
   padding: 0;
@@ -1623,4 +1650,8 @@
 .hours-vip {
   font-size: 0.9em;
   color: $color-accent-hot;
+}
+
+.nowrap {
+  white-space: nowrap;
 }

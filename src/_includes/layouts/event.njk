@@ -39,14 +39,14 @@ layout: layouts/base.njk
 {% if promos and promos.length %}
 <section class="wrapper section" id="info">
   <h2 class="section-title"><span data-i18n="gallery.promos">Flyers &amp; maps</span></h2>
-  {% set photos = promos %}{% set credit = "" %}{% set limit = 0 %}
+  {% set photos = promos %}{% set credit = "" %}{% set limit = 0 %}{% set natural = true %}
   {% include "components/gallery.njk" %}
 </section>
 {% endif %}
 {% if gallery and gallery.length %}
 <section class="wrapper section" id="recap">
   <h2 class="section-title"><span data-i18n="gallery.title">Show recap</span></h2>
-  {% set photos = gallery %}{% set credit = galleryCredit %}{% set limit = 0 %}
+  {% set photos = gallery %}{% set credit = galleryCredit %}{% set limit = 0 %}{% set natural = false %}
   {% include "components/gallery.njk" %}
 </section>
 {% endif %}

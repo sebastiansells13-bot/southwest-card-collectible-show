@@ -39,9 +39,9 @@ description: Get a vendor table at the Southwest Card & Collectible Show in Las 
 
 {% if vendors.map %}
 <section class="wrapper section">
-  <h2 class="section-title"><span data-i18n="vendors.lastMap">Last show's vendor map</span></h2>
+  <h2 class="section-title"><span data-i18n="vendors.lastMap">Official show map</span></h2>
   <figure class="map">
-    <a href="{{ vendors.map | safeUrl }}"><img src="{{ vendors.map }}" alt="Vendor floor map from the last show" data-i18n-attr="alt:vendors.lastMapAlt" loading="lazy"></a>
+    <a href="{{ vendors.map | safeUrl }}"><img src="{{ vendors.map }}" alt="Official vendor floor map" data-i18n-attr="alt:vendors.lastMapAlt" loading="lazy"></a>
     <figcaption>{{ bilingual(vendors.mapCaption, vendors.mapCaptionEs) }}</figcaption>
   </figure>
 </section>
