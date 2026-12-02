@@ -1,12 +1,14 @@
 {#- Show recap photos. Expects `photos` (list of {image, alt, altEs}),
-    optional `credit` and `limit`. Thumbnails link to the full photo, and
-    gallery.js turns that into a lightbox. -#}
+    optional `credit`, `limit` and `natural`. Thumbnails link to the full
+    photo, and gallery.js turns that into a lightbox. Recap photos are cropped
+    to matching 4:5 tiles; `natural` (flyers & maps) shows each image whole,
+    and a landscape one (like a floor map) spans two columns. -#}
 {%- set shown = photos | head(limit) if limit else photos -%}
-<ul class="gallery" data-gallery>
+<ul class="gallery{% if natural %} gallery--natural{% endif %}" data-gallery>
   {% for p in shown %}
   <li>
     <a href="{{ p.image }}" class="gallery__item" data-gallery-item>
-      <img src="{{ p.image | thumb }}" alt="{{ p.alt }}"{% if p.altEs %} data-i18n-attr="alt:img.altEs" data-i18n-vars="{{ { text: p.altEs } | dump }}"{% endif %} loading="lazy" width="540" height="675">
+      <img src="{{ p.image | thumb }}" alt="{{ p.alt }}"{% if p.altEs %} data-i18n-attr="alt:img.altEs" data-i18n-vars="{{ { text: p.altEs } | dump }}"{% endif %} loading="lazy"{% if not natural %} width="540" height="675"{% endif %}>
     </a>
   </li>
   {% endfor %}

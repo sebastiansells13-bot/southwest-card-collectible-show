@@ -24,14 +24,14 @@ highlights:
   - $2 entry — kids 12 & under free
   - Admission gets you into all the raffles (over $500 in items)
   - Food by Mad Street BBQ
-  - Giveaway raffles all day: Pokémon ex boxes, booster packs, One Piece tins, a Naruto collector box & more
+  - "Giveaway raffles all day: Pokémon ex boxes, booster packs, One Piece tins, a Naruto collector box & more"
   - TCG community meetup
 highlightsEs:
   - 26 mesas de Pokémon, One Piece, Dragon Ball, Magic, Lorcana, Naruto, Riftbound y más
   - Entrada $2 — niños de 12 años y menores gratis
   - La entrada incluye todas las rifas (más de $500 en artículos)
   - Comida de Mad Street BBQ
-  - Rifas de regalos todo el día: cajas ex de Pokémon, sobres, latas de One Piece, una caja de colección de Naruto y más
+  - "Rifas de regalos todo el día: cajas ex de Pokémon, sobres, latas de One Piece, una caja de colección de Naruto y más"
   - Reunión de la comunidad de TCG
 bodyEs: |
   <p>¡Nuestro primer Mini Show de TCG! Ven a comprar, vender, intercambiar y coleccionar con 26 mesas llenas de Pokémon, One Piece, Dragon Ball, Magic, Lorcana, Naruto y todo lo demás de TCG — la manera perfecta de bajar el pavo del Día de Acción de Gracias. 🦃</p>

@@ -38,7 +38,7 @@
 {{ d.time }}
 {%- endif -%}
 {%- if d.vipTime and mode != "inline" -%}
-{{ sep | safe }}<small class="hours-vip"><span data-i18n="event.vipEarly">VIP early entry</span>{% if perDay %} {{ dayLabel(firstIso) }} {{ d.vipTime }} · {{ dayLabel(lastIso) }} {{ d.endVipTime or d.vipTime }}{% else %} {{ d.vipTime }}{% endif %}</small>
+{{ sep | safe }}<small class="hours-vip"><span class="hours-vip__label" data-i18n="event.vipEarly">VIP early entry</span>{% if perDay %} <span class="nowrap">{{ dayLabel(firstIso) }} {{ d.vipTime }}</span> · <span class="nowrap">{{ dayLabel(lastIso) }} {{ d.endVipTime or d.vipTime }}</span>{% else %} <span class="nowrap">{{ d.vipTime }}</span>{% endif %}</small>
 {%- endif -%}
 {%- endif -%}
 {% endmacro %}

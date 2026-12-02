@@ -59,7 +59,7 @@
 
   "shows.kicker": { "en": "Buy · Sell · Trade", "es": "Compra · Vende · Intercambia" },
   "shows.title": { "en": "Shows & Trade Days", "es": "Shows y Trade Days" },
-  "shows.lede": { "en": "Big convention-center shows with 145+ tables, plus laid-back Trade Days with public seating, raffles and pizza.", "es": "Grandes shows en el centro de convenciones con más de 145 mesas, y Trade Days más relajados con asientos para el público, rifas y pizza." },
+  "shows.lede": { "en": "Big convention-center shows with 155 tables, plus laid-back Trade Days with public seating, raffles and pizza.", "es": "Grandes shows en el centro de convenciones con 155 mesas, y Trade Days más relajados con asientos para el público, rifas y pizza." },
   "shows.upcoming": { "en": "Upcoming", "es": "Próximos" },
   "shows.none": { "en": "Next date coming soon —", "es": "Muy pronto la próxima fecha —" },
   "shows.joinToHear": { "en": "join the Discord to hear first.", "es": "únete al Discord para enterarte primero." },
@@ -69,8 +69,8 @@
   "vendors.pickTable": { "en": "Pick your table", "es": "Elige tu mesa" },
   "vendors.dm": { "en": "DM us on Instagram", "es": "Escríbenos en Instagram" },
   "vendors.closedTitle": { "en": "Table requests open soon", "es": "Muy pronto abrimos la reserva de mesas" },
-  "vendors.lastMap": { "en": "Last show's vendor map", "es": "Mapa de vendedores del último show" },
-  "vendors.lastMapAlt": { "en": "Vendor floor map from the last show", "es": "Mapa del piso de vendedores del último show" },
+  "vendors.lastMap": { "en": "Official show map", "es": "Mapa oficial del show" },
+  "vendors.lastMapAlt": { "en": "Official vendor floor map", "es": "Mapa oficial de mesas de vendedores" },
   "vendors.faq": { "en": "Vendor FAQ", "es": "Preguntas frecuentes" },
 
   "picker.title": { "en": "Pick your table", "es": "Elige tu mesa" },
