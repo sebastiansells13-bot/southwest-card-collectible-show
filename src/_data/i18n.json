@@ -145,7 +145,7 @@
   "about.title": { "en": "About SWCCS", "es": "Sobre SWCCS" },
   "about.logoAlt": { "en": "Southwest Card & Collectible Show logo", "es": "Logo de Southwest Card & Collectible Show" },
   "about.contactTitle": { "en": "Get in touch", "es": "Contáctanos" },
-  "about.contactText": { "en": "Questions about tables, sponsorships or the next show? The fastest way to reach us is a DM on Instagram or a message in our Discord.", "es": "¿Preguntas sobre mesas, patrocinios o el próximo show? La forma más rápida de contactarnos es por mensaje en Instagram o en nuestro Discord." },
+  "about.contactText": { "en": "Questions about tables, sponsorships or the next show? The fastest way to reach us is a DM on Instagram or a message in our Discord. You can also find us in our Facebook group.", "es": "¿Preguntas sobre mesas, patrocinios o el próximo show? La forma más rápida de contactarnos es por mensaje en Instagram o en nuestro Discord. También nos encuentras en nuestro grupo de Facebook." },
 
   "img.flyerOf": { "en": "{name} flyer", "es": "Flyer de {name}" },
   "img.postImage": { "en": "{name}", "es": "{name}" },

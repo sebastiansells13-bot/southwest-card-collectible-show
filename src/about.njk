@@ -19,10 +19,11 @@ description: "Built for collectors, by collectors: the story of the Southwest Ca
 <section class="wrapper section">
   <div class="cta-panel">
     <h2 data-i18n="about.contactTitle">Get in touch</h2>
-    <p data-i18n="about.contactText">Questions about tables, sponsorships or the next show? The fastest way to reach us is a DM on Instagram or a message in our Discord.</p>
+    <p data-i18n="about.contactText">Questions about tables, sponsorships or the next show? The fastest way to reach us is a DM on Instagram or a message in our Discord. You can also find us in our Facebook group.</p>
     <p class="actions">
       <a class="btn" href="{{ business.social.instagram | safeUrl }}" rel="noopener">Instagram</a>
       <a class="btn btn--ghost" href="{{ business.social.discord | safeUrl }}" rel="noopener">Discord</a>
+      {% if business.social.facebook %}<a class="btn btn--ghost" href="{{ business.social.facebook | safeUrl }}" rel="noopener">Facebook</a>{% endif %}
     </p>
   </div>
 </section>
