@@ -94,9 +94,46 @@ module.exports = function (eleventyConfig) {
   const lastDay = (e) => e.data.endDate || e.date;
   eleventyConfig.addFilter("upcoming", (events) => events.filter((e) => lastDay(e) >= startOfToday()));
   eleventyConfig.addFilter("isUpcoming", (date) => date >= startOfToday());
+  // Sponsors page: pair each sponsor group (CMS "Show" date) with its event,
+  // upcoming shows first (soonest first), then past ones (latest first).
+  // Groups whose date matches no event are skipped.
+  eleventyConfig.addFilter("sponsorShows", (groups, events) => {
+    const byDate = new Map(
+      events.map((e) => [DateTime.fromJSDate(e.date, { zone: "utc" }).toISODate(), e])
+    );
+    const today = startOfToday();
+    const paired = (groups || [])
+      .map((g) => {
+        const key = g.show instanceof Date
+          ? DateTime.fromJSDate(g.show, { zone: "utc" }).toISODate()
+          : String(g.show || "").slice(0, 10);
+        const event = byDate.get(key);
+        return event && { ...g, event, upcoming: lastDay(event) >= today };
+      })
+      .filter(Boolean);
+    return [
+      ...paired.filter((g) => g.upcoming).sort((a, b) => a.event.date - b.event.date),
+      ...paired.filter((g) => !g.upcoming).sort((a, b) => b.event.date - a.event.date),
+    ];
+  });
   eleventyConfig.addFilter("past", (events) =>
     events.filter((e) => lastDay(e) < startOfToday()).reverse()
   );
+
+  // "What's on the floor" on the home page: tables marked Taken in the CMS,
+  // counted by their "What they sell" category, in the order of the
+  // booking categories. Categories with no tables yet are left out.
+  eleventyConfig.addFilter("floorTally", (tables, categories) => {
+    const taken = (tables || []).filter((t) => String(t.status || "Taken") === "Taken");
+    const counts = new Map();
+    for (const t of taken) if (t.category) counts.set(t.category, (counts.get(t.category) || 0) + 1);
+    return {
+      total: taken.length,
+      rows: (categories || [])
+        .map((c) => ({ ...c, count: counts.get(c.label) || 0 }))
+        .filter((c) => c.count > 0),
+    };
+  });
 
   // booking.json lists only tables that aren't open; key them by number so
   // the floor map can look each table up.

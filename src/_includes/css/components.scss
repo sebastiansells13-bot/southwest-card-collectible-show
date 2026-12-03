@@ -855,7 +855,44 @@
   gap: 1rem;
 }
 
+.sponsor-show {
+  &__when {
+    text-align: center;
+    color: $color-muted;
+    margin: -1.25rem 0 1.75rem;
+
+    a {
+      color: $color-accent-hot;
+    }
+  }
+
+  &__empty {
+    text-align: center;
+    padding: 1.5rem;
+    border: 1px dashed $color-border;
+    border-radius: 0.75rem;
+    color: $color-muted;
+
+    .actions {
+      margin-top: 0.75rem;
+    }
+  }
+
+  &__flyers {
+    margin: 1.5rem 0 0;
+  }
+
+  & + & {
+    padding-top: 1rem;
+  }
+}
+
+.sponsor-grid > li {
+  display: flex;
+}
+
 .sponsor {
+  flex: 1;
   background: $color-surface;
   border: 1px solid $color-border;
   border-radius: 0.75rem;
@@ -871,13 +908,36 @@
     width: auto;
   }
 
-  a,
-  span {
+  &__name {
     font-family: $font-heading;
     text-transform: uppercase;
     letter-spacing: 0.04em;
     font-size: 1.2rem;
     color: $color-text;
+  }
+
+  // The whole box is the link to the sponsor's site.
+  &--link {
+    text-decoration: none;
+    transition: box-shadow 0.15s, transform 0.15s, border-color 0.15s;
+
+    &::after {
+      content: "↗";
+      color: $color-accent-hot;
+      font-size: 0.85rem;
+      line-height: 1;
+    }
+
+    &:hover,
+    &:focus-visible {
+      border-color: transparent;
+      box-shadow: $glow-box;
+      transform: translateY(-2px);
+    }
+
+    &:hover .sponsor__name {
+      color: $color-accent-hot;
+    }
   }
 
   small {

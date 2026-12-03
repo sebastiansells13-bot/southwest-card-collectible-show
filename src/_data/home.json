@@ -3,43 +3,6 @@
   "kickerEs": "Hecho para coleccionistas · Por coleccionistas",
   "intro": "Buy, sell and trade with 155 tables of sports cards, Pokémon, TCG, comics, Hot Wheels, signed memorabilia, action figures, Funko Pops and more. Free entry, free giveaways all day.",
   "introEs": "Compra, vende e intercambia en 155 mesas de cartas deportivas, Pokémon, TCG, cómics, Hot Wheels, memorabilia firmada, figuras de acción, Funko Pops y mucho más. Entrada gratis y regalos todo el día.",
-  "categories": [
-    {
-      "label": "Sports Cards",
-      "count": "54",
-      "labelEs": "Cartas deportivas"
-    },
-    {
-      "label": "Pokémon",
-      "count": "52",
-      "labelEs": "Pokémon"
-    },
-    {
-      "label": "Other TCG",
-      "count": "13",
-      "labelEs": "Otros TCG"
-    },
-    {
-      "label": "Comics",
-      "count": "8",
-      "labelEs": "Cómics"
-    },
-    {
-      "label": "Hot Wheels",
-      "count": "5",
-      "labelEs": "Hot Wheels"
-    },
-    {
-      "label": "Clothing & Memorabilia",
-      "count": "5",
-      "labelEs": "Ropa y memorabilia"
-    },
-    {
-      "label": "Toys & Other Collectibles",
-      "count": "9",
-      "labelEs": "Juguetes y otros coleccionables"
-    }
-  ],
   "perks": [
     {
       "title": "Free Entry",
