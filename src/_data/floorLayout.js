@@ -61,7 +61,7 @@ export default {
   height,
   // The floor is wide and its tables small, so on phones the map keeps this
   // width and scrolls sideways rather than shrinking the numbers away.
-  minWidth: "72rem",
+  minWidth: "68rem",
   tables,
   landmarks,
   pct: (v, total) => ((v / total) * 100).toFixed(3) + "%",
