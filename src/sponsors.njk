@@ -8,30 +8,47 @@ seoTitleEs: Patrocinadores del show
 description: The local card shops and collectible businesses that sponsor the Southwest Card & Collectible Show and its free giveaways in Las Cruces, NM.
 ---
 {% from "macros/bilingual.njk" import bilingual %}
+{% from "macros/event-when.njk" import eventDates %}
 <section class="page-hero wrapper">
-  <p class="kicker"><span data-i18n="sponsors.poweredBy">Powered by</span> {{ sponsors.poweredBy }}</p>
   <h1 class="glow" data-i18n="nav.sponsors">Sponsors</h1>
   <p class="lede">{{ bilingual(sponsors.intro, sponsors.introEs) }}</p>
   <p class="actions"><a class="btn" href="/sponsors/packages/" data-i18n="packages.become">Become a sponsor</a></p>
 </section>
-<section class="wrapper section">
+{#- One section per show (CMS "Sponsors by Show"): upcoming shows first, then
+    past ones. A sponsor with a link is one big clickable box. -#}
+{% for g in sponsors.shows | sponsorShows(collections.events) %}
+<section class="wrapper section sponsor-show" id="show-{{ g.event.date | htmlDateString }}">
+  <h2 class="section-title"><span>{{ bilingual(g.event.data.title, g.event.data.titleEs) }}</span></h2>
+  <p class="sponsor-show__when"><a href="{{ g.event.url }}">{{ eventDates(g.event.date, g.event.data.endDate) }}</a> · {{ g.event.data.venue }}</p>
+  {% if g.sponsors and g.sponsors.length %}
   <ul class="sponsor-grid">
-    {% for s in sponsors.list %}
-    <li class="sponsor">
-      {% if s.logo %}<img src="{{ s.logo }}" alt="" loading="lazy">{% endif %}
-      {% if s.link %}<a href="{{ s.link | safeUrl }}" rel="noopener">{{ s.name }}</a>{% else %}<span>{{ s.name }}</span>{% endif %}
-      <small data-i18n="tier.{{ s.tier | slugify }}">{{ s.tier }}</small>
+    {% for s in g.sponsors %}
+    {% set href = s.link | safeUrl %}
+    <li>
+      {% if href %}<a class="sponsor sponsor--link" href="{{ href }}" rel="noopener" target="_blank">{% else %}<div class="sponsor">{% endif %}
+        {% if s.logo %}<img src="{{ s.logo }}" alt="" loading="lazy">{% endif %}
+        <span class="sponsor__name">{{ s.name }}</span>
+        <small data-i18n="tier.{{ s.tier | slugify }}">{{ s.tier }}</small>
+      {% if href %}</a>{% else %}</div>{% endif %}
     </li>
     {% endfor %}
   </ul>
-</section>
-<section class="wrapper section">
-  <h2 class="section-title"><span data-i18n="sponsors.flyers">Sponsor flyers</span></h2>
-  <div class="feed-grid">
-    {% for f in sponsors.flyers %}
+  {% elif g.upcoming %}
+  <div class="sponsor-show__empty">
+    <p data-i18n="sponsors.soon">Sponsors for this show are being lined up now. Want your shop on this list?</p>
+    <p class="actions"><a class="btn btn--small" href="/sponsors/packages/" data-i18n="packages.become">Become a sponsor</a></p>
+  </div>
+  {% endif %}
+  {% if g.flyers and g.flyers.length %}
+  <div class="feed-grid sponsor-show__flyers">
+    {% for f in g.flyers %}
     <a class="feed-tile" href="{{ f.image | safeUrl }}"><img src="{{ f.image }}" alt="{{ f.alt }}"{% if f.altEs %} data-i18n-attr="alt:img.altEs" data-i18n-vars="{{ { text: f.altEs } | dump }}"{% endif %} loading="lazy"></a>
     {% endfor %}
   </div>
+  {% endif %}
+</section>
+{% endfor %}
+<section class="wrapper section">
   <div class="cta-panel">
     <h2 data-i18n="sponsors.ctaTitle">Want to sponsor a show?</h2>
     <p data-i18n="sponsors.ctaText">Get your shop in front of thousands of Southwest collectors — and help fund the giveaways.</p>

@@ -64,11 +64,19 @@ title: Home
 <section class="section section--band">
   <div class="wrapper">
     <h2 class="section-title"><span data-i18n="home.onTheFloor">What's on the floor</span></h2>
+    {#- Counts itself from the tables marked Taken in the CMS (Table Booking →
+        Reserved Tables), by each table's "What they sell". -#}
+    {% set floor = booking.tables | floorTally(booking.categories) %}
+    {% if floor.rows.length %}
     <ul class="tally">
-      {% for c in home.categories %}
+      {% for c in floor.rows %}
       <li><b>{{ c.count }}</b><span>{{ bilingual(c.label, c.labelEs) }}</span></li>
       {% endfor %}
     </ul>
+    <p class="center muted tally-note" data-i18n="home.floorNote" data-i18n-vars="{{ { taken: floor.total, total: floorLayout.tables.length } | dump }}">{{ floor.total }} of {{ floorLayout.tables.length }} tables booked so far for the next show.</p>
+    {% else %}
+    <p class="lede tally-empty" data-i18n="home.floorEmpty">Vendor tables for the next show are just opening up. Check back to see what's on the floor as vendors book.</p>
+    {% endif %}
     <p class="center">{% if booking.open %}<a class="btn btn--ghost" href="/vendors/#pick-a-table" data-i18n="home.pickTable">Pick a vendor table</a>{% else %}<a class="btn btn--ghost" href="/vendors/" data-i18n="home.vendorInfo">Vendor info</a>{% endif %}</p>
   </div>
 </section>

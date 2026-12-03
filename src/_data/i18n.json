@@ -31,6 +31,8 @@
 
   "home.h1": { "en": "card, Pokémon & collectible show in Las Cruces, NM", "es": "show de cartas, Pokémon y coleccionables en Las Cruces, NM" },
   "home.onTheFloor": { "en": "What's on the floor", "es": "Lo que vas a encontrar" },
+  "home.floorNote": { "en": "{taken} of {total} tables booked so far for the next show.", "es": "{taken} de {total} mesas reservadas hasta ahora para el próximo show." },
+  "home.floorEmpty": { "en": "Vendor tables for the next show are just opening up. Check back to see what's on the floor as vendors book.", "es": "Las mesas para vendedores del próximo show apenas se están abriendo. Vuelve pronto para ver qué habrá en el piso conforme se reserven." },
   "home.pickTable": { "en": "Pick a vendor table", "es": "Elige tu mesa de vendedor" },
   "home.vendorInfo": { "en": "Vendor info", "es": "Información para vendedores" },
   "home.showsTitle": { "en": "Shows & Trade Days", "es": "Shows y Trade Days" },
@@ -131,8 +133,7 @@
   "done.openInstagram": { "en": "Open Instagram", "es": "Abrir Instagram" },
   "done.openDiscord": { "en": "Open Discord", "es": "Abrir Discord" },
 
-  "sponsors.poweredBy": { "en": "Powered by", "es": "Presentado por" },
-  "sponsors.flyers": { "en": "Sponsor flyers", "es": "Flyers de patrocinadores" },
+  "sponsors.soon": { "en": "Sponsors for this show are being lined up now. Want your shop on this list?", "es": "Estamos reuniendo a los patrocinadores de este show. ¿Quieres que tu negocio aparezca aquí?" },
   "sponsors.ctaTitle": { "en": "Want to sponsor a show?", "es": "¿Quieres patrocinar un show?" },
   "sponsors.ctaText": { "en": "Get your shop in front of thousands of Southwest collectors — and help fund the giveaways.", "es": "Pon tu negocio frente a miles de coleccionistas del suroeste — y ayuda a financiar los regalos." },
   "sponsors.ctaButton": { "en": "Message us", "es": "Escríbenos" },

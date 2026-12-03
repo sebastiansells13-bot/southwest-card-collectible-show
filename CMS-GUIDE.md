@@ -28,8 +28,8 @@ You can update the Southwest Card & Collectible Show website yourself — no cod
   **Last Day VIP Early Entry** if it differs), e.g. "10 AM – 11 AM".
 - **News** — announcements and recaps (basically your Instagram posts). Each one has a
   title, short summary, date, image and text.
-- **Home Page** — the intro paragraph, the three perks, the table-by-table breakdown and
-  the "Giving back" section.
+- **Home Page** — the intro paragraph, the three perks and the "Giving back" section.
+  The "What's on the floor" numbers count themselves (see Table Booking below).
 - **Table Booking (Pick-a-Table)** — this is where you open and close vendor sign-ups.
   - **Taking Vendor Requests** is the on/off switch. Turn it ON when you're ready to
     take vendors for the next show: the floor map and request form appear on the
@@ -40,8 +40,12 @@ You can update the Southwest Card & Collectible Show website yourself — no cod
     later, once the site rebuilds. Use "Pending" while you're waiting on payment
     (striped on the map). Nothing changes on the map by itself when a request comes
     in or when you reply to it: the map only follows this list.
+  - Also pick **What They Sell** for each Taken table. The "What's on the floor"
+    numbers on the home page count Taken tables by that choice, so they go up on
+    their own as you book vendors (Pending tables don't count yet). With no tables
+    taken, the home page says tables are just opening up.
   - For a new show, update the show name and date and clear Reserved Tables to start
-    with a blank map.
+    with a blank map (and reset "What's on the floor" to zero).
   - Table requests arrive by email at **tables@swccshows.com**, which forwards to
     swccshow@gmail.com. Each one lists the tables, the vendor's contact details, what
     they sell and the link they'd like on their **Vendor Directory** listing; replying
@@ -51,8 +55,12 @@ You can update the Southwest Card & Collectible Show website yourself — no cod
 - **Vendor Directory** — the shops that set up at your shows, with their specialty,
   Instagram and website. Add new vendors as they book; the page has search and filters.
 - **Plan Your Visit Page** — the "What to bring" list and the visitor FAQ.
-- **Sponsors** — add, remove or reorder sponsors, with an optional logo and link. The
-  **Sponsor Packages Page** section sets the packages, prices and perks shown at
+- **Sponsors** — under **Sponsors by Show**, one entry per show: pick the show's
+  date, then add its sponsors (name, level, logo, link) and sponsor flyers. The
+  Sponsors page gets a section for each show, upcoming first. A sponsor that's in
+  several shows is added to each. When a sponsor has a link, their whole box on the
+  site is clickable and opens it. Add an upcoming show with no sponsors yet and the
+  page invites shops to sponsor it. The **Sponsor Packages Page** section sets the packages, prices and perks shown at
   /sponsors/packages/ (prices say "Contact us" until you fill them in). That page has
   a sponsor inquiry form: inquiries also arrive at tables@swccshows.com, with the
   package they want and the link for their Sponsors page listing (add it as the

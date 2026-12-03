@@ -77,7 +77,7 @@ content:
         type: object
         list:
           collapsible:
-            summary: "Table {fields.number} · {fields.status} · {fields.vendor}"
+            summary: "Table {fields.number} · {fields.status} · {fields.vendor} · {fields.category}"
         fields:
           - { name: number, label: Table Number, type: number, required: true }
           - name: status
@@ -87,8 +87,15 @@ content:
             options:
               values: [Taken, Pending, Not available]
           - { name: vendor, label: Vendor Name, type: string, description: "Read out to screen readers on the map. Optional." }
+          - name: category
+            label: What They Sell
+            type: select
+            description: Counts this table in "What's on the floor" on the home page once its status is Taken. Pick the vendor's main category.
+            options:
+              values: ["Sports Cards", "Pokémon", "Other TCG", "Comics", "Hot Wheels", "Clothing & Memorabilia", "Toys & Other Collectibles"]
       - name: categories
         label: '"What You Sell" Options'
+        description: Shown as checkboxes on the table request form and used for "What's on the floor" on the home page. If you rename or add one, ask your web person to update the Reserved Tables "What They Sell" list to match.
         type: object
         list:
           collapsible:
@@ -331,16 +338,6 @@ content:
           - { name: titleEs, label: Title (Spanish), type: string }
           - { name: text, label: Text, type: text }
           - { name: textEs, label: Text (Spanish), type: text }
-      - name: categories
-        label: Table Breakdown
-        type: object
-        list:
-          collapsible:
-            summary: "{fields.count} {fields.label}"
-        fields:
-          - { name: label, label: Category, type: string }
-          - { name: labelEs, label: Category (Spanish), type: string }
-          - { name: count, label: Number of Tables, type: string }
       - name: cause
         label: Giving Back Section
         type: object
@@ -449,38 +446,54 @@ content:
     fields:
       - { name: intro, label: Intro, type: text }
       - { name: introEs, label: Intro (Spanish), type: text }
-      - { name: poweredBy, label: Presenting Sponsor, type: string }
-      - name: list
-        label: Sponsors
+      - name: shows
+        label: Sponsors by Show
+        description: One entry per show. The Sponsors page gets a section for each, upcoming shows first. Add a show before its sponsors are in to show a "become a sponsor" note under it.
         type: object
         list:
           collapsible:
-            summary: "{fields.name}"
+            summary: "Show {fields.show}"
         fields:
-          - { name: name, label: Business Name, type: string, required: true }
-          - name: tier
-            label: Level
-            type: select
+          - name: show
+            label: Show Date
+            type: date
+            required: true
+            description: The show's first day, exactly as in Shows & Trade Days. This is how the section finds its show.
             options:
-              values: [Presenting, Sponsor, Giveaway Sponsor]
-          - { name: link, label: Website or Instagram Link, type: string }
-          - name: logo
-            label: Logo
-            type: image
-            options:
-              path: sponsors
-      - name: flyers
-        label: Sponsor Flyers
-        type: object
-        list: true
-        fields:
-          - name: image
-            label: Image
-            type: image
-            options:
-              path: posts
-          - { name: alt, label: Description, type: string }
-          - { name: altEs, label: Description (Spanish), type: string }
+              format: yyyy-MM-dd
+              time: false
+          - name: sponsors
+            label: Sponsors
+            type: object
+            list:
+              collapsible:
+                summary: "{fields.name} · {fields.tier}"
+            fields:
+              - { name: name, label: Business Name, type: string, required: true }
+              - name: tier
+                label: Level
+                type: select
+                default: Sponsor
+                options:
+                  values: [Presenting, Sponsor, Giveaway Sponsor]
+              - { name: link, label: Website or Instagram Link, type: string, description: "From the sponsor's sign-up form (Link for your sponsor listing). With a link, the sponsor's whole box on the site is clickable and opens it." }
+              - name: logo
+                label: Logo
+                type: image
+                options:
+                  path: sponsors
+          - name: flyers
+            label: Sponsor Flyers
+            type: object
+            list: true
+            fields:
+              - name: image
+                label: Image
+                type: image
+                options:
+                  path: posts
+              - { name: alt, label: Description, type: string }
+              - { name: altEs, label: Description (Spanish), type: string }
       - name: packages
         label: Sponsor Packages Page
         type: object

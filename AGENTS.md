@@ -68,6 +68,11 @@ the site diverges from the template.
   `sponsors.packages.formEndpoint` or else `booking.formEndpoint`). The table request
   form asks for a `directory_link` and the sponsor form for a `sponsor_link`; the
   organizer copies those into the CMS by hand.
+- **Sponsors**: `/sponsors/` has one section per show from `sponsors.shows` (CMS
+  "Sponsors by Show": `show` date, `sponsors`, `flyers`). The `sponsorShows` filter
+  pairs each group with the event of that date (upcoming first, then past; unmatched
+  dates are skipped). A sponsor with a `link` renders as a single `<a>` box. There's
+  no "presenting sponsor" banner any more.
 - **News**: `src/posts/*.md`, served at `/news/<file-slug>/`, shown as an
   Instagram-style grid.
 - **Table picker**: `/vendors/#pick-a-table`. Floor geometry is in
@@ -75,7 +80,10 @@ the site diverges from the template.
   tables, in the map image's own 2000×849 pixel units; the October 2026 layout is in
   git history). A landmark with `image` draws decorative art (the logo) in the empty
   corner, and `minWidth` keeps the map wide enough to read on phones (it scrolls).
-  Taken tables get a red X (`$red-x` in `variables.scss`). Which tables are taken lives in `booking.json` (CMS "Table Booking"), which lists only
+  Taken tables get a red X (`$red-x` in `variables.scss`). Each reserved table can
+  carry a `category` (one of `booking.categories`); the home page's "What's on the
+  floor" tally is built from Taken tables by category with the `floorTally` filter
+  (no hand-entered counts). Which tables are taken lives in `booking.json` (CMS "Table Booking"), which lists only
   non-open tables. The form posts to `booking.formEndpoint`: FormSubmit's AJAX endpoint for
   tables@swccshows.com (forwarded by Cloudflare Email Routing to swccshow@gmail.com).
   A response counts as sent only when its JSON says `success: "true"`, since FormSubmit
