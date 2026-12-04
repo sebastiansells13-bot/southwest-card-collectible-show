@@ -11,7 +11,7 @@
   "venue": "Las Cruces Convention Center",
   "intro": "Pick the table (or tables) you want on the floor map, then send us your request. We'll confirm your spot, and the map updates once it's locked in.",
   "introEs": "Elige la mesa (o mesas) que quieras en el mapa y envíanos tu solicitud. Confirmamos tu lugar y el mapa se actualiza en cuanto quede apartado.",
-  "maxTables": 4,
+  "maxTables": 6,
   "categories": [
     {
       "label": "Sports Cards",
