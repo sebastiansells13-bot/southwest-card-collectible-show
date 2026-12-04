@@ -90,6 +90,108 @@
       "status": "Taken",
       "vendor": "Back to the past",
       "category": "Clothing & Memorabilia"
+    },
+    {
+      "number": 86,
+      "status": "Taken",
+      "vendor": "Casual Collectibles",
+      "category": "Other TCG"
+    },
+    {
+      "number": 146,
+      "status": "Taken",
+      "vendor": "Kids Collectibles",
+      "category": "Hot Wheels"
+    },
+    {
+      "number": 147,
+      "status": "Taken",
+      "vendor": "Kids Collectibles",
+      "category": "Pokémon"
+    },
+    {
+      "number": 74,
+      "status": "Taken",
+      "vendor": " Zia pulls",
+      "category": "Pokémon"
+    },
+    {
+      "number": 75,
+      "status": "Taken",
+      "vendor": "Zia Pulls",
+      "category": "Pokémon"
+    },
+    {
+      "number": 76,
+      "status": "Taken",
+      "vendor": "Zia Pulls",
+      "category": "Pokémon"
+    },
+    {
+      "number": 77,
+      "status": "Taken",
+      "vendor": "Pumped Pulls",
+      "category": "Pokémon"
+    },
+    {
+      "number": 78,
+      "status": "Taken",
+      "vendor": "Pumped Pulls",
+      "category": "Pokémon"
+    },
+    {
+      "number": 141,
+      "status": "Taken",
+      "vendor": "Vintage Cavern",
+      "category": "Toys & Other Collectibles"
+    },
+    {
+      "number": 142,
+      "status": "Taken",
+      "vendor": "Vintage Cavern",
+      "category": "Toys & Other Collectibles"
+    },
+    {
+      "number": 143,
+      "status": "Taken",
+      "vendor": "Vintage Cavern",
+      "category": "Toys & Other Collectibles"
+    },
+    {
+      "number": 144,
+      "status": "Taken",
+      "vendor": "Vintage Cavern",
+      "category": "Toys & Other Collectibles"
+    },
+    {
+      "number": 41,
+      "status": "Taken",
+      "vendor": "Duke City",
+      "category": "Pokémon"
+    },
+    {
+      "number": 42,
+      "status": "Taken",
+      "vendor": "Duke City",
+      "category": "Other TCG"
+    },
+    {
+      "number": 43,
+      "status": "Taken",
+      "vendor": "Duke City",
+      "category": "Other TCG"
+    },
+    {
+      "number": 17,
+      "status": "Taken",
+      "vendor": "For keepsakes",
+      "category": "Sports Cards"
+    },
+    {
+      "number": 14,
+      "status": "Taken",
+      "vendor": "Las Cruces Buy Sell Trade Center",
+      "category": "Pokémon"
     }
   ],
   "categories": [
