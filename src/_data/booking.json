@@ -12,6 +12,80 @@
   "intro": "Pick the table (or tables) you want on the floor map, then send us your request. We'll confirm your spot, and the map updates once it's locked in.",
   "introEs": "Elige la mesa (o mesas) que quieras en el mapa y envíanos tu solicitud. Confirmamos tu lugar y el mapa se actualiza en cuanto quede apartado.",
   "maxTables": 6,
+  "tables": [
+    {
+      "number": 57,
+      "status": "Taken",
+      "vendor": "Kool Kards",
+      "category": "Sports Cards"
+    },
+    {
+      "number": 58,
+      "status": "Taken",
+      "vendor": "Southwest card collecting",
+      "category": "Sports Cards"
+    },
+    {
+      "number": 72,
+      "status": "Taken",
+      "vendor": "LV Collectibles",
+      "category": "Sports Cards"
+    },
+    {
+      "number": 155,
+      "status": "Taken",
+      "vendor": "Buck Naked Vintage",
+      "category": "Clothing & Memorabilia"
+    },
+    {
+      "number": 54,
+      "status": "Taken",
+      "vendor": "Hidden Gems",
+      "category": "Pokémon"
+    },
+    {
+      "number": 1,
+      "status": "Taken",
+      "vendor": "Hidden Gems",
+      "category": "Pokémon"
+    },
+    {
+      "number": 2,
+      "status": "Taken",
+      "vendor": "Cardboard Collex",
+      "category": "Sports Cards"
+    },
+    {
+      "number": 3,
+      "status": "Taken",
+      "vendor": "Cardboard Collex",
+      "category": "Sports Cards"
+    },
+    {
+      "number": 4,
+      "status": "Taken",
+      "vendor": "Kellez Cards",
+      "category": "Sports Cards"
+    },
+    {
+      "number": 51,
+      "status": "Taken",
+      "vendor": "Kahari’s Cards",
+      "category": "Pokémon"
+    },
+    {
+      "number": 50,
+      "status": "Taken",
+      "vendor": "Thunderbird Games",
+      "category": "Pokémon"
+    },
+    {
+      "number": 49,
+      "status": "Taken",
+      "vendor": "Thunderbird Games",
+      "category": "Pokémon"
+    }
+  ],
   "categories": [
     {
       "label": "Sports Cards",
