@@ -39,7 +39,7 @@
   "home.givingBack": { "en": "Giving back", "es": "Ayudando a la comunidad" },
   "home.latest": { "en": "Latest from the feed", "es": "Lo más reciente" },
   "home.neverMiss": { "en": "Never miss a drop", "es": "No te pierdas nada" },
-  "home.neverMissText": { "en": "Show dates, table sales, giveaways and trade nights hit our Discord first.", "es": "Fechas de shows, venta de mesas, regalos y noches de intercambio se anuncian primero en nuestro Discord." },
+  "home.neverMissText": { "en": "Show dates, table sales, giveaways and Trade Days hit our Discord first.", "es": "Fechas de shows, venta de mesas, regalos y Trade Days se anuncian primero en nuestro Discord." },
 
   "kind.show": { "en": "Show", "es": "Show" },
   "kind.tcg-show": { "en": "TCG Show", "es": "Show de TCG" },
@@ -47,6 +47,7 @@
 
   "event.date": { "en": "Date", "es": "Fecha" },
   "event.time": { "en": "Time", "es": "Horario" },
+  "date.rangeSep": { "en": " – ", "es": " y " },
   "event.hoursTba": { "en": "Hours TBA", "es": "Horario por confirmar" },
   "event.vipEarly": { "en": "VIP early entry", "es": "Entrada VIP anticipada" },
   "event.where": { "en": "Where", "es": "Lugar" },
@@ -61,7 +62,7 @@
 
   "shows.kicker": { "en": "Buy · Sell · Trade", "es": "Compra · Vende · Intercambia" },
   "shows.title": { "en": "Shows & Trade Days", "es": "Shows y Trade Days" },
-  "shows.lede": { "en": "Big convention-center shows with 155 tables, plus laid-back Trade Days with public seating, raffles and pizza.", "es": "Grandes shows en el centro de convenciones con 155 mesas, y Trade Days más relajados con asientos para el público, rifas y pizza." },
+  "shows.lede": { "en": "Big convention-center shows, plus laid-back Trade Days with public seating and raffles.", "es": "Grandes shows en el centro de convenciones, y Trade Days más relajados con asientos para el público y rifas." },
   "shows.upcoming": { "en": "Upcoming", "es": "Próximos" },
   "shows.none": { "en": "Next date coming soon —", "es": "Muy pronto la próxima fecha —" },
   "shows.joinToHear": { "en": "join the Discord to hear first.", "es": "únete al Discord para enterarte primero." },
@@ -172,7 +173,7 @@
   "visit.kicker": { "en": "Buy · Sell · Trade", "es": "Compra · Vende · Intercambia" },
   "visit.title": { "en": "Plan Your Visit", "es": "Planea tu visita" },
   "visit.nextShow": { "en": "Next show", "es": "Próximo show" },
-  "visit.watch": { "en": "The 2027 schedule is on the way. Follow along so you hear first:", "es": "El calendario 2027 viene en camino. Síguenos para enterarte primero:" },
+  "visit.watch": { "en": "Follow along so you hear about new show dates first:", "es": "Síguenos para enterarte primero de las nuevas fechas de shows:" },
   "visit.bring": { "en": "What to bring", "es": "Qué traer" },
   "visit.faq": { "en": "Questions", "es": "Preguntas" },
 

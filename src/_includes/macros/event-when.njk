@@ -15,8 +15,10 @@
 #}
 {% macro eventDates(date, endDate) %}
 {%- set sameYear = endDate and (date | yearNum) == (endDate | yearNum) -%}
-<time datetime="{{ date | htmlDateString }}" data-i18n-date="{{ 'longNoYear' if sameYear else 'long' }}">{{ (date | longDateNoYear) if sameYear else (date | longDate) }}</time>
-{%- if endDate %} – <time datetime="{{ endDate | htmlDateString }}" data-i18n-date="long">{{ endDate | longDate }}</time>{% endif -%}
+{#- Same month: Spanish reads "sábado 27 y domingo 28 de febrero de 2027". -#}
+{%- set sameMonth = sameYear and (date | monthShort) == (endDate | monthShort) -%}
+<time datetime="{{ date | htmlDateString }}" data-i18n-date="{{ 'longNoYear' if sameYear else 'long' }}"{% if sameMonth %} data-i18n-date-es="weekdayDay"{% endif %}>{{ (date | longDateNoYear) if sameYear else (date | longDate) }}</time>
+{%- if endDate %}<span data-i18n="date.rangeSep"> – </span><time datetime="{{ endDate | htmlDateString }}" data-i18n-date="long">{{ endDate | longDate }}</time>{% endif -%}
 {% endmacro %}
 {% macro dayLabel(iso) %}<time datetime="{{ iso }}" data-i18n-date="weekdayShort">{{ iso | weekdayShort }}</time>{% endmacro %}
 {% macro eventHours(d, date, mode="block") %}

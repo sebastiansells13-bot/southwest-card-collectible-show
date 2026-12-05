@@ -30,7 +30,7 @@ permalink: /visit/
       {% set ev = next %}{% include "components/calendar-buttons.njk" %}
       {% else %}
       <p class="visit-card__big" data-i18n="hero.nextSoon">Next show date dropping soon</p>
-      <p><span data-i18n="visit.watch">The 2027 schedule is on the way. Follow along so you hear first:</span></p>
+      <p><span data-i18n="visit.watch">Follow along so you hear about new show dates first:</span></p>
       <p class="actions actions--start">
         <a class="btn btn--small" href="{{ business.social.discord | safeUrl }}" rel="noopener" data-i18n="cta.joinDiscord">Join the Discord</a>
         <a class="btn btn--small btn--ghost" href="{{ business.social.instagram | safeUrl }}" rel="noopener" data-i18n="cta.followInstagram">Follow on Instagram</a>
