@@ -8,9 +8,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const dialog = document.createElement("dialog");
   dialog.className = "lightbox";
+  dialog.setAttribute("aria-label", t("gallery.viewer"));
   dialog.innerHTML =
     '<img class="lightbox__img" alt="">' +
-    '<p class="lightbox__caption" aria-live="polite"></p>' +
+    '<p class="lightbox__caption"></p>' +
     '<button type="button" class="lightbox__btn lightbox__prev" data-label="gallery.prev">‹</button>' +
     '<button type="button" class="lightbox__btn lightbox__next" data-label="gallery.next">›</button>' +
     '<button type="button" class="lightbox__btn lightbox__close" data-label="gallery.close">×</button>';
@@ -50,7 +51,10 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   // The dialog is built after i18n.js ran, so label its buttons here and
   // again on every language switch.
-  const label = () => dialog.querySelectorAll("[data-label]").forEach((b) => b.setAttribute("aria-label", t(b.dataset.label)));
+  const label = () => {
+    dialog.setAttribute("aria-label", t("gallery.viewer"));
+    dialog.querySelectorAll("[data-label]").forEach((b) => b.setAttribute("aria-label", t(b.dataset.label)));
+  };
   label();
   window.addEventListener("lang:changed", label);
 });

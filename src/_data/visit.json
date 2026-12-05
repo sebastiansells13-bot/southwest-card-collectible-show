@@ -25,6 +25,12 @@
   ],
   "faqs": [
     {
+      "q": "What do TCG, slabs and grails mean?",
+      "qEs": "¿Qué significan TCG, slabs y grails?",
+      "a": "TCG = trading card games like Pokémon and Magic; slabs = graded cards sealed in a hard case; a grail = the card you've always wanted.",
+      "aEs": "TCG = juegos de cartas coleccionables como Pokémon y Magic; slabs = cartas gradeadas (slabs) selladas en un estuche rígido; un grail = esa carta que siempre has querido."
+    },
+    {
       "q": "How much does it cost to get in?",
       "qEs": "¿Cuánto cuesta la entrada?",
       "a": "Our big Card & Collectible Shows and Trade Days are free. Some smaller events have a small entry fee — the Mini TCG Show is $2, and kids 12 and under get in free. Each show's page lists its entry.",

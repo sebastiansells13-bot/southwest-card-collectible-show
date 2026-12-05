@@ -166,7 +166,7 @@ content:
       - name: time
         label: Hours
         type: string
-        description: General-entry hours, e.g. 10 AM – 5 PM. For a multi-day show, the first day's hours. Leave blank until the hours are announced; the site shows "Hours TBA".
+        description: General-entry hours, e.g. 10 AM – 5 PM. For a multi-day show, the first day's hours. Leave blank until the hours are announced; the site shows "Hours coming soon".
       - name: endTime
         label: Last Day Hours (multi-day shows)
         type: string
@@ -238,7 +238,7 @@ content:
             type: image
             options:
               path: recaps
-          - { name: alt, label: Description, type: string, description: "What's in the photo, for screen readers, e.g. \"Collectors at the Cardboard Collex booth\"" }
+          - { name: alt, label: Description, type: string, required: true, description: "What's in the photo, for screen readers, e.g. \"Collectors at the Cardboard Collex booth\"" }
           - { name: altEs, label: Description (Spanish), type: string }
       - name: promos
         label: Flyers & Maps
@@ -253,7 +253,7 @@ content:
             type: image
             options:
               path: posts
-          - { name: alt, label: Description, type: string, description: "e.g. Vendor map for the Mini TCG Show" }
+          - { name: alt, label: Description, type: string, required: true, description: "e.g. Vendor map for the Mini TCG Show" }
           - { name: altEs, label: Description (Spanish), type: string }
       - name: galleryCredit
         label: Photo Credit
@@ -475,7 +475,7 @@ content:
                 type: select
                 default: Sponsor
                 options:
-                  values: [Presenting, Sponsor, Giveaway Sponsor]
+                  values: [Presenting Sponsor, Sponsor, Giveaway Sponsor]
               - { name: link, label: Website or Instagram Link, type: string, description: "From the sponsor's sign-up form (Link for your sponsor listing). With a link, the sponsor's whole box on the site is clickable and opens it." }
               - name: logo
                 label: Logo
@@ -492,7 +492,7 @@ content:
                 type: image
                 options:
                   path: posts
-              - { name: alt, label: Description, type: string }
+              - { name: alt, label: Description, type: string, required: true }
               - { name: altEs, label: Description (Spanish), type: string }
       - name: packages
         label: Sponsor Packages Page

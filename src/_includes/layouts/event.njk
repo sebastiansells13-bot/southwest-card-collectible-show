@@ -7,6 +7,11 @@ layout: layouts/base.njk
   <p class="kicker" data-i18n="kind.{{ kind | slugify }}">{{ kind }}</p>
   <h1 class="glow">{{ bilingual(title, titleEs) }}</h1>
 </section>
+{% set showUpcoming = (endDate or page.date) | isUpcoming %}
+{% if not showUpcoming %}
+{% set nextShow = collections.events | upcoming | first %}
+<div class="wrapper"><p class="page-notice" role="note"><b data-i18n="event.ended">This show has ended.</b> {% if nextShow %}<a href="{{ nextShow.url }}" data-i18n="event.seeNext">See the next show</a>{% else %}<a href="/shows/" data-i18n="event.seeAll">See all shows</a>{% endif %}</p></div>
+{% endif %}
 <div class="wrapper event-detail">
   <div class="arch arch--flyer">
     {% if flyer %}<img src="{{ flyer }}" alt="{{ title }} flyer, {{ page.date | longDate }}, {{ venue }}" data-i18n-attr="alt:img.flyerOf" data-i18n-vars="{{ { name: titleEs or title } | dump }}">{% endif %}
@@ -26,11 +31,12 @@ layout: layouts/base.njk
     <div class="prose"{% if bodyEs %} data-i18n-lang="en"{% endif %}>{{ content | safe }}</div>
     {% if bodyEs %}<div class="prose" data-i18n-lang="es" hidden>{{ bodyEs | safe }}</div>{% endif %}
     <p class="actions">
+      {% if showUpcoming and booking.open %}<a class="btn" href="/vendors/#pick-a-table" data-i18n="event.getTable">Get a table</a>{% endif %}
       {% if mapLink %}<a class="btn" href="{{ mapLink | safeUrl }}" rel="noopener" data-i18n="event.directions">Get directions</a>{% endif %}
       <a class="btn btn--ghost" href="/visit/" data-i18n="event.planVisit">Plan your visit</a>
       <a class="btn btn--ghost" href="/shows/" data-i18n="event.allShows">All shows</a>
     </p>
-    {% if (endDate or page.date) | isUpcoming %}
+    {% if showUpcoming %}
     {% set ev = collections.events | getCollectionItem(page) %}
     {% if ev %}{% include "components/calendar-buttons.njk" %}{% endif %}
     {% endif %}

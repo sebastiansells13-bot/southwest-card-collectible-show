@@ -78,7 +78,7 @@
       "sponsors": [
         {
           "name": "Hidden Gems",
-          "tier": "Presenting",
+          "tier": "Presenting Sponsor",
           "link": "",
           "logo": ""
         },
@@ -181,6 +181,11 @@
         "value": "1,400+",
         "label": "Instagram followers",
         "labelEs": "seguidores en Instagram"
+      },
+      {
+        "value": "12",
+        "label": "local sponsors at our October show",
+        "labelEs": "patrocinadores locales en nuestro show de octubre"
       },
       {
         "value": "Free",

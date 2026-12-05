@@ -1,14 +1,14 @@
 {
   "kicker": "Made for collectors · By collectors",
   "kickerEs": "Hecho para coleccionistas · Por coleccionistas",
-  "intro": "Buy, sell and trade with 155 tables of sports cards, Pokémon, TCG, comics, Hot Wheels, signed memorabilia, action figures, Funko Pops and more. Free entry, free giveaways all day.",
+  "intro": "Buy, sell and trade with 155 tables of sports cards, Pokémon, TCG, comics, Hot Wheels, signed memorabilia, action figures, Funko Pops and more. Free entry and giveaways all day.",
   "introEs": "Compra, vende e intercambia en 155 mesas de cartas deportivas, Pokémon, TCG, cómics, Hot Wheels, memorabilia firmada, figuras de acción, Funko Pops y mucho más. Entrada gratis y regalos todo el día.",
   "perks": [
     {
       "title": "Free Entry",
-      "text": "No ticket, no cover at our big shows and Trade Days. Bring your binder and walk right in.",
+      "text": "No ticket, no cover. Bring your binder and walk right in.",
       "titleEs": "Entrada gratis",
-      "textEs": "Sin boleto ni cover en nuestros grandes shows y Trade Days. Trae tu carpeta y pásale."
+      "textEs": "Sin boleto ni cover. Trae tu carpeta y pásale."
     },
     {
       "title": "Giveaways All Day",

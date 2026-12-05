@@ -10,12 +10,13 @@
   <input type="hidden" name="_template" value="table">
   <input type="hidden" name="language" value="en">
   <div class="booking-form__grid">
-    <label><span data-i18n="form.name">Your name</span><input name="name" type="text" autocomplete="name" maxlength="100" required></label>
-    <label><span data-i18n="form.business">Business / shop name</span><input name="business" type="text" autocomplete="organization" maxlength="120" required></label>
-    <label><span data-i18n="form.email">Email</span><input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+    <label><span><span data-i18n="form.name">Your name</span> <small class="req" data-i18n="form.required">(required)</small></span><input name="name" type="text" autocomplete="name" maxlength="100" required></label>
+    <label><span><span data-i18n="form.business">Business / shop name</span> <small class="req" data-i18n="form.required">(required)</small></span><input name="business" type="text" autocomplete="organization" maxlength="120" required></label>
+    <label><span><span data-i18n="form.email">Email</span> <small class="req" data-i18n="form.required">(required)</small></span><input name="email" type="email" autocomplete="email" maxlength="254" required></label>
     <label><span data-i18n="form.phone">Phone</span><input name="phone" type="tel" autocomplete="tel" maxlength="30"></label>
-    <label class="booking-form__wide"><span data-i18n="sponsorForm.package">Package you're interested in</span>
-      <select name="package">
+    <label class="booking-form__wide"><span><span data-i18n="sponsorForm.package">Package you're interested in</span> <small class="req" data-i18n="form.required">(required)</small></span>
+      <select name="package" required>
+        <option value="" data-i18n="sponsorForm.choose">Choose one…</option>
         {% for tier in pk.tiers %}<option value="{{ tier.name }}">{{ tier.name }}{% if tier.nameEs %} / {{ tier.nameEs }}{% endif %}</option>{% endfor %}
         <option value="Not sure yet" data-i18n="sponsorForm.notSure">Not sure yet</option>
       </select>
@@ -30,9 +31,12 @@
   <button class="btn" type="submit" data-i18n="sponsorForm.submit">Send sponsor inquiry</button>
 </form>
 <div class="booking-done" data-form-done hidden tabindex="-1">
-  <h3 class="glow" data-i18n="sponsorForm.doneTitle">Thanks!</h3>
-  <p data-form-sent hidden>{{ bilingual(pk.contactNote, pk.contactNoteEs) }}</p>
+  <div data-form-sent hidden>
+    <h3 class="glow" data-i18n="sponsorForm.doneTitle">Thanks!</h3>
+    <p>{{ bilingual(pk.contactNote, pk.contactNoteEs) }}</p>
+  </div>
   <div data-form-manual hidden>
+    <h3 class="glow" data-i18n="sponsorForm.manualTitle">One more step: send it to us</h3>
     <p data-i18n="sponsorForm.copyIntro">Copy your inquiry below and send it to us on Instagram or by email.</p>
     <textarea data-form-summary rows="8" readonly aria-label="Your request" data-i18n-attr="aria-label:done.summaryLabel"></textarea>
     <p class="actions">

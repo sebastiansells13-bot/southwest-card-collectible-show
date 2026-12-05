@@ -15,6 +15,8 @@ $color-border: #1b2a42;
 $color-snow: #f4fbff;
 $color-tube: #e6f8ff;
 $color-taken: #ff3b3b;
+// Form field outlines: 4.3:1+ against both the page and panel backgrounds (WCAG 1.4.11).
+$color-field-border: #687b93;
 
 // Two corner-to-corner strokes: the red X on booked tables in the floor map.
 $red-x:
