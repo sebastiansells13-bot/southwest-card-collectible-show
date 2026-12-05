@@ -47,7 +47,6 @@
 
   "event.date": { "en": "Date", "es": "Fecha" },
   "event.time": { "en": "Time", "es": "Horario" },
-  "date.rangeSep": { "en": " – ", "es": " y " },
   "event.hoursTba": { "en": "Hours TBA", "es": "Horario por confirmar" },
   "event.vipEarly": { "en": "VIP early entry", "es": "Entrada VIP anticipada" },
   "event.where": { "en": "Where", "es": "Lugar" },
@@ -159,6 +158,7 @@
   "countdown.days": { "en": "Doors open in {days}d {hours}h", "es": "Abrimos en {days} d {hours} h" },
   "countdown.hours": { "en": "Doors open in {hours}h {mins}m", "es": "Abrimos en {hours} h {mins} min" },
   "countdown.open": { "en": "Doors are open now!", "es": "¡Ya estamos abiertos!" },
+  "date.rangeSep": { "en": " – ", "es": " y " },
 
   "gallery.promos": { "en": "Flyers & maps", "es": "Flyers y mapas" },
   "gallery.title": { "en": "Show recap", "es": "Resumen del show" },
