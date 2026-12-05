@@ -6,7 +6,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const search = document.getElementById("directory-search");
   const chips = [...document.querySelectorAll(".directory-filters .chip")];
   const empty = document.getElementById("directory-empty");
+  const t = window.t || ((key) => key);
   let specialty = "";
+  // Polite live region: says how many vendors are left after the visitor filters.
+  const status = document.createElement("p");
+  status.className = "sr-only";
+  status.setAttribute("role", "status");
+  empty.parentNode.insertBefore(status, empty);
 
   function apply() {
     const q = search.value.trim().toLowerCase();
@@ -17,6 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (match) shown++;
     });
     empty.hidden = shown > 0;
+    status.textContent = t(shown === 1 ? "directory.shown1" : "directory.shownN", { count: shown });
   }
 
   search.addEventListener("input", apply);

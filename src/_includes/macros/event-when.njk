@@ -4,7 +4,7 @@
   "Saturday, February 27 – Sunday, February 28, 2027" (the year shows once
   when both days fall in the same year). Each date is its
   own <time data-i18n-date> so the Spanish toggle localizes both. A blank
-  Hours field shows "Hours TBA" until the organizer announces them.
+  Hours field shows "Hours coming soon" until the organizer announces them.
 
   eventHours(d, date, mode) takes the event's data (time, endDate, endTime,
   vipTime, endVipTime) and its first date. `time` is general-entry hours.
@@ -22,7 +22,7 @@
 {% macro eventHours(d, date, mode="block") %}
 {%- set sep = ", " if mode == "inline" else "<br>" -%}
 {%- if not d.time -%}
-<span data-i18n="event.hoursTba">Hours TBA</span>
+<span data-i18n="event.hoursTba">Hours coming soon</span>
 {%- else -%}
 {%- set perDay = d.endDate and (d.endTime or d.endVipTime) -%}
 {%- set firstIso = date | htmlDateString -%}

@@ -11,4 +11,4 @@
   standalone paragraph). `isSafe` marks `en`/`es` as already-safe HTML
   (e.g. business.bio, a rich-text CMS field) so it isn't re-escaped.
 #}
-{% macro bilingual(en, es, tag="span", isSafe=false) %}{% if es %}<{{ tag }} data-i18n-lang="en">{{ (en | safe) if isSafe else en }}</{{ tag }}><{{ tag }} data-i18n-lang="es" hidden>{{ (es | safe) if isSafe else es }}</{{ tag }}>{% else %}{{ (en | safe) if isSafe else en }}{% endif %}{% endmacro %}
+{% macro bilingual(en, es, tag="span", isSafe=false) %}{% if es %}<{{ tag }} data-i18n-lang="en">{{ (en | safe) if isSafe else en }}</{{ tag }}><{{ tag }} data-i18n-lang="es" hidden>{{ (es | safe) if isSafe else es }}</{{ tag }}>{% elif en %}<span lang="en">{{ (en | safe) if isSafe else en }}</span>{% endif %}{% endmacro %}
