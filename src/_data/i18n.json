@@ -99,7 +99,7 @@
   "picker.selected1": { "en": "1 table selected", "es": "1 mesa seleccionada" },
   "picker.selectedN": { "en": "{count} tables selected", "es": "{count} mesas seleccionadas" },
   "picker.max": { "en": "You can request up to {max} tables — tap one to remove it first.", "es": "Puedes pedir hasta {max} mesas — toca una para quitarla primero." },
-  "picker.tooMany": { "en": "You can request up to {max} tables — remove a few from your list.", "es": "Puedes pedir hasta {max} mesas — quita algunas de tu lista." },
+  "picker.tooMany": { "en": "You can request up to {max} tables, so we kept the first {max}. Check your list before you send it.", "es": "Puedes pedir hasta {max} mesas, así que dejamos las primeras {max}. Revisa tu lista antes de enviarla." },
   "picker.notAvailable": { "en": "Not available: {list}. Pick an open table on the map.", "es": "No disponibles: {list}. Elige una mesa disponible en el mapa." },
   "picker.pickOne": { "en": "Pick at least one open table.", "es": "Elige al menos una mesa disponible." },
 
