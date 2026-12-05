@@ -12,7 +12,7 @@
         <li><a href="{{ business.social.instagram | safeUrl }}" rel="noopener">Instagram {{ business.social.instagramHandle }}</a></li>
         <li><a href="{{ business.social.discord | safeUrl }}" rel="noopener" data-i18n="footer.discord">Discord community</a></li>
         {% if business.social.facebook %}<li><a href="{{ business.social.facebook | safeUrl }}" rel="noopener">Facebook</a></li>{% endif %}
-        {% if business.email %}<li><a href="mailto:{{ business.email }}">{{ business.email }}</a></li>{% endif %}
+        {% if business.email %}<li><!--email_off--><a href="mailto:{{ business.email }}">{{ business.email }}</a><!--/email_off--></li>{% endif %}
       </ul>
     </div>
     <div>

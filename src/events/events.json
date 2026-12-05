@@ -2,8 +2,8 @@
   "layout": "layouts/event.njk",
   "permalink": "/shows/{{ page.date | htmlDateString }}-{{ page.fileSlug }}/",
   "eleventyComputed": {
-    "seoTitle": "{{ title | safe }} – {{ page.date | usDate }}",
+    "seoTitle": "{{ address | eventCity | safe }} {{ kind | eventKindLabel | safe }} – {{ page.date | dateRangeShort(endDate) }}{% if not entryPrice %} | Free Entry{% endif %}",
     "seoTitleEs": "{{ (titleEs or title) | safe }} – {{ page.date | esDate }}",
-    "description": "{{ kind | safe }} on {{ page.date | dateRangeText(endDate) }}{% if time %}, {{ time | safe }}{% if endTime %} ({{ endDate | weekdayShort }} {{ endTime | safe }}){% endif %}{% endif %}, at {{ venue | safe }}, {{ address | safe }}. {% if entryPrice %}Entry ${{ entryPrice }}{% if entryNote %} ({{ entryNote | safe }}){% endif %}.{% else %}Free entry.{% endif %}"
+    "description": "{% if not entryPrice %}Free {% endif %}{{ kind | eventKindLabel | safe }} on {{ page.date | dateRangeText(endDate) }} at {{ venue | safe }} in {{ address | eventPlace | safe }}.{% if entryPrice %} Entry ${{ entryPrice }}{% if entryNote %} ({{ entryNote | safe }}){% endif %}.{% endif %}{% if time %}{% if endDate and endTime %} {{ page.date | weekdayShort }} {{ time | safe }}, {{ endDate | weekdayShort }} {{ endTime | safe }}.{% else %} Hours: {{ time | safe }}.{% endif %}{% endif %}"
   }
 }
