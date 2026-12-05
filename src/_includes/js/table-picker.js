@@ -32,6 +32,7 @@ document.addEventListener("DOMContentLoaded", () => {
     input.value = picked.join(", ");
     if (picked.length) say(picked.length > 1 ? "picker.selectedN" : "picker.selected1", { count: picked.length });
     else say(null);
+    if (picked.length) clearInvalid(input);
   }
 
   buttons.forEach((b, n) => {
@@ -45,12 +46,17 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  let tooMany = false; // typed more open tables than the max allows
   input.addEventListener("change", () => {
-    const typed = [...new Set(input.value.match(/\d+/g) || [])];
+    // "07" counts as table 7.
+    const typed = [...new Set((input.value.match(/\d+/g) || []).map((n) => String(Number(n))))];
     const bad = typed.filter((n) => !isOpen(n));
-    picked = typed.filter(isOpen).slice(0, max).sort((a, b) => a - b);
+    const open = typed.filter(isOpen).sort((a, b) => a - b);
+    tooMany = open.length > max;
+    picked = open.slice(0, max);
     render();
-    if (bad.length) say("picker.notAvailable", { list: bad.join(", ") });
+    if (tooMany) say("picker.tooMany", { max });
+    else if (bad.length) say("picker.notAvailable", { list: bad.join(", ") });
   });
 
   // The summary is for the organizer, so it stays in English whatever
@@ -84,19 +90,35 @@ document.addEventListener("DOMContentLoaded", () => {
   let errKey = null;
   function showError(key) {
     errKey = key;
-    err.textContent = key ? t(key) : "";
+    err.textContent = key ? t(key, { max }) : "";
     err.hidden = !key;
   }
+  // Mark the fields the error message is about (cleared as soon as they're edited).
+  function clearInvalid(f) {
+    f.removeAttribute("aria-invalid");
+    f.removeAttribute("aria-describedby");
+  }
+  function markInvalid(fields) {
+    form.querySelectorAll("[aria-invalid]").forEach(clearInvalid);
+    fields.forEach((f) => {
+      f.setAttribute("aria-invalid", "true");
+      f.setAttribute("aria-describedby", "form-error");
+    });
+  }
+  form.querySelectorAll("[required]").forEach((f) => f.addEventListener("input", () => clearInvalid(f)));
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     input.dispatchEvent(new Event("change"));
     const missing = [...form.querySelectorAll("[required]")].filter((f) => !f.value.trim() || !f.checkValidity());
-    if (!picked.length || missing.length) {
-      showError(!picked.length ? "picker.pickOne" : "form.needContact");
-      (missing[0] || input).focus();
+    if (!picked.length || tooMany || missing.length) {
+      showError(tooMany ? "picker.tooMany" : !picked.length ? "picker.pickOne" : "form.needContact");
+      const bad = !picked.length || tooMany ? [input, ...missing.filter((f) => f !== input)] : missing;
+      markInvalid(bad);
+      bad[0].focus();
       return;
     }
+    markInvalid([]);
     showError(null);
     form.elements.language.value = window.i18nLang ? window.i18nLang() : "en";
     const data = new FormData(form);

@@ -20,7 +20,9 @@
     <li><i class="swatch swatch--taken"></i><span data-i18n="picker.taken">Taken</span></li>
   </ul>
 
-  <div class="floor-scroll" tabindex="0" aria-label="Floor map, scrolls sideways" data-i18n-attr="aria-label:picker.mapLabel">
+  <p class="floor-skip"><a href="#tables-input" data-i18n="picker.skipMap">Skip the map — type table numbers instead</a></p>
+
+  <div class="floor-scroll" role="region" tabindex="0" aria-label="Floor map, scrolls sideways" data-i18n-attr="aria-label:picker.mapLabel">
     <div class="floor" style="aspect-ratio: {{ W }} / {{ H }}{% if floorLayout.minWidth %}; min-width: {{ floorLayout.minWidth }}{% endif %}">
       {% for l in floorLayout.landmarks %}
       {% if l.image %}
@@ -48,14 +50,14 @@
     <input type="hidden" name="show" value="{{ booking.showName }} ({{ booking.showDate }})">
     <input type="hidden" name="language" value="en">
     <div class="booking-form__tables">
-      <label for="tables-input"><span data-i18n="picker.tablesLabel">Tables you want</span> <small data-i18n="picker.upTo" data-i18n-vars="{{ { max: booking.maxTables } | dump }}">(up to {{ booking.maxTables }})</small></label>
+      <label for="tables-input"><span data-i18n="picker.tablesLabel">Tables you want</span> <small data-i18n="picker.upTo" data-i18n-vars="{{ { max: booking.maxTables } | dump }}">(up to {{ booking.maxTables }})</small> <small class="req" data-i18n="form.required">(required)</small></label>
       <input id="tables-input" name="tables" type="text" inputmode="numeric" maxlength="40" placeholder="Tap tables on the map, or type e.g. 42, 43" data-i18n-placeholder="picker.tablesPlaceholder" autocomplete="off" required>
       <p class="booking-form__msg" id="tables-msg" aria-live="polite"></p>
     </div>
     <div class="booking-form__grid">
-      <label><span data-i18n="form.name">Your name</span><input name="name" type="text" autocomplete="name" maxlength="100" required></label>
+      <label><span><span data-i18n="form.name">Your name</span> <small class="req" data-i18n="form.required">(required)</small></span><input name="name" type="text" autocomplete="name" maxlength="100" required></label>
       <label><span data-i18n="form.business">Business / shop name</span><input name="business" type="text" autocomplete="organization" maxlength="120"></label>
-      <label><span data-i18n="form.email">Email</span><input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+      <label><span><span data-i18n="form.email">Email</span> <small class="req" data-i18n="form.required">(required)</small></span><input name="email" type="email" autocomplete="email" maxlength="254" required></label>
       <label><span data-i18n="form.phone">Phone</span><input name="phone" type="tel" autocomplete="tel" maxlength="30"></label>
       <label><span data-i18n="form.instagram">Instagram handle</span><input name="instagram" type="text" maxlength="60" placeholder="@yourshop" data-i18n-placeholder="form.instagramPlaceholder"></label>
       <label class="booking-form__wide"><span><span data-i18n="form.directoryLink">Link for your Vendor Directory listing</span> <small data-i18n="form.directoryLinkHint">(website, Instagram or online shop — optional)</small></span><input name="directory_link" type="text" inputmode="url" autocomplete="url" maxlength="300" placeholder="https://" data-i18n-placeholder="form.linkPlaceholder"></label>

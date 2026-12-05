@@ -10,6 +10,8 @@ body {
 
 html {
   color-scheme: dark;
+  // Sticky header is ~4rem tall; keep anchored/focused items clear of it.
+  scroll-padding-top: 5rem;
 }
 
 body {

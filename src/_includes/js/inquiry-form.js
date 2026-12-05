@@ -17,6 +17,13 @@ document.addEventListener("DOMContentLoaded", () => {
       err.hidden = !key;
     }
     window.addEventListener("lang:changed", () => { if (errKey) showError(errKey); });
+    // Mark the fields the error is about; cleared as soon as they're edited.
+    if (!err.id) err.id = `${form.id || "inquiry"}-error`;
+    const clearInvalid = (f) => { f.removeAttribute("aria-invalid"); f.removeAttribute("aria-describedby"); };
+    form.querySelectorAll("[required]").forEach((f) => {
+      f.addEventListener("input", () => clearInvalid(f));
+      f.addEventListener("change", () => clearInvalid(f));
+    });
 
     // The summary goes to the organizers, so it stays in English.
     function summary(data) {
@@ -46,8 +53,10 @@ document.addEventListener("DOMContentLoaded", () => {
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const missing = [...form.querySelectorAll("[required]")].filter((f) => !f.value.trim() || !f.checkValidity());
+      form.querySelectorAll("[aria-invalid]").forEach(clearInvalid);
       if (missing.length) {
         showError("sponsorForm.needContact");
+        missing.forEach((f) => { f.setAttribute("aria-invalid", "true"); f.setAttribute("aria-describedby", err.id); });
         missing[0].focus();
         return;
       }
