@@ -14,13 +14,21 @@
     }
   }
 
+  // The language in use: the toggle's choice if saved, else what
+  // lang-early.js resolved (?lang=, or the browser's preferred language).
+  let current = window.i18nInitialLang === "es" ? "es" : "en";
   function i18nLang() {
     try {
-      return localStorage.getItem("lang") === "es" ? "es" : "en";
+      const stored = localStorage.getItem("lang");
+      if (stored === "es" || stored === "en") return stored;
     } catch (err) {
-      return "en";
+      // Storage blocked: use this page view's language.
     }
+    return current;
   }
+  window.i18nSetLang = function (lang) {
+    current = lang === "es" ? "es" : "en";
+  };
 
   // t("picker.selected", {count: 2}) looks up the key in the current
   // language (falling back to English, then to the key itself) and fills

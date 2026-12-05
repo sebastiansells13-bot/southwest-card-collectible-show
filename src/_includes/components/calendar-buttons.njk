@@ -3,7 +3,7 @@
     with hours, since a link holds one event); Apple/Outlook get the .ics file
     from shows-ics.njk, which has every day. -#}
 {%- set times = ev.date | eventTimes(ev.data.time, ev.data.endDate, ev.data.endTime) -%}
-{%- set entryText = ("Entry $" + ev.data.entryPrice + ((" (" + ev.data.entryNote + ")") if ev.data.entryNote else "") + ". ") if ev.data.entryPrice else "Free entry. " -%}
+{%- set entryText = ("Entry $" + ev.data.entryPrice + ((" (" + ev.data.entryNote + ")") if ev.data.entryNote else "") + " / Entrada $" + ev.data.entryPrice + ((" (" + (ev.data.entryNoteEs or ev.data.entryNote) + ")") if ev.data.entryNote else "") + ". ") if ev.data.entryPrice else "Free entry / Entrada gratis. " -%}
 {%- set gcalBase = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + (ev.data.title | urlencode)
   + "&location=" + ((ev.data.venue + ", " + ev.data.address) | urlencode)
   + "&details=" + ((entryText + metadata.url + ev.url) | urlencode) -%}

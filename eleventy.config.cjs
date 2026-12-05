@@ -152,22 +152,50 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter("eventTimes", (dateObj, hours, endDateObj, endHours) => {
     const first = DateTime.fromJSDate(dateObj, { zone: "utc" });
     const last = endDateObj ? DateTime.fromJSDate(endDateObj, { zone: "utc" }) : first;
-    const at = (day, m) => {
-      let hour = Number(m[1]) % 12;
-      if (m[3].toUpperCase() === "P") hour += 12;
-      return DateTime.fromObject(
-        { year: day.year, month: day.month, day: day.day, hour, minute: Number(m[2] || 0) },
+    if (last < first) {
+      throw new Error(
+        `Event "endDate" (${last.toISODate()}) is before its start date (${first.toISODate()}). ` +
+          "Fix the dates in the show's CMS entry (src/events/)."
+      );
+    }
+    const at = (day, t) =>
+      DateTime.fromObject(
+        { year: day.year, month: day.month, day: day.day, hour: t.hour, minute: t.minute },
         { zone: "America/Denver" }
-      ).toISO({ suppressMilliseconds: true });
-    };
-    const parse = (text) => [...String(text || "").matchAll(/(\d{1,2})(?::(\d{2}))?\s*([AP])\.?M/gi)];
+      );
+    // "10 AM", "10:30 a.m." and "Noon" → { hour, minute }
+    const parse = (text) =>
+      [...String(text || "").matchAll(/(\d{1,2})(?::(\d{2}))?\s*([AP])\.?M\b|\bnoon\b/gi)].map((m) =>
+        m[1]
+          ? { hour: (Number(m[1]) % 12) + (m[3].toUpperCase() === "P" ? 12 : 0), minute: Number(m[2] || 0) }
+          : { hour: 12, minute: 0 }
+      );
+    const allDay = () => ({ start: first.toISODate(), end: last.toISODate(), allDay: true, days: [] });
     const found = parse(hours);
-    if (!found.length) return { start: first.toISODate(), end: last.toISODate(), allDay: true, days: [] };
-    const lastFound = parse(endHours).length ? parse(endHours) : found;
+    if (!String(hours || "").trim()) return allDay();
+    if (found.length < 2) {
+      console.warn(`[eventTimes] Could not read two times from hours "${hours}"; treating ${first.toISODate()} as all-day.`);
+      return allDay();
+    }
+    let lastFound = found;
+    if (String(endHours || "").trim()) {
+      const parsed = parse(endHours);
+      if (parsed.length >= 2) lastFound = parsed;
+      else console.warn(`[eventTimes] Could not read two times from last-day hours "${endHours}"; using "${hours}".`);
+    }
     const days = [];
     for (let day = first; day <= last; day = day.plus({ days: 1 })) {
       const f = +day === +last && +last !== +first ? lastFound : found;
-      days.push({ date: day.toISODate(), start: at(day, f[0]), end: at(day, f[1] || f[0]) });
+      const start = at(day, f[0]);
+      const end = at(day, f[1]);
+      if (!(end > start)) {
+        console.warn(
+          `[eventTimes] Hours "${hours}"${f === lastFound && endHours ? ` / "${endHours}"` : ""} end at or before they start; treating ${first.toISODate()} as all-day.`
+        );
+        return allDay();
+      }
+      const iso = (d) => d.toISO({ suppressMilliseconds: true });
+      days.push({ date: day.toISODate(), start: iso(start), end: iso(end) });
     }
     return { start: days[0].start, end: days[days.length - 1].end, allDay: false, days };
   });
@@ -193,13 +221,42 @@ module.exports = function (eleventyConfig) {
     };
   });
 
+  // Search-result text for shows. The city comes from the address ("…, Las
+  // Cruces, NM 88001"), so a Mesilla show says Mesilla; "Show" (or no kind)
+  // reads "Card Show"; other kinds ("Trade Day", "TCG Show") are used as typed.
+  const addressCity = (address) => String(address || "").split(",")[1]?.trim() || "Las Cruces";
+  const addressRegion = (address) => String(address || "").split(",")[2]?.trim().split(/\s+/)[0] || "NM";
+  eleventyConfig.addFilter("eventCity", addressCity);
+  eleventyConfig.addFilter("eventPlace", (address) => `${addressCity(address)}, ${addressRegion(address)}`);
+  const kindLabel = (kind) => (!kind || /^show$/i.test(String(kind).trim()) ? "Card Show" : String(kind).trim());
+  eleventyConfig.addFilter("eventKindLabel", kindLabel);
+  // "Feb 27–28, 2027", "Feb 27 – Mar 1, 2027" or "Oct 24, 2026"
+  const shortRange = (dateObj, endObj) => {
+    const a = DateTime.fromJSDate(dateObj, { zone: "utc" });
+    if (!endObj) return a.toFormat("LLL d, yyyy");
+    const b = DateTime.fromJSDate(endObj, { zone: "utc" });
+    if (a.hasSame(b, "day")) return a.toFormat("LLL d, yyyy");
+    if (a.hasSame(b, "month")) return `${a.toFormat("LLL d")}–${b.toFormat("d, yyyy")}`;
+    if (a.hasSame(b, "year")) return `${a.toFormat("LLL d")} – ${b.toFormat("LLL d, yyyy")}`;
+    return `${a.toFormat("LLL d, yyyy")} – ${b.toFormat("LLL d, yyyy")}`;
+  };
+  eleventyConfig.addFilter("dateRangeShort", shortRange);
+  // Home page meta description: names the next upcoming show so it rolls over
+  // by itself; falls back to the static text when nothing is scheduled.
+  eleventyConfig.addFilter("homeDescription", (events, fallback) => {
+    const next = events.filter((e) => lastDay(e) >= startOfToday())[0];
+    if (!next) return fallback;
+    const d = next.data;
+    return `Card & collectible shows in Las Cruces, NM: sports cards, Pokémon, TCG and more. Next: ${shortRange(next.date, d.endDate)} at ${d.venue}${d.entryPrice ? "" : ", free entry"}.`;
+  });
+
   // Links typed into the CMS (social, payment, maps, sponsors) only render if
   // they're http(s)/mailto/tel or a site path, so a pasted "javascript:" or
   // "data:" URL can never become a clickable script. Anything else → "#".
   eleventyConfig.addFilter("safeUrl", (url, { httpsOnly = false } = {}) => {
     const value = String(url || "").trim();
     if (!value) return "";
-    if (/^\/(?!\/)/.test(value)) return httpsOnly ? "" : value;
+    if (/^\/(?![\/\\])/.test(value)) return httpsOnly ? "" : value;
     const allowed = httpsOnly ? /^https:\/\//i : /^(https?:\/\/|mailto:|tel:)/i;
     return allowed.test(value) ? value : httpsOnly ? "" : "#";
   });

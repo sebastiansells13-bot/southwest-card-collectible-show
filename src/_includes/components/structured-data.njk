@@ -19,6 +19,13 @@
   "description": business.tagline,
   "slogan": "Built for collectors, by collectors",
   "areaServed": { "@type": "City", "name": "Las Cruces, New Mexico" },
+  "email": business.email,
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer service",
+    "email": business.email,
+    "availableLanguage": ["English", "Spanish"]
+  },
   "sameAs": sameAs
 }] -%}
 {%- if page.url == "/" -%}
@@ -33,6 +40,12 @@
 {%- endif -%}
 {%- if "/events/" in page.inputPath -%}
   {%- set times = page.date | eventTimes(time, endDate, endTime) -%}
+  {#- InStock only while the show is still ahead: Google has no "past event" status, so a finished show just drops availability. -#}
+  {%- if (endDate or page.date) | isUpcoming -%}
+    {%- set offer = { "@type": "Offer", "price": (entryPrice or 0) | string, "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": metadata.url + page.url } -%}
+  {%- else -%}
+    {%- set offer = { "@type": "Offer", "price": (entryPrice or 0) | string, "priceCurrency": "USD", "url": metadata.url + page.url } -%}
+  {%- endif -%}
   {%- set _ = graph.push({
     "@type": "Event",
     "name": title,
@@ -45,16 +58,8 @@
     "image": [metadata.url + (flyer or metadata.defaultImage)],
     "url": metadata.url + page.url,
     "location": { "@type": "Place", "name": venue, "address": address | addressParts },
-    "offers": {
-      "@type": "Offer",
-      "price": (entryPrice or 0) | string,
-      "priceCurrency": "USD",
-      "availability": "https://schema.org/InStock",
-      "validFrom": page.date | isoDate,
-      "url": metadata.url + page.url
-    },
-    "organizer": { "@id": orgId },
-    "performer": { "@id": orgId }
+    "offers": offer,
+    "organizer": { "@id": orgId }
   }) -%}
 {%- endif -%}
 {%- if tags and "posts" in tags -%}

@@ -69,10 +69,26 @@ async function main() {
     return isConverted ? `${quote}${ref.replace(/\.(jpe?g|png)(?=$|[?#])/i, ".webp")}${quote}` : match;
   };
 
+  // srcset values are "url 600w, url2 1200w" lists, so the quoted-path rule
+  // above can't see them: rewrite each candidate's URL on its own.
+  const rewriteSrcset = (match, attr, quote, list) =>
+    `${attr}=${quote}${list
+      .split(",")
+      .map((candidate) => {
+        const [ref, ...descriptor] = candidate.trim().split(/\s+/);
+        const rewritten = rewriteRef(ref, "", ref);
+        return [rewritten, ...descriptor].join(" ");
+      })
+      .join(", ")}${quote}`;
+
   for (const htmlPath of htmlFiles) {
     const before = await readFile(htmlPath, "utf8");
     const html = before.replace(/<[^>]+>/g, (tag) =>
-      KEEP_ORIGINAL_TAG.test(tag) ? tag : tag.replace(/(["'])([^"'<>]+?\.(?:jpe?g|png)(?:[?#][^"'<>]*)?)\1/gi, rewriteRef)
+      KEEP_ORIGINAL_TAG.test(tag)
+        ? tag
+        : tag
+            .replace(/\b(srcset)=(["'])([^"'<>]+)\2/gi, rewriteSrcset)
+            .replace(/(["'])([^"'<>]+?\.(?:jpe?g|png)(?:[?#][^"'<>]*)?)\1/gi, rewriteRef)
     );
     if (html !== before) {
       await writeFile(htmlPath, html, "utf8");

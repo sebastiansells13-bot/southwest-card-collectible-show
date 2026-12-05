@@ -12,7 +12,8 @@ eleventyExcludeFromCollections: true
     block out the night in between. -#}
 {%- set times = show.date | eventTimes(show.data.time, show.data.endDate, show.data.endTime) -%}
 {%- set url = metadata.url + show.url -%}
-{%- set entryText = ("Entry $" + show.data.entryPrice + ((" (" + show.data.entryNote + ")") if show.data.entryNote else "") + ". ") if show.data.entryPrice else "Free entry. " -%}
+{#- Calendar text is bilingual ("English / Español"): the file can't know the reader's language. -#}
+{%- set entryText = ("Entry $" + show.data.entryPrice + ((" (" + show.data.entryNote + ")") if show.data.entryNote else "") + " / Entrada $" + show.data.entryPrice + ((" (" + (show.data.entryNoteEs or show.data.entryNote) + ")") if show.data.entryNote else "") + ". ") if show.data.entryPrice else "Free entry / Entrada gratis. " -%}
 BEGIN:VCALENDAR
 VERSION:2.0
 PRODID:-//{{ business.name | icsText | safe }}//Shows//EN
@@ -37,9 +38,9 @@ UID:{{ show.date | htmlDateString }}-{{ show.fileSlug }}{% if times.days.length 
 DTSTAMP:{{ day.start | utcStamp }}
 DTSTART:{{ day.start | utcStamp }}
 DTEND:{{ day.end | utcStamp }}
-SUMMARY:{{ (show.data.title + ((" (Day " + loop.index + ")") if times.days.length > 1 else "")) | icsText | safe }}
+SUMMARY:{{ (show.data.title + ((" (Day " + loop.index + " / Día " + loop.index + ")") if times.days.length > 1 else "")) | icsText | safe }}
 LOCATION:{{ (show.data.venue + ", " + show.data.address) | icsText | safe }}
-DESCRIPTION:{{ (entryText + (("VIP early entry " + vip + ". ") if vip else "") + url) | icsText | safe }}
+DESCRIPTION:{{ (entryText + (("VIP early entry / Entrada VIP anticipada " + vip + ". ") if vip else "") + url) | icsText | safe }}
 URL:{{ url }}
 END:VEVENT
 {%- endfor %}

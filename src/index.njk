@@ -1,6 +1,8 @@
 ---
 layout: layouts/page.njk
 title: Home
+eleventyComputed:
+  description: "{{ collections.events | homeDescription(metadata.description) | safe }}"
 ---
 {% from "macros/bilingual.njk" import bilingual %}
 {% from "macros/event-when.njk" import eventDates, eventHours %}
@@ -129,7 +131,7 @@ title: Home
 <section class="wrapper section">
   <div class="cta-panel">
     <h2 data-i18n="home.neverMiss">Never miss a drop</h2>
-    <p data-i18n="home.neverMissText">Show dates, table sales, giveaways and trade nights hit our Discord first.</p>
+    <p data-i18n="home.neverMissText">Show dates, table sales, giveaways and Trade Days hit our Discord first.</p>
     <a class="btn" href="{{ business.social.discord | safeUrl }}" rel="noopener" data-i18n="cta.joinDiscord">Join the Discord</a>
   </div>
 </section>

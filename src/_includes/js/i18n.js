@@ -9,6 +9,7 @@
 //   data-i18n-vars='{"n":"42"}' → {name} substitutions for the keys above
 //   data-i18n-date="long|readable|month" (on <time datetime>) → date
 //     re-formatted in the current language
+//   data-i18n-date-es="weekdayDay" → format used instead in Spanish only
 //   data-i18n-title-es="..." (on <title>) → CMS-authored Spanish page name
 //   data-i18n-lang="en"|"es"    → shown only in that language; CMS content
 //     with a Spanish version is rendered both ways (macros/bilingual.njk)
@@ -33,6 +34,7 @@
   const DATE_FORMATS = {
     long: { weekday: "long", month: "long", day: "numeric", year: "numeric" },
     longNoYear: { weekday: "long", month: "long", day: "numeric" },
+    weekdayDay: { weekday: "long", day: "numeric" },
     weekdayShort: { weekday: "short" },
     readable: { day: "2-digit", month: "short", year: "numeric" },
     month: { month: "short" },
@@ -41,9 +43,17 @@
   function formatDate(el, lang) {
     const date = new Date(el.getAttribute("datetime"));
     if (isNaN(date)) return el.dataset.i18nEnCache;
-    const opts = Object.assign({ timeZone: "UTC" }, DATE_FORMATS[el.dataset.i18nDate] || DATE_FORMATS.readable);
-    const text = new Intl.DateTimeFormat(lang === "es" ? "es-MX" : "en-US", opts).format(date).replace(".", "");
-    return text.charAt(0).toUpperCase() + text.slice(1);
+    // data-i18n-date-es picks a different format in Spanish only, e.g. the
+    // first day of a same-month range reads "sábado 27 y domingo 28 de febrero".
+    const name = (lang === "es" && el.dataset.i18nDateEs) || el.dataset.i18nDate;
+    const opts = Object.assign({ timeZone: "UTC" }, DATE_FORMATS[name] || DATE_FORMATS.readable);
+    let text = new Intl.DateTimeFormat(lang === "es" ? "es-MX" : "en-US", opts).format(date).replace(".", "");
+    if (lang !== "es") return text.charAt(0).toUpperCase() + text.slice(1);
+    // Spanish doesn't capitalise weekdays or months in running dates, and
+    // writes "sábado 27", not "sábado, 27". Short standalone labels (a
+    // calendar badge, a weekday button) start with a capital.
+    text = text.replace(/^([^\s,]+),\s*/, "$1 ");
+    return name === "month" || name === "weekdayShort" ? text.charAt(0).toUpperCase() + text.slice(1) : text;
   }
 
   function cache(el, name, value) {
@@ -102,6 +112,7 @@
   }
 
   function setLanguage(lang) {
+    window.i18nSetLang(lang);
     try {
       localStorage.setItem("lang", lang);
     } catch (err) {

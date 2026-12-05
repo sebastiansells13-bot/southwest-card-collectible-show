@@ -7,8 +7,8 @@
 <ul class="gallery{% if natural %} gallery--natural{% endif %}" data-gallery>
   {% for p in shown %}
   <li>
-    <a href="{{ p.image }}" class="gallery__item" data-gallery-item>
-      <img src="{{ p.image | thumb }}" alt="{{ p.alt }}"{% if p.altEs %} data-i18n-attr="alt:img.altEs" data-i18n-vars="{{ { text: p.altEs } | dump }}"{% endif %} loading="lazy"{% if not natural %} width="540" height="675"{% endif %}>
+    <a href="{{ p.image | safeUrl }}" class="gallery__item" data-gallery-item>
+      <img src="{{ p.image | safeUrl | thumb }}" alt="{{ p.alt }}"{% if p.altEs %} data-i18n-attr="alt:img.altEs" data-i18n-vars="{{ { text: p.altEs } | dump }}"{% endif %} loading="lazy"{% if not natural %} width="540" height="675"{% endif %}>
     </a>
   </li>
   {% endfor %}
