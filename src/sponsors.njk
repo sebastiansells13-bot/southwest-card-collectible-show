@@ -26,7 +26,7 @@ description: The local card shops and collectible businesses that sponsor the So
     {% set href = s.link | safeUrl %}
     <li>
       {% if href %}<a class="sponsor sponsor--link" href="{{ href }}" rel="noopener" target="_blank">{% else %}<div class="sponsor">{% endif %}
-        {% if s.logo %}<img src="{{ s.logo }}" alt="" loading="lazy">{% endif %}
+        {% if s.logo %}<img src="{{ s.logo | safeUrl }}" alt="" loading="lazy">{% endif %}
         <span class="sponsor__name">{{ s.name }}</span>
         <small data-i18n="tier.{{ s.tier | slugify }}">{{ s.tier }}</small>
       {% if href %}</a>{% else %}</div>{% endif %}

@@ -30,7 +30,7 @@ permalink: /vendors/directory/
   <ul class="directory" id="directory">
     {% for v in vendorDirectory.list %}
     <li class="directory__item" data-name="{{ v.name | lower }}" data-specialty="{{ v.specialty }}">
-      {% if v.logo %}<img src="{{ v.logo }}" alt="" loading="lazy">{% endif %}
+      {% if v.logo %}<img src="{{ v.logo | safeUrl }}" alt="" loading="lazy">{% endif %}
       <h2>{{ v.name }}</h2>
       {% if v.specialty %}<p class="tag">{{ bilingual(v.specialty, specialtyEs[v.specialty]) }}</p>{% endif %}
       {% if v.instagram or v.website %}
