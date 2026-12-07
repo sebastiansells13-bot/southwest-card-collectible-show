@@ -3,8 +3,8 @@
   "introEs": "Todo lo que necesitas para el día del show: a qué hora venir, qué traer y respuestas a las preguntas más comunes.",
   "bring": [
     {
-      "item": "Cash — plenty of vendors take cards or apps, but cash makes deals faster",
-      "itemEs": "Efectivo — muchos vendedores aceptan tarjeta o apps, pero con efectivo los tratos son más rápidos"
+      "item": "Cash — there's no ATM at the venue, so bring it before you come (many vendors take cards or apps, but cash makes deals faster)",
+      "itemEs": "Efectivo — no hay cajero automático en el lugar, así que llévalo desde antes (muchos vendedores aceptan tarjeta o apps, pero con efectivo los tratos son más rápidos)"
     },
     {
       "item": "Your trade binder or box",
@@ -33,14 +33,14 @@
     {
       "q": "How much does it cost to get in?",
       "qEs": "¿Cuánto cuesta la entrada?",
-      "a": "Our big Card & Collectible Shows and Trade Days are free. Some smaller events have a small entry fee — the Mini TCG Show is $2, and kids 12 and under get in free. Each show's page lists its entry.",
-      "aEs": "Nuestros grandes Card & Collectible Shows y los Trade Days son gratis. Algunos eventos más pequeños tienen una cuota de entrada — el Mini Show de TCG cuesta $2 y los niños de 12 años y menores entran gratis. La página de cada show indica el costo."
+      "a": "Admission to Trade Days is generally free. Smaller TCG shows may have a small entry fee that includes chances at giveaways — the Mini TCG Show is $2, and kids 12 and under get in free. Each show's page lists its entry.",
+      "aEs": "La entrada a los Trade Days normalmente es gratis. Los shows de TCG más pequeños pueden tener una cuota de entrada baja que incluye oportunidades para los regalos — el Mini Show de TCG cuesta $2 y los niños de 12 años y menores entran gratis. La página de cada show indica el costo."
     },
     {
       "q": "Can I sell or trade my cards if I don't have a table?",
       "qEs": "¿Puedo vender o intercambiar mis cartas si no tengo mesa?",
-      "a": "Yes. Lots of vendors buy and trade, so bring your binder. Trade Days also have public seating for collectors trading with each other.",
-      "aEs": "Sí. Muchos vendedores compran e intercambian, así que trae tu carpeta. En los Trade Days también hay asientos para que los coleccionistas intercambien entre ellos."
+      "a": "Yes. Lots of vendors buy and trade, so bring your binder. Public seating varies by venue and event, so don't count on a seat — check the show's page or ask us on Instagram or Discord.",
+      "aEs": "Sí. Muchos vendedores compran e intercambian, así que trae tu carpeta. Los asientos públicos varían según el lugar y el evento, así que no cuentes con un asiento — revisa la página del show o pregúntanos en Instagram o Discord."
     },
     {
       "q": "Is it kid- and family-friendly?",
@@ -51,14 +51,44 @@
     {
       "q": "How do the free giveaways work?",
       "qEs": "¿Cómo funcionan los regalos gratis?",
-      "a": "Our sponsors give away packs, slabs, shirts, stickers and collector kits throughout the day. Follow us on Instagram and Discord for how each giveaway works at the next show.",
-      "aEs": "Nuestros patrocinadores regalan sobres, cartas graduadas, playeras, stickers y kits de coleccionista durante el día. Síguenos en Instagram y Discord para saber cómo funciona cada regalo en el próximo show."
+      "a": "Giveaways vary by event and can include attendance-based giveaways, raffles and social media contests. The rules and how to enter are announced before or during each giveaway. Follow us on Instagram and Discord to see what's planned for the next show.",
+      "aEs": "Los regalos varían según el evento y pueden incluir regalos por asistencia, rifas y concursos en redes sociales. Las reglas y cómo participar se anuncian antes o durante cada regalo. Síguenos en Instagram y Discord para ver lo que se viene en el próximo show."
     },
     {
       "q": "Where do I park?",
       "qEs": "¿Dónde me estaciono?",
-      "a": "There's parking at the venue. Use \"Get directions\" on the show page for the exact address.",
-      "aEs": "Hay estacionamiento en el lugar. Usa \"Cómo llegar\" en la página del show para ver la dirección exacta."
+      "a": "At the Las Cruces Convention Center, the parking lot is on the south side of the building, and overflow parking is across the street. Other venues have their own parking. Use \"Get directions\" on the show page for the exact address.",
+      "aEs": "En el Centro de Convenciones de Las Cruces, el estacionamiento está en el lado sur del edificio y el estacionamiento adicional está al otro lado de la calle. Otros lugares tienen su propio estacionamiento. Usa \"Cómo llegar\" en la página del show para ver la dirección exacta."
+    },
+    {
+      "q": "Is the venue wheelchair accessible?",
+      "qEs": "¿El lugar es accesible para sillas de ruedas?",
+      "a": "Yes, the venue is wheelchair accessible.",
+      "aEs": "Sí, el lugar es accesible para sillas de ruedas."
+    },
+    {
+      "q": "Is there an ATM at the venue?",
+      "qEs": "¿Hay cajero automático en el lugar?",
+      "a": "No. The nearest ATM is the Bank of America ATM inside Corbett Center on International Mall, so it's best to bring cash with you.",
+      "aEs": "No. El cajero más cercano es el de Bank of America dentro del Corbett Center, en International Mall, así que lo mejor es llevar efectivo desde antes."
+    },
+    {
+      "q": "Can I bring food or drinks?",
+      "qEs": "¿Puedo llevar comida o bebidas?",
+      "a": "No outside food or drinks are allowed inside. A concession stand and a full bar will be available.",
+      "aEs": "No se permite entrar con comida ni bebidas de fuera. Habrá puesto de comida y bebidas, y también barra completa."
+    },
+    {
+      "q": "Can I bring bags, backpacks or a stroller?",
+      "qEs": "¿Puedo llevar bolsas, mochilas o carriola?",
+      "a": "Yes, bags, backpacks and strollers are welcome. For the safety and security of everyone, event staff and security may inspect bags when needed. Declining a bag check may mean being denied entry or asked to leave the event.",
+      "aEs": "Sí, se permiten bolsas, mochilas y carriolas. Por la seguridad de todos, el personal del evento y de seguridad puede revisar las bolsas cuando sea necesario. Si no aceptas la revisión, podrían negarte la entrada o pedirte que salgas del evento."
+    },
+    {
+      "q": "Who can help me on show day?",
+      "qEs": "¿Quién me puede ayudar el día del show?",
+      "a": "SWCCS staff are at the entrance of the convention center. Stop by with questions, lost items or any problem.",
+      "aEs": "El personal de SWCCS está en la entrada del centro de convenciones. Acércate con preguntas, objetos perdidos o cualquier problema."
     },
     {
       "q": "I want a vendor table. Where do I start?",

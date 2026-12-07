@@ -1,5 +1,5 @@
 ---
-title: Southwest Card & Collectible Show
+title: Winter Card & Collectible Show
 kind: Show
 date: 2027-02-27
 endDate: 2027-02-28
@@ -16,7 +16,7 @@ highlights:
   - Two-day show celebrating two years of SWCCS
   - Sports cards, Pokémon, TCG, comics, Hot Wheels & more
   - Vendor table map drops December 7
-titleEs: Southwest Card & Collectible Show
+titleEs: Card & Collectible Show de Invierno
 highlightsEs:
   - Show de dos días para celebrar dos años de SWCCS
   - Cartas deportivas, Pokémon, TCG, cómics, Hot Wheels y más
