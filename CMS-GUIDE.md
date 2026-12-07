@@ -73,7 +73,8 @@ You can update the Southwest Card & Collectible Show website yourself — no cod
   Note**, the **Sign-up Deadline Text** (update it for each show) and the **Reply Time**
   shown under the packages, plus the stats row (visitor count, tables, followers) and
   a "First pick of vendor tables" perk on each package. That page has
-  a sponsor inquiry form: inquiries also arrive at tables@swccshows.com, with the
+  a sponsor inquiry form: inquiries arrive at tables@swccshows.com (if sending fails, the
+  visitor gets a button that emails the same details there; sponsoring is by form or email only), with the
   package they want and the link for their Sponsors page listing (add it as the
   sponsor's Website or Instagram Link).
 - **About Page** — your story.

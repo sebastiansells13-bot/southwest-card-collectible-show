@@ -1,7 +1,7 @@
 // Simple inquiry forms ([data-inquiry-form], e.g. components/sponsor-form.njk).
 // Sends to data-endpoint like table-picker.js does: a request only counts as
 // sent when FormSubmit's JSON says success, otherwise (or with no endpoint)
-// the visitor gets a copy-and-DM summary instead.
+// the visitor gets a email-or-copy summary instead.
 document.addEventListener("DOMContentLoaded", () => {
   const t = window.t || ((key) => key);
 
@@ -36,11 +36,21 @@ document.addEventListener("DOMContentLoaded", () => {
       return text;
     }
 
+    // Fallback: a mailto link carrying the same details as the summary.
+    function mailtoHref(address, data) {
+      const subject = `${form.dataset.emailSubject || "Inquiry"} \u2013 ${data.get("package") || data.get("business") || ""}`.replace(/ \u2013 $/, "");
+      return `mailto:${address}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(summary(data))}`;
+    }
+
     function finish(sent, data) {
       form.hidden = true;
       done.hidden = false;
       done.querySelector(sent ? "[data-form-sent]" : "[data-form-manual]").hidden = false;
-      if (!sent) done.querySelector("[data-form-summary]").value = summary(data);
+      if (!sent) {
+        done.querySelector("[data-form-summary]").value = summary(data);
+        const mail = done.querySelector("[data-form-email]");
+        if (mail && mail.dataset.email) mail.href = mailtoHref(mail.dataset.email, data);
+      }
       done.focus();
     }
 

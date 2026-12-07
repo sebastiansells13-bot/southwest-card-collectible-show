@@ -70,13 +70,23 @@ document.addEventListener("DOMContentLoaded", () => {
       line("notes", "Notes") + (data.get("language") === "es" ? "Language: Spanish\n" : "");
   }
 
+  // Fallback: a mailto link carrying the same details as the summary.
+  function mailtoHref(address, data) {
+    const subject = `Table request \u2013 ${picked.length > 1 ? "tables" : "table"} ${picked.join(", ")}`;
+    return `mailto:${address}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(summary(data))}`;
+  }
+
   function done(sent, data) {
     form.hidden = true;
     const box = document.getElementById("booking-done");
     box.hidden = false;
     box.querySelectorAll("[data-done-tables]").forEach((el) => (el.textContent = tablesText()));
     document.getElementById(sent ? "done-sent" : "done-manual").hidden = false;
-    if (!sent) document.getElementById("done-summary").value = summary(data);
+    if (!sent) {
+      document.getElementById("done-summary").value = summary(data);
+      const mail = document.getElementById("email-request");
+      if (mail && mail.dataset.email) mail.href = mailtoHref(mail.dataset.email, data);
+    }
     box.focus();
   }
 

@@ -48,7 +48,7 @@ permalink: /vendors/directory/
     <p data-i18n="directory.ctaText">Every vendor at our shows can be in the directory. Send us your shop name, Instagram and what you sell.</p>
     <p class="actions">
       <a class="btn" href="/vendors/" data-i18n="directory.ctaButton">Vendor info</a>
-      <a class="btn btn--ghost" href="{{ business.social.instagram | safeUrl }}" rel="noopener" data-i18n="vendors.dm">DM us on Instagram</a>
+      <!--email_off--><a class="btn btn--ghost" href="mailto:{{ business.email }}?subject={{ 'Vendor Directory listing' | urlencode }}" data-i18n="packages.email">Email us</a><!--/email_off-->
     </p>
   </div>
 </section>
