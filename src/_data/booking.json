@@ -272,10 +272,22 @@
       "category": "Other TCG"
     },
     {
-      "number": 148,
+      "number": 140,
       "status": "Taken",
       "vendor": "Shane",
       "category": "Hot Wheels"
+    },
+    {
+      "number": 60,
+      "status": "Taken",
+      "vendor": "Randy",
+      "category": "Sports Cards"
+    },
+    {
+      "number": 61,
+      "status": "Taken",
+      "vendor": "Randy",
+      "category": "Pokémon"
     }
   ],
   "categories": [
