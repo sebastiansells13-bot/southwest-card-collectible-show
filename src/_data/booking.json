@@ -381,6 +381,18 @@
       "status": "Pending",
       "vendor": "Rice TCG",
       "category": "Toys & Other Collectibles"
+    },
+    {
+      "number": 152,
+      "status": "Pending",
+      "vendor": "CBcollectibles915",
+      "category": "Comics"
+    },
+    {
+      "number": 153,
+      "status": "Pending",
+      "vendor": "CBcollectibles915",
+      "category": "Hot Wheels"
     }
   ],
   "categories": [
