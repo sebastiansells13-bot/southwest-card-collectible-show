@@ -363,6 +363,24 @@
       "status": "Pending",
       "vendor": "Fat Boys Toys & More",
       "category": "Toys & Other Collectibles"
+    },
+    {
+      "number": 73,
+      "status": "Pending",
+      "vendor": "Club Dubz",
+      "category": "Sports Cards"
+    },
+    {
+      "number": 102,
+      "status": "Pending",
+      "vendor": "Rice TCG",
+      "category": "Pokémon"
+    },
+    {
+      "number": 103,
+      "status": "Pending",
+      "vendor": "Rice TCG",
+      "category": "Toys & Other Collectibles"
     }
   ],
   "categories": [
