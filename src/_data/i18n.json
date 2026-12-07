@@ -73,7 +73,6 @@
 
   "vendors.kicker": { "en": "Sell at SWCCS", "es": "Vende en SWCCS" },
   "vendors.pickTable": { "en": "Pick your table", "es": "Elige tu mesa" },
-  "vendors.dm": { "en": "DM us on Instagram", "es": "Escríbenos en Instagram" },
   "vendors.closedTitle": { "en": "Table requests open Monday, December 7", "es": "La reserva de mesas abre el lunes 7 de diciembre" },
   "vendors.lastMap": { "en": "Official show map", "es": "Mapa oficial del show" },
   "vendors.lastMapAlt": { "en": "Official vendor floor map", "es": "Mapa oficial de mesas de vendedores" },
@@ -138,13 +137,11 @@
   "done.summaryLabel": { "en": "Your request", "es": "Tu solicitud" },
   "done.copy": { "en": "Copy request", "es": "Copiar solicitud" },
   "done.copied": { "en": "Copied!", "es": "¡Copiado!" },
-  "done.openInstagram": { "en": "Open Instagram", "es": "Abrir Instagram" },
   "done.openEmail": { "en": "Email tables@swccshows.com", "es": "Escribir a tables@swccshows.com" },
 
   "sponsors.soon": { "en": "Sponsors for this show are being lined up now. Want your shop on this list?", "es": "Estamos reuniendo a los patrocinadores de este show. ¿Quieres que tu negocio aparezca aquí?" },
   "sponsors.ctaTitle": { "en": "Want to sponsor a show?", "es": "¿Quieres patrocinar un show?" },
   "sponsors.ctaText": { "en": "155 tables, free entry, and 12 local shops sponsored our October show. Put your shop in front of the crowd — and help fund the giveaways.", "es": "155 mesas, entrada gratis y 12 negocios locales patrocinaron nuestro show de octubre. Pon tu negocio frente al público — y ayuda a financiar los regalos." },
-  "sponsors.ctaButton": { "en": "Message us", "es": "Escríbenos" },
   "tier.presenting": { "en": "Presenting Sponsor", "es": "Patrocinador principal" },
   "tier.presenting-sponsor": { "en": "Presenting Sponsor", "es": "Patrocinador principal" },
   "tier.sponsor": { "en": "Sponsor", "es": "Patrocinador" },
@@ -224,7 +221,7 @@
   "sponsorForm.submit": { "en": "Send sponsor inquiry", "es": "Enviar solicitud de patrocinio" },
   "sponsorForm.doneTitle": { "en": "Thanks!", "es": "¡Gracias!" },
   "sponsorForm.manualTitle": { "en": "One more step: send it to us", "es": "Un paso más: envíanoslo" },
-  "sponsorForm.copyIntro": { "en": "Copy your inquiry below and send it to us on Instagram or by email.", "es": "Copia tu solicitud y envíanosla por Instagram o por correo." },
+  "sponsorForm.copyIntro": { "en": "We couldn't send your inquiry automatically. Tap the button to email it to us with your details already filled in, or copy it below.", "es": "No pudimos enviar tu solicitud automáticamente. Toca el botón para enviárnosla por correo con tus datos ya escritos, o cópiala abajo." },
   "sponsorForm.needContact": { "en": "Please add your name, business, a valid email and the package you're interested in.", "es": "Agrega tu nombre, tu negocio, un correo válido y el paquete que te interesa." },
 
   "notFound.title": { "en": "Page not found", "es": "Página no encontrada" },
