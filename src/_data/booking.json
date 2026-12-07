@@ -12,6 +12,13 @@
   "intro": "Pick the table (or tables) you want on the floor map, then send us your request. We'll confirm your spot, and the map updates once it's locked in.",
   "introEs": "Elige la mesa (o mesas) que quieras en el mapa y envíanos tu solicitud. Confirmamos tu lugar y el mapa se actualiza en cuanto quede apartado.",
   "maxTables": 6,
+  "pricing": [
+    {
+      "label": "8 ft table with two chairs, whole weekend",
+      "labelEs": "Mesa de 8 pies con dos sillas, todo el fin de semana",
+      "price": "$150"
+    }
+  ],
   "tables": [
     {
       "number": 57,
@@ -320,7 +327,9 @@
       "labelEs": "Juguetes y otros coleccionables"
     }
   ],
-  "confirmNote": "We review every request and confirm by email or Instagram DM, usually within a couple of days. Your table isn't reserved until we confirm it.",
-  "confirmNoteEs": "Revisamos cada solicitud y confirmamos por correo o mensaje de Instagram, normalmente en un par de días. Tu mesa no está apartada hasta que la confirmemos.",
-  "formEndpoint": "https://formsubmit.co/ajax/tables@swccshows.com"
+  "confirmNote": "We reply by email, usually within 2–4 hours, to confirm your table and payment options. Your table isn't reserved until we confirm it. Once we do, we hold it for 24 hours while we wait for your 50% deposit.",
+  "confirmNoteEs": "Te respondemos por correo, normalmente en 2 a 4 horas, para confirmar tu mesa y las opciones de pago. Tu mesa no está apartada hasta que la confirmemos. Cuando lo hagamos, la apartamos por 24 horas mientras esperamos tu depósito del 50%.",
+  "formEndpoint": "https://formsubmit.co/ajax/tables@swccshows.com",
+  "takenNote": "Tables marked Taken are held by our sponsors and returning sponsors.",
+  "takenNoteEs": "Las mesas marcadas como ocupadas están apartadas para nuestros patrocinadores y patrocinadores recurrentes."
 }

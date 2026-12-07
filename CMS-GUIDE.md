@@ -44,6 +44,14 @@ You can update the Southwest Card & Collectible Show website yourself — no cod
     numbers on the home page count Taken tables by that choice, so they go up on
     their own as you book vendors (Pending tables don't count yet). With no tables
     taken, the home page says tables are just opening up.
+  - **Table Prices** is the price line shown above the map (currently $150 for an
+    8 ft table with two chairs for the weekend).
+  - **Note About Taken Tables** is the line under the map key (and on the home page)
+    saying Taken tables are held by sponsors and returning sponsors. Blank hides it.
+  - Vendor rules (setup times, payments, cancellations, what's allowed, taxes) live in
+    **Vendors Page → Table Details & Vendor Policies**, one card each. Set the
+    **Second Payment Due Date** there for every new show; typing `{balanceDue}` in a
+    card's text fills it in.
   - For a new show, update the show name and date and clear Reserved Tables to start
     with a blank map (and reset "What's on the floor" to zero).
   - Table requests arrive by email at **tables@swccshows.com**, which forwards to
@@ -61,7 +69,10 @@ You can update the Southwest Card & Collectible Show website yourself — no cod
   several shows is added to each. When a sponsor has a link, their whole box on the
   site is clickable and opens it. Add an upcoming show with no sponsors yet and the
   page invites shops to sponsor it. The **Sponsor Packages Page** section sets the packages, prices and perks shown at
-  /sponsors/packages/ (prices say "Contact us" until you fill them in). That page has
+  /sponsors/packages/ (prices say "Contact us" until you fill them in). The same section has a **Pricing
+  Note**, the **Sign-up Deadline Text** (update it for each show) and the **Reply Time**
+  shown under the packages, plus the stats row (visitor count, tables, followers) and
+  a "First pick of vendor tables" perk on each package. That page has
   a sponsor inquiry form: inquiries also arrive at tables@swccshows.com, with the
   package they want and the link for their Sponsors page listing (add it as the
   sponsor's Website or Instagram Link).

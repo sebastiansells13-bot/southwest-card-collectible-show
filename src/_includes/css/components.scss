@@ -499,7 +499,8 @@
   border-radius: 0.75rem;
   padding: 1.25rem 1.5rem;
 
-  h2 {
+  h2,
+  h3 {
     margin: 0 0 0.4rem;
     color: $color-accent;
     font-size: 1.5rem;
@@ -1208,6 +1209,17 @@
   color: $color-muted;
   font-size: 0.85rem;
   margin: -1.25rem 0 2rem;
+}
+
+.perks--terms {
+  margin-top: 1.5rem;
+}
+
+.floor-taken-note {
+  text-align: center;
+  color: $color-muted;
+  font-size: 0.9rem;
+  margin: 0 0 1rem;
 }
 
 .floor-skip {
