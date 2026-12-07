@@ -68,19 +68,19 @@
       "category": "Sports Cards"
     },
     {
-      "number": 51,
+      "number": 50,
       "status": "Taken",
       "vendor": "Kahari’s Cards",
       "category": "Pokémon"
     },
     {
-      "number": 50,
+      "number": 49,
       "status": "Taken",
       "vendor": "Thunderbird Games",
       "category": "Pokémon"
     },
     {
-      "number": 49,
+      "number": 48,
       "status": "Taken",
       "vendor": "Thunderbird Games",
       "category": "Pokémon"
@@ -192,6 +192,90 @@
       "status": "Taken",
       "vendor": "Las Cruces Buy Sell Trade Center",
       "category": "Pokémon"
+    },
+    {
+      "number": 20,
+      "status": "Taken",
+      "vendor": "CE Collectibles",
+      "category": "Clothing & Memorabilia"
+    },
+    {
+      "number": 21,
+      "status": "Taken",
+      "vendor": "CE Collectibles",
+      "category": "Clothing & Memorabilia"
+    },
+    {
+      "number": 22,
+      "status": "Taken",
+      "vendor": "CE Collectibles",
+      "category": "Clothing & Memorabilia"
+    },
+    {
+      "number": 23,
+      "status": "Taken",
+      "vendor": "CE Collectibles",
+      "category": "Clothing & Memorabilia"
+    },
+    {
+      "number": 51,
+      "status": "Taken",
+      "vendor": "Packs & PRS",
+      "category": "Pokémon"
+    },
+    {
+      "number": 55,
+      "status": "Taken",
+      "vendor": "Sour Collectibles",
+      "category": "Other TCG"
+    },
+    {
+      "number": 44,
+      "status": "Taken",
+      "vendor": "Geek Shack",
+      "category": "Other TCG"
+    },
+    {
+      "number": 59,
+      "status": "Taken",
+      "vendor": "Geek Shack",
+      "category": "Other TCG"
+    },
+    {
+      "number": 62,
+      "status": "Taken",
+      "vendor": "Tortugas Mountain Trading",
+      "category": "Sports Cards"
+    },
+    {
+      "number": 63,
+      "status": "Taken",
+      "vendor": "Tortugas Mountain Trading",
+      "category": "Sports Cards"
+    },
+    {
+      "number": 134,
+      "status": "Pending",
+      "vendor": "Rocko",
+      "category": "Pokémon"
+    },
+    {
+      "number": 150,
+      "status": "Taken",
+      "vendor": "Curious Binder",
+      "category": "Pokémon"
+    },
+    {
+      "number": 151,
+      "status": "Taken",
+      "vendor": "Curious Binder",
+      "category": "Other TCG"
+    },
+    {
+      "number": 148,
+      "status": "Taken",
+      "vendor": "Shane",
+      "category": "Hot Wheels"
     }
   ],
   "categories": [
