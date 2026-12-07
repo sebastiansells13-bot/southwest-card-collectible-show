@@ -77,7 +77,7 @@ the site diverges from the template.
   Instagram-style grid.
 - **Table picker**: `/vendors/#pick-a-table`. Floor geometry is in
   `src/_data/floorLayout.js` (traced from the February 27–28, 2027 show map, 155
-  tables, in the map image's own 2000×849 pixel units; the October 2026 layout is in
+  tables, in the map image's own 2000×893 pixel units; the October 2026 layout is in
   git history). A landmark with `image` draws decorative art (the logo) in the empty
   corner, and `minWidth` keeps the map wide enough to read on phones (it scrolls).
   Taken tables get a red X (`$red-x` in `variables.scss`). Each reserved table can
