@@ -1,5 +1,5 @@
 {
-  "open": false,
+  "open": true,
   "openStatus": "Table requests are open for the next show",
   "openStatusEs": "La reserva de mesas para el próximo show está abierta",
   "closedMessage": "Table requests open Monday, December 7. Join the Discord or follow us on Instagram — we announce it there first.",
@@ -19,6 +19,8 @@
       "price": "$150"
     }
   ],
+  "takenNote": "Tables marked Taken are held by our sponsors and returning sponsors.",
+  "takenNoteEs": "Las mesas marcadas como ocupadas están apartadas para nuestros patrocinadores y patrocinadores recurrentes.",
   "tables": [
     {
       "number": 57,
@@ -329,7 +331,5 @@
   ],
   "confirmNote": "We reply by email, usually within 2–4 hours, to confirm your table and payment options. Your table isn't reserved until we confirm it. Once we do, we hold it for 24 hours while we wait for your 50% deposit.",
   "confirmNoteEs": "Te respondemos por correo, normalmente en 2 a 4 horas, para confirmar tu mesa y las opciones de pago. Tu mesa no está apartada hasta que la confirmemos. Cuando lo hagamos, la apartamos por 24 horas mientras esperamos tu depósito del 50%.",
-  "formEndpoint": "https://formsubmit.co/ajax/tables@swccshows.com",
-  "takenNote": "Tables marked Taken are held by our sponsors and returning sponsors.",
-  "takenNoteEs": "Las mesas marcadas como ocupadas están apartadas para nuestros patrocinadores y patrocinadores recurrentes."
+  "formEndpoint": "https://formsubmit.co/ajax/tables@swccshows.com"
 }
