@@ -1,5 +1,5 @@
 ---
-title: Southwest Card & Collectible Show
+title: Summer Card & Collectible Show
 kind: Show
 date: 2027-07-17
 time: ""
@@ -10,7 +10,7 @@ flyer: /img/posts/2027-schedule.jpg
 highlights:
   - Sports cards, Pokémon, TCG, comics, Hot Wheels & more
   - Hours and vendor details coming soon
-titleEs: Southwest Card & Collectible Show
+titleEs: Card & Collectible Show de Verano
 highlightsEs:
   - Cartas deportivas, Pokémon, TCG, cómics, Hot Wheels y más
   - Muy pronto más detalles del horario y los vendedores
