@@ -25,6 +25,19 @@ description: Get a vendor table at the Southwest Card & Collectible Show in Las 
   </p>
 </section>
 
+{% if vendors.terms.items.length %}
+<section class="wrapper section" id="table-details">
+  <h2 class="section-title"><span data-i18n="vendors.terms">Table details &amp; vendor policies</span></h2>
+  <div class="perks perks--terms">
+    {% for it in vendors.terms.items %}
+    {% set en = it.text | replace("{balanceDue}", vendors.terms.balanceDue) %}
+    {% set es = (it.textEs | replace("{balanceDue}", vendors.terms.balanceDueEs or vendors.terms.balanceDue)) if it.textEs else "" %}
+    <div class="perk"><h3>{{ bilingual(it.title, it.titleEs) }}</h3><p>{{ bilingual(en, es) }}</p></div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
 {% if booking.open %}
 {% include "components/table-picker.njk" %}
 {% else %}

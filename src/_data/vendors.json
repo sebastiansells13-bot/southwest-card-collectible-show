@@ -7,15 +7,15 @@
   "faqs": [
     {
       "q": "How do I reserve a table?",
-      "a": "Pick open tables on the floor map, fill in the short form and send your request. We confirm every spot ourselves, so nobody gets double-booked. We announce table sales first on Instagram and in our Discord.",
+      "a": "Pick open tables on the floor map, fill in the short form and send your request. We reply by email, usually within 2–4 hours, to confirm your table and payment. We confirm every spot ourselves, so nobody gets double-booked. We announce table sales first on Instagram and in our Discord.",
       "qEs": "¿Cómo reservo una mesa?",
-      "aEs": "Elige mesas disponibles en el mapa, llena el formulario y envía tu solicitud. Nosotros confirmamos cada lugar personalmente, así nadie queda con la misma mesa. Anunciamos primero la venta de mesas en Instagram y en nuestro Discord."
+      "aEs": "Elige mesas disponibles en el mapa, llena el formulario y envía tu solicitud. Te respondemos por correo, normalmente en 2 a 4 horas, para confirmar tu mesa y el pago. Nosotros confirmamos cada lugar personalmente, así nadie queda con la misma mesa. Anunciamos primero la venta de mesas en Instagram y en nuestro Discord."
     },
     {
       "q": "What can I sell?",
-      "a": "Sports cards, Pokémon and other TCG, comics, Hot Wheels, memorabilia, toys and collectibles. If collectors want it, it probably fits.",
+      "a": "Collectibles only: Funko Pops, TCG, sports cards, Hot Wheels, comics, action figures, event-related artwork and signed memorabilia. Nothing else is permitted. See the table details above.",
       "qEs": "¿Qué puedo vender?",
-      "aEs": "Cartas deportivas, Pokémon y otros TCG, cómics, Hot Wheels, memorabilia, juguetes y coleccionables. Si a los coleccionistas les interesa, seguro tiene lugar."
+      "aEs": "Solo coleccionables: Funko Pops, TCG, cartas deportivas, Hot Wheels, cómics, figuras de acción, arte relacionado con el evento y memorabilia firmada. No se permite nada más. Consulta los detalles de las mesas arriba."
     },
     {
       "q": "Is there public seating for trading?",
@@ -23,5 +23,53 @@
       "qEs": "¿Hay asientos para intercambiar?",
       "aEs": "Los Trade Days tienen asientos para el público, así los coleccionistas pueden intercambiar sin mesa. En los shows solo hay mesas de vendedores."
     }
-  ]
+  ],
+  "terms": {
+    "balanceDue": "February 1, 2027",
+    "balanceDueEs": "1 de febrero de 2027",
+    "items": [
+      {
+        "title": "Your table",
+        "titleEs": "Tu mesa",
+        "text": "$150 per table for the whole weekend. Each table is 8 ft and comes with two chairs.",
+        "textEs": "$150 por mesa por todo el fin de semana. Cada mesa mide 8 pies (2.4 m) y viene con dos sillas."
+      },
+      {
+        "title": "Power",
+        "titleEs": "Electricidad",
+        "text": "Power is generally not available, since most venues don't offer it.",
+        "textEs": "Por lo general no hay electricidad disponible, porque la mayoría de los recintos no la ofrecen."
+      },
+      {
+        "title": "Setup & teardown",
+        "titleEs": "Montaje y desmontaje",
+        "text": "Saturday: setup starts at 7 AM. Please be set up before doors open at 10 AM. Teardown is 6–7 PM, if possible. Sunday: setup starts at 8 AM and teardown is 5–6 PM.",
+        "textEs": "Sábado: el montaje empieza a las 7 AM. Por favor ten todo listo antes de que abran las puertas a las 10 AM. El desmontaje es de 6 a 7 PM, si es posible. Domingo: el montaje empieza a las 8 AM y el desmontaje es de 5 a 6 PM."
+      },
+      {
+        "title": "How it works",
+        "titleEs": "Cómo funciona",
+        "text": "Send us a request and we'll reply by email, usually within 2–4 hours, to confirm your table location and payment. The 50% deposit is due when you select your table, once we confirm by email. We hold your table for 24 hours while we wait for the deposit. The second half is due {balanceDue}. We accept Cash App, Zelle, cash or check.",
+        "textEs": "Envíanos tu solicitud y te respondemos por correo, normalmente en 2 a 4 horas, para confirmar la ubicación de tu mesa y el pago. El depósito del 50% se paga al elegir tu mesa, una vez que lo confirmemos por correo. Apartamos tu mesa por 24 horas mientras esperamos el depósito. La segunda mitad se paga el {balanceDue}. Aceptamos Cash App, Zelle, efectivo o cheque."
+      },
+      {
+        "title": "Cancellations & no-shows",
+        "titleEs": "Cancelaciones y ausencias",
+        "text": "The 50% deposit is non-refundable. Cancel at least 10 days before the show and we'll refund the remaining 50%. No-shows are not refunded and may affect your chances of being a vendor at future shows.",
+        "textEs": "El depósito del 50% no es reembolsable. Si cancelas al menos 10 días antes del show, te devolvemos el otro 50%. Si no te presentas, no hay reembolso y podría afectar tus oportunidades de ser vendedor en futuros shows."
+      },
+      {
+        "title": "What you can sell",
+        "titleEs": "Qué puedes vender",
+        "text": "Collectibles only: Funko Pops, TCG, sports cards, Hot Wheels, comics, action figures, artwork related to the event (like TCG art) and signed memorabilia. Nothing else is permitted.",
+        "textEs": "Solo coleccionables: Funko Pops, TCG, cartas deportivas, Hot Wheels, cómics, figuras de acción, arte relacionado con el evento (como arte de TCG) y memorabilia firmada. No se permite nada más."
+      },
+      {
+        "title": "Taxes & insurance",
+        "titleEs": "Impuestos y seguro",
+        "text": "Vendors are responsible for reporting and paying their own taxes. That includes following New Mexico Gross Receipts Tax rules and getting a New Mexico Business Tax ID (CRS number) when one is required. We encourage vendors to carry their own insurance, subject to venue requirements.",
+        "textEs": "Cada vendedor es responsable de declarar y pagar sus propios impuestos. Esto incluye cumplir con las reglas del Impuesto sobre Ingresos Brutos (Gross Receipts Tax) de Nuevo México y obtener un número de identificación fiscal de negocios de Nuevo México (número CRS) cuando se requiera. Recomendamos que los vendedores tengan su propio seguro, sujeto a los requisitos del recinto."
+      }
+    ]
+  }
 }

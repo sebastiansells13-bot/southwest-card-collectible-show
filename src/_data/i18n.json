@@ -77,6 +77,7 @@
   "vendors.closedTitle": { "en": "Table requests open Monday, December 7", "es": "La reserva de mesas abre el lunes 7 de diciembre" },
   "vendors.lastMap": { "en": "Official show map", "es": "Mapa oficial del show" },
   "vendors.lastMapAlt": { "en": "Official vendor floor map", "es": "Mapa oficial de mesas de vendedores" },
+  "vendors.terms": { "en": "Table details & vendor policies", "es": "Detalles de las mesas y políticas para vendedores" },
   "vendors.faq": { "en": "Vendor FAQ", "es": "Preguntas frecuentes" },
 
   "picker.title": { "en": "Pick your table", "es": "Elige tu mesa" },
@@ -118,7 +119,7 @@
   "form.instagramPlaceholder": { "en": "@yourshop", "es": "@tunegocio" },
   "form.selling": { "en": "What you'll be selling", "es": "Qué vas a vender" },
   "form.notes": { "en": "Anything else?", "es": "¿Algo más?" },
-  "form.notesHint": { "en": "(power, neighbors you'd like, a backup table choice)", "es": "(electricidad, vecinos de mesa que prefieras, una mesa de respaldo)" },
+  "form.notesHint": { "en": "(neighbors you'd like, a backup table choice)", "es": "(vecinos de mesa que prefieras, una mesa de respaldo)" },
   "form.privacySent": { "en": "We only use these details to arrange your table. They're emailed to the show organizers through our form service and never sold or shared.", "es": "Solo usamos estos datos para organizar tu mesa. Se envían por correo a los organizadores del show a través de nuestro servicio de formularios y nunca se venden ni se comparten." },
   "form.privacyLocal": { "en": "Nothing is sent from this page: you'll copy your request and send it to us yourself. We only use your details to arrange your table.", "es": "Esta página no envía nada: tú copias tu solicitud y nos la mandas. Solo usamos tus datos para organizar tu mesa." },
   "form.directoryLink": { "en": "Link for your Vendor Directory listing", "es": "Enlace para tu perfil en el directorio de vendedores" },
@@ -206,6 +207,8 @@
   "packages.email": { "en": "Email us", "es": "Escríbenos un correo" },
   "packages.current": { "en": "See our current sponsors", "es": "Ver nuestros patrocinadores actuales" },
   "packages.see": { "en": "See sponsor packages", "es": "Ver paquetes de patrocinio" },
+  "packages.deadlineTitle": { "en": "Sign-up deadline", "es": "Fecha límite" },
+  "packages.replyTitle": { "en": "How fast we reply", "es": "Qué tan rápido respondemos" },
   "packages.become": { "en": "Become a sponsor", "es": "Patrocina el show" },
 
   "sponsorForm.title": { "en": "Sponsor inquiry", "es": "Solicitud de patrocinio" },

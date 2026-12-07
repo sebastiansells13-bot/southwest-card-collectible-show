@@ -173,6 +173,11 @@
     "introEs": "Pon tu negocio frente a la comunidad de coleccionistas del suroeste. Cada paquete apoya la entrada gratis y los regalos que hacen que los coleccionistas regresen.",
     "stats": [
       {
+        "value": "2,200+",
+        "label": "visitors at recent shows",
+        "labelEs": "visitantes en shows recientes"
+      },
+      {
         "value": "155",
         "label": "vendor tables per show",
         "labelEs": "mesas de vendedores por show"
@@ -206,14 +211,16 @@
           "Top spot on the sponsor flyer and Sponsors page",
           "Spotlight posts on Instagram before the show",
           "Shout-outs at the show and in Discord",
-          "A table at the show"
+          "A table at the show",
+          "First pick of vendor tables"
         ],
         "perksEs": [
           "Tu logo como \"Presentado por\" en cada flyer del show",
           "El lugar principal en el flyer y la página de patrocinadores",
           "Publicaciones destacadas en Instagram antes del show",
           "Menciones en el show y en Discord",
-          "Una mesa en el show"
+          "Una mesa en el show",
+          "Primera opción de mesas de vendedores"
         ]
       },
       {
@@ -224,33 +231,43 @@
         "perks": [
           "Your logo on the show and sponsor flyers",
           "Listing with your link on the Sponsors page",
-          "A thank-you post on Instagram"
+          "A thank-you post on Instagram",
+          "First pick of vendor tables"
         ],
         "perksEs": [
           "Tu logo en los flyers del show y de patrocinadores",
           "Aparece con tu enlace en la página de patrocinadores",
-          "Una publicación de agradecimiento en Instagram"
+          "Una publicación de agradecimiento en Instagram",
+          "Primera opción de mesas de vendedores"
         ]
       },
       {
         "name": "Giveaway Sponsor",
         "nameEs": "Patrocinador de regalos",
-        "price": "Donate a prize",
-        "priceEs": "Dona un premio",
+        "price": "Donate a prize worth $50 or more",
+        "priceEs": "Dona un premio de $50 o más",
         "perks": [
           "Your logo on the giveaway sponsor flyer",
           "A shout-out when your prize is given away",
-          "Listing on the Sponsors page"
+          "Listing on the Sponsors page",
+          "First pick of vendor tables"
         ],
         "perksEs": [
           "Tu logo en el flyer de patrocinadores de regalos",
           "Una mención cuando se entregue tu premio",
-          "Aparece en la página de patrocinadores"
+          "Aparece en la página de patrocinadores",
+          "Primera opción de mesas de vendedores"
         ]
       }
     ],
     "contactNote": "Tell us about your shop and which package you're interested in, and we'll send details for the next show.",
     "contactNoteEs": "Cuéntanos de tu negocio y qué paquete te interesa, y te mandamos los detalles para el próximo show.",
-    "formEndpoint": "https://formsubmit.co/ajax/tables@swccshows.com"
+    "formEndpoint": "https://formsubmit.co/ajax/tables@swccshows.com",
+    "pricingNote": "Sponsorship pricing is shared when you reach out to us.",
+    "pricingNoteEs": "Los precios de patrocinio se comparten cuando nos contactas.",
+    "deadline": "We recommend signing up by January 1, 2027 so we have the most time to promote you. We can still accept sponsorships up to show day.",
+    "deadlineEs": "Recomendamos inscribirte antes del 1 de enero de 2027 para tener más tiempo de promocionarte. Todavía podemos aceptar patrocinios hasta el día del show.",
+    "replyTime": "We reply within 2–4 hours.",
+    "replyTimeEs": "Respondemos en un plazo de 2 a 4 horas."
   }
 }

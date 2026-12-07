@@ -19,6 +19,7 @@
     <li><i class="swatch swatch--pending"></i><span data-i18n="picker.requested">Requested</span></li>
     <li><i class="swatch swatch--taken"></i><span data-i18n="picker.taken">Taken</span></li>
   </ul>
+  {% if booking.takenNote %}<p class="floor-taken-note">{{ bilingual(booking.takenNote, booking.takenNoteEs) }}</p>{% endif %}
 
   <p class="floor-skip"><a href="#tables-input" data-i18n="picker.skipMap">Skip the map — type table numbers instead</a></p>
 
@@ -68,7 +69,7 @@
       <label><input type="checkbox" name="selling" value="{{ c.label }}"> {{ bilingual(c.label, c.labelEs) }}</label>
       {% endfor %}
     </fieldset>
-    <label class="booking-form__notes"><span><span data-i18n="form.notes">Anything else?</span> <small data-i18n="form.notesHint">(power, neighbors you'd like, a backup table choice)</small></span><textarea name="notes" rows="3" maxlength="1000"></textarea></label>
+    <label class="booking-form__notes"><span><span data-i18n="form.notes">Anything else?</span> <small data-i18n="form.notesHint">(neighbors you'd like, a backup table choice)</small></span><textarea name="notes" rows="3" maxlength="1000"></textarea></label>
     <input type="text" name="_honey" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
     <p class="booking-form__fine">{{ bilingual(booking.confirmNote, booking.confirmNoteEs) }}</p>
     <p class="booking-form__fine" data-i18n="form.privacy{{ 'Sent' if endpoint else 'Local' }}">{% if endpoint %}We only use these details to arrange your table. They're emailed to the show organizers through our form service and never sold or shared.{% else %}Nothing is sent from this page: you'll copy your request and send it to us yourself. We only use your details to arrange your table.{% endif %}</p>

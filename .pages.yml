@@ -71,6 +71,13 @@ content:
           - { name: label, label: Table Type, type: string, description: "e.g. 6 ft table, Corner table" }
           - { name: labelEs, label: Table Type (Spanish), type: string, description: "e.g. Mesa de 6 pies" }
           - { name: price, label: Price, type: string, description: "e.g. $75" }
+      - name: takenNote
+        label: Note About Taken Tables
+        type: text
+        description: Shown under the map key on the Vendors page and under "What's on the floor" on the home page. Currently says Taken tables are held by sponsors and returning sponsors. Leave blank to hide it.
+      - name: takenNoteEs
+        label: Note About Taken Tables (Spanish)
+        type: text
       - name: tables
         label: Reserved Tables
         description: Only list tables that are NOT open. Every table not listed here shows as open on the map. Clear this list to start a new show with a blank map.
@@ -425,6 +432,27 @@ content:
         description: Shown below the Pick-a-Table map for reference. Remove it to hide that section.
         options:
           path: posts
+      - name: terms
+        label: Table Details & Vendor Policies
+        type: object
+        description: The "Table details & vendor policies" cards at the top of the Vendors page (price, setup times, payments, cancellations, what you can sell, taxes).
+        fields:
+          - name: balanceDue
+            label: Second Payment Due Date
+            type: string
+            description: "e.g. February 1, 2027. Type {balanceDue} inside a card's text and this date is filled in. Change it here for each new show."
+          - { name: balanceDueEs, label: Second Payment Due Date (Spanish), type: string, description: "e.g. 1 de febrero de 2027" }
+          - name: items
+            label: Cards
+            type: object
+            list:
+              collapsible:
+                summary: "{fields.title}"
+            fields:
+              - { name: title, label: Title, type: string }
+              - { name: titleEs, label: Title (Spanish), type: string }
+              - { name: text, label: Text, type: text }
+              - { name: textEs, label: Text (Spanish), type: text }
       - { name: mapCaption, label: Map Caption, type: string }
       - { name: mapCaptionEs, label: Map Caption (Spanish), type: string }
       - name: faqs
@@ -525,6 +553,12 @@ content:
               - { name: featured, label: Highlight This Package, type: boolean }
               - { name: perks, label: What's Included, type: string, list: true }
               - { name: perksEs, label: What's Included (Spanish), type: string, list: true }
+          - { name: pricingNote, label: Pricing Note, type: string, description: "Shown under the packages, e.g. pricing is shared when sponsors reach out." }
+          - { name: pricingNoteEs, label: Pricing Note (Spanish), type: string }
+          - { name: deadline, label: Sign-up Deadline Text, type: text, description: "e.g. recommended by January 1, 2027; accepted up to show day. Update for each show." }
+          - { name: deadlineEs, label: Sign-up Deadline Text (Spanish), type: text }
+          - { name: replyTime, label: Reply Time, type: string, description: "e.g. We reply within 2–4 hours." }
+          - { name: replyTimeEs, label: Reply Time (Spanish), type: string }
           - { name: contactNote, label: Contact Text, type: text }
           - { name: contactNoteEs, label: Contact Text (Spanish), type: text }
           - name: formEndpoint

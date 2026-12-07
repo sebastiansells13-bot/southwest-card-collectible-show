@@ -33,7 +33,16 @@ permalink: /sponsors/packages/
     </article>
     {% endfor %}
   </div>
+  {% if pk.pricingNote %}<p class="center muted">{{ bilingual(pk.pricingNote, pk.pricingNoteEs) }}</p>{% endif %}
 </section>
+{% if pk.deadline or pk.replyTime %}
+<section class="wrapper section">
+  <div class="perks perks--terms">
+    {% if pk.deadline %}<div class="perk"><h3 data-i18n="packages.deadlineTitle">Sign-up deadline</h3><p>{{ bilingual(pk.deadline, pk.deadlineEs) }}</p></div>{% endif %}
+    {% if pk.replyTime %}<div class="perk"><h3 data-i18n="packages.replyTitle">How fast we reply</h3><p>{{ bilingual(pk.replyTime, pk.replyTimeEs) }}</p></div>{% endif %}
+  </div>
+</section>
+{% endif %}
 <section class="wrapper section">
   <div class="cta-panel">
     <h2 data-i18n="sponsors.ctaTitle">Want to sponsor a show?</h2>
