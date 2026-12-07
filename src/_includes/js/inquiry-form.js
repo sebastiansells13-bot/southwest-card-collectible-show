@@ -1,7 +1,7 @@
 // Simple inquiry forms ([data-inquiry-form], e.g. components/sponsor-form.njk).
 // Sends to data-endpoint like table-picker.js does: a request only counts as
 // sent when FormSubmit's JSON says success, otherwise (or with no endpoint)
-// the visitor gets a copy-and-DM summary instead.
+// the visitor gets a copy-and-email summary instead.
 document.addEventListener("DOMContentLoaded", () => {
   const t = window.t || ((key) => key);
 

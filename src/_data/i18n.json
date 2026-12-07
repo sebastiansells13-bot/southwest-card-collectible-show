@@ -73,6 +73,7 @@
 
   "vendors.kicker": { "en": "Sell at SWCCS", "es": "Vende en SWCCS" },
   "vendors.pickTable": { "en": "Pick your table", "es": "Elige tu mesa" },
+  "vendors.emailTables": { "en": "Email your table request", "es": "Envía tu solicitud por correo" },
   "vendors.dm": { "en": "DM us on Instagram", "es": "Escríbenos en Instagram" },
   "vendors.closedTitle": { "en": "Table requests open Monday, December 7", "es": "La reserva de mesas abre el lunes 7 de diciembre" },
   "vendors.lastMap": { "en": "Official show map", "es": "Mapa oficial del show" },
@@ -134,12 +135,12 @@
   "done.tablesN": { "en": "tables {list}", "es": "las mesas {list}" },
   "done.payNote": { "en": "Lock it in faster by paying your table fee now:", "es": "Asegura tu lugar más rápido pagando tu mesa ahora:" },
   "done.pay": { "en": "Pay table fee", "es": "Pagar mesa" },
-  "done.copyIntro": { "en": "Copy your request below and send it to us on Instagram or Discord. We'll confirm it for you:", "es": "Copia tu solicitud y envíanosla por Instagram o Discord. Te la confirmamos:" },
+  "done.copyIntro": { "en": "We couldn't send your request automatically. Copy it below and email it to us at tables@swccshows.com, and we'll confirm it for you:", "es": "No pudimos enviar tu solicitud automáticamente. Cópiala abajo y envíanosla por correo a tables@swccshows.com, y te la confirmamos:" },
   "done.summaryLabel": { "en": "Your request", "es": "Tu solicitud" },
   "done.copy": { "en": "Copy request", "es": "Copiar solicitud" },
   "done.copied": { "en": "Copied!", "es": "¡Copiado!" },
   "done.openInstagram": { "en": "Open Instagram", "es": "Abrir Instagram" },
-  "done.openDiscord": { "en": "Open Discord", "es": "Abrir Discord" },
+  "done.openEmail": { "en": "Email tables@swccshows.com", "es": "Escribir a tables@swccshows.com" },
 
   "sponsors.soon": { "en": "Sponsors for this show are being lined up now. Want your shop on this list?", "es": "Estamos reuniendo a los patrocinadores de este show. ¿Quieres que tu negocio aparezca aquí?" },
   "sponsors.ctaTitle": { "en": "Want to sponsor a show?", "es": "¿Quieres patrocinar un show?" },
@@ -154,7 +155,7 @@
   "about.title": { "en": "About SWCCS", "es": "Sobre SWCCS" },
   "about.logoAlt": { "en": "Southwest Card & Collectible Show logo", "es": "Logo de Southwest Card & Collectible Show" },
   "about.contactTitle": { "en": "Get in touch", "es": "Contáctanos" },
-  "about.contactText": { "en": "Questions about tables, sponsorships or the next show? The fastest way to reach us is a DM on Instagram or a message in our Discord. You can also find us in our Facebook group.", "es": "¿Preguntas sobre mesas, patrocinios o el próximo show? La forma más rápida de contactarnos es por mensaje en Instagram o en nuestro Discord. También nos encuentras en nuestro grupo de Facebook." },
+  "about.contactText": { "en": "Questions about tables, sponsorships or the next show? Email us at tables@swccshows.com. Table requests are handled by email only. For show news, follow us on Instagram, join our Discord or find us in our Facebook group.", "es": "¿Preguntas sobre mesas, patrocinios o el próximo show? Escríbenos por correo a tables@swccshows.com. Las solicitudes de mesa se atienden solo por correo. Para las novedades del show, síguenos en Instagram, únete a nuestro Discord o encuéntranos en nuestro grupo de Facebook." },
 
   "img.flyerOf": { "en": "{name} flyer", "es": "Flyer de {name}" },
   "img.postImage": { "en": "{name}", "es": "{name}" },

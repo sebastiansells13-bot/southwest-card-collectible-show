@@ -87,12 +87,11 @@
       {% endif %}
     </div>
     <div id="done-manual" hidden>
-      <p><span data-i18n="done.copyIntro">Copy your request below and send it to us on Instagram or Discord. We'll confirm it for you:</span> <b data-done-tables></b></p>
+      <p><span data-i18n="done.copyIntro">We couldn't send your request automatically. Copy it below and email it to us at tables@swccshows.com, and we'll confirm it for you:</span> <b data-done-tables></b></p>
       <textarea id="done-summary" rows="8" readonly aria-label="Your request" data-i18n-attr="aria-label:done.summaryLabel"></textarea>
       <p class="actions">
         <button class="btn" type="button" id="copy-summary" data-i18n="done.copy">Copy request</button>
-        <a class="btn btn--ghost" href="{{ business.social.instagram | safeUrl }}" rel="noopener" data-i18n="done.openInstagram">Open Instagram</a>
-        <a class="btn btn--ghost" href="{{ business.social.discord | safeUrl }}" rel="noopener" data-i18n="done.openDiscord">Open Discord</a>
+        <!--email_off--><a class="btn btn--ghost" href="mailto:{{ business.email }}?subject={{ 'Table request' | urlencode }}" data-i18n="done.openEmail">Email tables@swccshows.com</a><!--/email_off-->
       </p>
     </div>
   </div>
