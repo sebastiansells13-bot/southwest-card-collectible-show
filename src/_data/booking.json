@@ -321,6 +321,18 @@
       "status": "Pending",
       "vendor": "PandaPartyMan",
       "category": "Toys & Other Collectibles"
+    },
+    {
+      "number": 148,
+      "status": "Pending",
+      "vendor": "Triple A",
+      "category": "Clothing & Memorabilia"
+    },
+    {
+      "number": 149,
+      "status": "Taken",
+      "vendor": "Triple A",
+      "category": "Clothing & Memorabilia"
     }
   ],
   "categories": [
