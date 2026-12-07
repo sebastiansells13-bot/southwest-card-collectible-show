@@ -297,6 +297,12 @@
       "status": "Taken",
       "vendor": "Randy",
       "category": "Pokémon"
+    },
+    {
+      "number": 85,
+      "status": "Taken",
+      "vendor": "Casual Collectibles",
+      "category": "Pokémon"
     }
   ],
   "categories": [
