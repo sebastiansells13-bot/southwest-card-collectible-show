@@ -333,6 +333,12 @@
       "status": "Taken",
       "vendor": "TripleAFuego",
       "category": "Clothing & Memorabilia"
+    },
+    {
+      "number": 56,
+      "status": "Pending",
+      "vendor": "Vee Collectibles",
+      "category": "Other TCG"
     }
   ],
   "categories": [
