@@ -19,7 +19,6 @@ description: Get a vendor table at the Southwest Card & Collectible Show in Las 
   <p class="lede">{{ bilingual(vendors.intro, vendors.introEs) }}</p>
   <p class="actions">
     {% if booking.open %}<a class="btn" href="#pick-a-table" data-i18n="vendors.pickTable">Pick your table</a>{% endif %}
-    <!--email_off--><a class="btn{% if booking.open %} btn--ghost{% endif %}" href="mailto:{{ business.email }}?subject={{ 'Table request' | urlencode }}" data-i18n="vendors.emailTables">Email your table request</a><!--/email_off-->
     <a class="btn btn--ghost" href="/vendors/directory/" data-i18n="directory.title">Vendor Directory</a>
   </p>
 </section>
