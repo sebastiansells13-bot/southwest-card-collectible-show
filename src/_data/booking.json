@@ -303,6 +303,18 @@
       "status": "Taken",
       "vendor": "Casual Collectibles",
       "category": "Pokémon"
+    },
+    {
+      "number": 45,
+      "status": "Pending",
+      "vendor": "Kick It",
+      "category": "Pokémon"
+    },
+    {
+      "number": 46,
+      "status": "Pending",
+      "vendor": "Kick it Collectibles",
+      "category": "Other TCG"
     }
   ],
   "categories": [
