@@ -393,6 +393,18 @@
       "status": "Taken",
       "vendor": "CBcollectibles915",
       "category": "Hot Wheels"
+    },
+    {
+      "number": 81,
+      "status": "Pending",
+      "vendor": "D&D Collectibles",
+      "category": "Sports Cards"
+    },
+    {
+      "number": 82,
+      "status": "Pending",
+      "vendor": "D&D Collectibles",
+      "category": "Pokémon"
     }
   ],
   "categories": [
