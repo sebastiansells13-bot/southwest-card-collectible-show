@@ -407,16 +407,16 @@
       "category": "Pokémon"
     },
     {
-      "number": 47,
-      "status": "Taken",
-      "vendor": "Samwellsells",
-      "category": "Pokémon"
-    },
-    {
       "number": 66,
       "status": "Taken",
       "vendor": "Cardboard Empire",
       "category": "Sports Cards"
+    },
+    {
+      "number": 69,
+      "status": "Pending",
+      "vendor": "Limitless Rise",
+      "category": "Toys & Other Collectibles"
     }
   ],
   "categories": [
