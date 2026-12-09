@@ -396,7 +396,7 @@
     },
     {
       "number": 81,
-      "status": "Pending",
+      "status": "Taken",
       "vendor": "D&D Collectibles",
       "category": "Sports Cards"
     },
@@ -423,6 +423,11 @@
       "status": "Pending",
       "vendor": "Munching Card Co.",
       "category": "Pokémon"
+    },
+    {
+      "number": 87,
+      "status": "Pending",
+      "vendor": "Aiden & Jason’s Cards"
     }
   ],
   "categories": [
