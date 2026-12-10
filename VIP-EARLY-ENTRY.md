@@ -5,14 +5,14 @@ back for a later one. This file records exactly how it worked so it can be resto
 
 ## How to restore
 
-1. Easiest: `git revert <REMOVAL_SHA>` (the commit that removed it). Reverting brings
+1. Easiest: `git revert 2a4559c` (the commit that removed it). Reverting brings
    back the code, CMS fields, i18n key, CSS and docs wording.
 2. Then put the VIP data back on the show that offers it (see "Data" below).
 3. If the revert conflicts (files drifted), rebuild by hand from the snippets below.
 4. Run `npm run build`; check the event page, home hero, Visit page, the `.ics` and
    `/llms.txt`.
 
-Removal commit: `<REMOVAL_SHA>`
+Removal commit: `2a4559c`
 
 ## Data (what the Feb 2027 show had)
 
