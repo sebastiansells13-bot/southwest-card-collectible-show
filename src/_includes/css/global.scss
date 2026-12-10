@@ -18,7 +18,7 @@ body {
   font-family: $font-body;
   color: $color-text;
   background:
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgba($color-accent, 0.16), transparent 70%),
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba($color-accent, 0.09), transparent 70%) no-repeat,
     $color-bg;
   line-height: 1.6;
   overflow-x: hidden;
@@ -81,7 +81,7 @@ h3 {
   left: -999px;
   top: 0.5rem;
   background: $color-accent;
-  color: #000;
+  color: $color-on-accent;
   padding: 0.5rem 1rem;
   z-index: 10;
 

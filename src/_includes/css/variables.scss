@@ -1,22 +1,40 @@
-// Brand palette from the SWCCS winter neon logo: a near-black night sky,
-// electric-blue sign tubes with white-hot cores, dark navy sign panels and
-// snow caps. (The original flyers used neon orange; every colour on the site
-// comes from these variables, so a re-theme only touches this file.)
-$color-bg: #04070d;
-$color-surface: #0b1322;
-$color-text: #eef7ff;
-$color-muted: #a3b6cc;
-$color-accent: #14b4ff;
-$color-accent-hot: #8fdcff;
-$color-on-accent: #021220;
-$color-navy: #123a7a;
-$color-navy-deep: #0a1a3c;
-$color-border: #1b2a42;
-$color-snow: #f4fbff;
-$color-tube: #e6f8ff;
-$color-taken: #ff3b3b;
+// Brand palette from the SWCCS pink logo: a flat, sticker-style mark in hot
+// pink and cream with black outlines and snow caps, set on a near-black page
+// (the floor maps and flyers are pink on black too). Every colour on the site
+// comes from these variables, so a re-theme only touches this file. The
+// earlier winter-neon blue and neon-orange palettes are in git history.
+$color-bg: #0b090a;
+$color-surface: #1a1317;          // cards, form panels: pink-tinted charcoal
+$color-text: #fcf0d7;             // the logo's cream
+$color-muted: #c7b6ad;
+$color-accent: #fa6599;           // the logo's hot pink
+$color-accent-hot: #ff9fc2;       // lighter pink: links, kickers, focus ring
+$color-accent-shade: #6e2442;     // flat offset shadow under pink type/buttons
+$color-on-accent: #160a10;        // text on pink (cream on pink fails AA)
+$color-panel: #26171d;            // ribbon, CTA and tally panels
+$color-panel-deep: #160e12;
+$color-border: #3a2830;
+$color-error: #ff9a8f;
 // Form field outlines: 4.3:1+ against both the page and panel backgrounds (WCAG 1.4.11).
-$color-field-border: #687b93;
+$color-field-border: #8c7680;
+
+// Home hero and About logo panel: near-black fading to a deep pink-charcoal.
+$hero-gradient: linear-gradient(180deg, #0d0a0c 0%, #171013 70%, #24151b 100%);
+
+// Table picker. Open tables are cream-outlined, your pick is pink, requested
+// is gold stripes, and taken is grey with a red-orange X (kept away from the
+// pink so it can't read as "your pick").
+$color-floor: #0e0b0d;
+$color-floor-line: rgba($color-text, 0.03);
+$color-landmark: #a3949a;
+$color-landmark-border: #4d3d45;
+$color-table-off: #2a2427;
+$color-table-off-text: #8f8388;
+$color-pending-a: #6b5a1f;
+$color-pending-b: #3a3216;
+$color-pending-text: #f0e2b0;
+$color-taken: #ff4d33;
+$pending-stripes: repeating-linear-gradient(135deg, $color-pending-a 0 4px, $color-pending-b 4px 8px);
 
 // Two corner-to-corner strokes: the red X on booked tables in the floor map.
 $red-x:
@@ -30,5 +48,10 @@ $font-script: "Bangers", "Anton", Impact, sans-serif;
 $max-width: 72rem;
 $gutter: 1rem;
 
-$glow: 0 0 4px rgba($color-accent, 0.95), 0 0 14px rgba($color-accent, 0.65), 0 0 32px rgba($color-accent, 0.4);
-$glow-box: 0 0 0 2px $color-accent, 0 0 18px rgba($color-accent, 0.5), inset 0 0 18px rgba($color-accent, 0.18);
+// Flat sticker shadows, not neon: big pink type gets a hard offset in a deep
+// pink, and panels a pink outline with a faint soft halo.
+$glow: 3px 3px 0 $color-accent-shade;
+$glow-soft: 0 0 14px rgba($color-accent, 0.3);
+$glow-box: 0 0 0 2px $color-accent, 0 0 22px rgba($color-accent, 0.16);
+// The logo's layered outline (pink, black gap, cream) for the hero panels.
+$sticker-box: 0 0 0 2px $color-accent, 0 0 0 6px $color-bg, 0 0 0 8px rgba($color-text, 0.9), 0 0 30px 8px rgba($color-accent, 0.12);

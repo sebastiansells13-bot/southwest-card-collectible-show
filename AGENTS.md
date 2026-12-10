@@ -7,17 +7,27 @@ the site diverges from the template.
 
 ## This site
 
-- **Brand**: matches the client's winter neon logo (`img/brand/logo-winter.png`,
-  transparent, used in the hero, header, footer and About page): a near-black
-  background, electric-blue sign glow with white-hot cores, dark navy panels, and
-  snow caps with icicles (`img/brand/snow-cap.svg`, the `snow-caps` mixin in
-  `components.scss`) on ribbon banners, the CTA panel and the featured sponsor tier.
-  The rounded-top "arch" panels and navy ribbon banners come from the original
-  flyers. Fonts are Anton (headings), Bangers (the "Free Entry!" script) and Inter
-  (body), self-hosted. Every colour lives in `src/_includes/css/variables.scss`
-  (the pre-winter neon-orange palette is in git history if the client goes back).
-  Icons are cut from the logo: `favicon-32.png` (the mountain mark) and
-  `apple-touch-icon.png` (the full logo on navy). Pages without their own flyer or
+- **Brand**: matches the client's pink sticker logo (`img/brand/logo-pink.png`,
+  1200px, plus `-600` and `-small`; transparent, used in the hero, header, footer,
+  About page and the floor-map corner art): a flat, sticker-style look, not neon.
+  Near-black background (the floor maps and flyers are pink on black too), the
+  logo's hot pink (`$color-accent` #fa6599) and cream (`$color-text` #fcf0d7),
+  pink-tinted charcoal panels, and dark text on pink buttons (cream on pink fails
+  AA). Shadows are flat: big pink type and buttons get a hard deep-pink offset
+  (`$glow`, `$color-accent-shade`), panels a pink outline (`$glow-box`), and the
+  home hero, About logo panel and CTA panel the logo's layered pink / black / cream
+  outline (`$sticker-box`). Snow caps with icicles (`img/brand/snow-cap.svg`, white
+  with pale blue-grey shading and a black outline like the logo's; the `snow-caps`
+  mixin in `components.scss`) sit on ribbon banners, the CTA panel and the featured
+  sponsor tier. The rounded-top "arch" panels and ribbon banners come from the
+  original flyers. Fonts are Anton (headings), Bangers (the "Free Entry!" script)
+  and Inter (body), self-hosted. Every colour lives in
+  `src/_includes/css/variables.scss`, and the picker colours there keep open
+  (cream outline), your pick (pink), requested (gold stripes) and taken (grey with
+  a red-orange X) apart. The winter-neon blue palette and blue logo, and the older
+  neon-orange palette, are in git history if the client goes back.
+  Icons are cut from the logo: `favicon-32.png` (the mountain mark on near-black)
+  and `apple-touch-icon.png` (the full logo on dark charcoal). Pages without their own flyer or
   image share `img/brand/social-preview.jpg` (1200×630, `metadata.defaultImage`);
   show pages and news posts keep their flyer as the link preview.
 - **Hosting**: GitHub Pages at the custom domain https://swccshows.com, behind the
@@ -39,7 +49,7 @@ the site diverges from the template.
 - **Events**: `src/events/*.md` (CMS "Shows & Trade Days"). The `upcoming` / `past`
   filters split them by build date (the deploy workflow also rebuilds at 07:10, 13:10 and 19:10 UTC so
   past shows roll off on their own); the soonest upcoming event is featured in the home
-  hero, with its title shown under the neon logo when it isn't the flagship show. Each event gets a page at `/shows/<file-slug>/`. Optional `entryPrice` (number)
+  hero, with its title shown under the logo when it isn't the flagship show. Each event gets a page at `/shows/<file-slug>/`. Optional `entryPrice` (number)
   and `entryNote`/`entryNoteEs` make an event paid; blank means free, and the event
   page, home hero, calendar text, computed description and JSON-LD
   (`isAccessibleForFree`, offer price) all follow it. Optional `endDate` makes a
@@ -132,7 +142,7 @@ the site diverges from the template.
 - **Page copy**: `src/_data/{home,vendors,sponsors,about,business}.json`, all editable
   in the CMS.
 - **Images**: flyers from Instagram live in `src/_includes/img/posts/`; sponsor logos go
-  in `src/_includes/img/sponsors/`. The logo is `img/brand/logo-winter.png` (1200px, trimmed
+  in `src/_includes/img/sponsors/`. The logo is `img/brand/logo-pink.png` (1200px, trimmed
   from the client's file).
 
 ## Commands
