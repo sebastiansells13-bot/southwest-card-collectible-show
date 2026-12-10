@@ -48,7 +48,6 @@
   "event.date": { "en": "Date", "es": "Fecha" },
   "event.time": { "en": "Time", "es": "Horario" },
   "event.hoursTba": { "en": "Hours coming soon", "es": "Horario próximamente" },
-  "event.vipEarly": { "en": "VIP early entry", "es": "Entrada VIP anticipada" },
   "event.where": { "en": "Where", "es": "Lugar" },
   "event.tables": { "en": "Tables", "es": "Mesas" },
   "event.entry": { "en": "Entry", "es": "Entrada" },

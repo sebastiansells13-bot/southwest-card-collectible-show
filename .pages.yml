@@ -178,14 +178,6 @@ content:
         label: Last Day Hours (multi-day shows)
         type: string
         description: Only if the last day's hours are different, e.g. 12 PM – 5 PM. Leave blank to use the same hours every day.
-      - name: vipTime
-        label: VIP Early Entry
-        type: string
-        description: Optional, e.g. 10 AM – 11 AM. Shown as "VIP early entry" next to the hours. For a multi-day show, the first day's VIP hours.
-      - name: endVipTime
-        label: Last Day VIP Early Entry (multi-day shows)
-        type: string
-        description: Only if the last day's VIP hours are different, e.g. 11 AM – 12 PM.
       - name: venue
         label: Venue
         type: string
