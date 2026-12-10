@@ -32,7 +32,6 @@ URL:{{ url }}
 END:VEVENT
 {%- else %}
 {%- for day in times.days %}
-{%- set vip = ((show.data.endVipTime or show.data.vipTime) if (loop.last and not loop.first) else show.data.vipTime) %}
 BEGIN:VEVENT
 UID:{{ show.date | htmlDateString }}-{{ show.fileSlug }}{% if times.days.length > 1 %}-day{{ loop.index }}{% endif %}@swccshows.com
 DTSTAMP:{{ day.start | utcStamp }}
@@ -40,7 +39,7 @@ DTSTART:{{ day.start | utcStamp }}
 DTEND:{{ day.end | utcStamp }}
 SUMMARY:{{ (show.data.title + ((" (Day " + loop.index + " / Día " + loop.index + ")") if times.days.length > 1 else "")) | icsText | safe }}
 LOCATION:{{ (show.data.venue + ", " + show.data.address) | icsText | safe }}
-DESCRIPTION:{{ (entryText + (("VIP early entry / Entrada VIP anticipada " + vip + ". ") if vip else "") + url) | icsText | safe }}
+DESCRIPTION:{{ (entryText + url) | icsText | safe }}
 URL:{{ url }}
 END:VEVENT
 {%- endfor %}

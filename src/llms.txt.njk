@@ -17,7 +17,7 @@ eleventyExcludeFromCollections: true
 {% if next %}
 ## Next event
 
-- {{ next.data.title | safe }} ({{ next.data.kind | safe }}) — {{ next.date | longDate }}{% if next.data.endDate %} – {{ next.data.endDate | longDate }}{% endif %}, {{ (next.data.time or "hours TBA") | safe }}{% if next.data.endDate and next.data.endTime %} ({{ next.data.endDate | weekdayShort }} {{ next.data.endTime | safe }}){% endif %}{% if next.data.vipTime %}; VIP early entry {{ next.data.vipTime | safe }}{% if next.data.endDate and next.data.endVipTime %} ({{ next.data.endDate | weekdayShort }} {{ next.data.endVipTime | safe }}){% endif %}{% endif %}
+- {{ next.data.title | safe }} ({{ next.data.kind | safe }}) — {{ next.date | longDate }}{% if next.data.endDate %} – {{ next.data.endDate | longDate }}{% endif %}, {{ (next.data.time or "hours TBA") | safe }}{% if next.data.endDate and next.data.endTime %} ({{ next.data.endDate | weekdayShort }} {{ next.data.endTime | safe }}){% endif %}
 - {{ next.data.venue | safe }}, {{ next.data.address | safe }}
 - Entry: {% if next.data.entryPrice %}${{ next.data.entryPrice }}{% if next.data.entryNote %} ({{ next.data.entryNote | safe }}){% endif %}{% else %}free{% endif %}
 - Details: {{ metadata.url | safe }}{{ next.url | safe }}
