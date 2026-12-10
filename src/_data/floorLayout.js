@@ -48,7 +48,7 @@ tables.sort((a, b) => a.n - b.n);
 const landmarks = [
   // The show logo fills the corner of the floor plan that isn't hall, as on
   // the printed map. Decorative only.
-  { image: "/img/brand/logo-winter.png", x: 137, y: 54, w: 480, h: 318 },
+  { image: "/img/brand/logo-pink.png", x: 137, y: 54, w: 480, h: 336 },
   { label: "Food / Bar", x: 748, y: 8, w: 140, h: 280 },
   { label: "Rest Area", x: 748, y: 302, w: 126, h: 385 },
   { label: "Not for sale", x: 1445, y: 13, w: 130, h: 52, muted: true },
