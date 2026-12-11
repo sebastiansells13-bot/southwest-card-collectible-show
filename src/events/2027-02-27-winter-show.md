@@ -9,20 +9,21 @@ venue: Las Cruces Convention Center
 address: 680 E University Ave, Las Cruces, NM 88001
 mapLink: https://maps.google.com/?q=Las+Cruces+Convention+Center+680+E+University+Ave
 tables: 155
-flyer: /img/posts/2027-schedule.jpg
+flyer: /img/posts/2027-february-anniversary-flyer.jpg
 highlights:
   - Two-day show celebrating two years of SWCCS
   - Sports cards, Pokémon, TCG, comics, Hot Wheels & more
-  - Vendor table map drops December 7
+  - Free entry and giveaways all weekend
 titleEs: Card & Collectible Show de Invierno
 highlightsEs:
   - Show de dos días para celebrar dos años de SWCCS
   - Cartas deportivas, Pokémon, TCG, cómics, Hot Wheels y más
-  - El mapa de mesas para vendedores sale el 7 de diciembre
+  - Entrada gratis y sorteos todo el fin de semana
 bodyEs: |
   <p>¡Arrancamos el 2027 con nuestro primer <strong>show de dos días</strong> para celebrar dos años de SWCCS! Compra, vende e intercambia cartas deportivas, Pokémon, TCG, cómics, Hot Wheels, juguetes y coleccionables con vendedores de todo el suroeste.</p>
   <p><strong>Horario:</strong> el sábado, entrada general gratis de 10 AM a 6 PM. El domingo, entrada general gratis de 11 AM a 5 PM.</p>
-  <p><strong>Vendedores:</strong> el mapa de mesas de este show sale el lunes 7 de diciembre aquí en la página. ¿Quieres la primera opción para escoger mesa? Revisa nuestros <a href="/sponsors/packages/">paquetes de patrocinio</a>.</p>
+  <p><strong>Sorteos:</strong> habrá sorteos durante los dos días.</p>
+  <p><strong>Vendedores:</strong> el mapa de mesas ya está disponible; <a href="/vendors/#pick-a-table">escoge tu mesa aquí</a>. ¿Quieres la primera opción para escoger mesa? Revisa nuestros <a href="/sponsors/packages/">paquetes de patrocinio</a>.</p>
 promos:
   - image: /img/posts/2027-february-vendor-map.jpg
     alt: "February 27–28 show map: 155 numbered vendor tables in the main hall, along the back and right walls and on both sides of the walkway to the entrance, with the food and bar area and rest area on the left"
@@ -35,4 +36,6 @@ We're kicking off 2027 with our first-ever **two-day show**, celebrating two yea
 
 **Hours:** Saturday, free general entry 10 AM – 6 PM. Sunday, free general entry 11 AM – 5 PM.
 
-**Vendors:** the table map for this show drops Monday, December 7, here on the website. Want first choice at table selection? See our [sponsor packages](/sponsors/packages/).
+**Giveaways:** we'll be giving stuff away throughout both days.
+
+**Vendors:** the table map is out now; [pick your table here](/vendors/#pick-a-table). Want first choice at table selection? See our [sponsor packages](/sponsors/packages/).
