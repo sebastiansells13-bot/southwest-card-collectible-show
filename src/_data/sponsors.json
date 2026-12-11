@@ -4,8 +4,93 @@
   "shows": [
     {
       "show": "2027-02-27",
-      "sponsors": [],
-      "flyers": []
+      "sponsors": [
+        {
+          "name": "Mosquito Squad Plus",
+          "tier": "Sponsor",
+          "link": "",
+          "logo": ""
+        },
+        {
+          "name": "Cardboard Collex",
+          "tier": "Sponsor",
+          "link": "",
+          "logo": ""
+        },
+        {
+          "name": "Thunderbird Games",
+          "tier": "Sponsor",
+          "link": "",
+          "logo": ""
+        },
+        {
+          "name": "Hidden Gems",
+          "tier": "Sponsor",
+          "link": "",
+          "logo": ""
+        },
+        {
+          "name": "Duke City Games",
+          "tier": "Sponsor",
+          "link": "",
+          "logo": ""
+        },
+        {
+          "name": "Buck Naked Vintage",
+          "tier": "Sponsor",
+          "link": "",
+          "logo": ""
+        },
+        {
+          "name": "Casual Collectibles",
+          "tier": "Sponsor",
+          "link": "",
+          "logo": ""
+        },
+        {
+          "name": "Southwest Card Collecting",
+          "tier": "Sponsor",
+          "link": "",
+          "logo": ""
+        },
+        {
+          "name": "Kellez Cards & Cuts",
+          "tier": "Sponsor",
+          "link": "",
+          "logo": ""
+        },
+        {
+          "name": "Kahari's Kardz",
+          "tier": "Sponsor",
+          "link": "",
+          "logo": ""
+        },
+        {
+          "name": "Las Cruces Buy & Trade Center",
+          "tier": "Sponsor",
+          "link": "",
+          "logo": ""
+        },
+        {
+          "name": "Kool Kards",
+          "tier": "Sponsor",
+          "link": "",
+          "logo": ""
+        },
+        {
+          "name": "4Keepsake Cards",
+          "tier": "Sponsor",
+          "link": "",
+          "logo": ""
+        }
+      ],
+      "flyers": [
+        {
+          "image": "/img/posts/2027-february-anniversary-flyer.jpg",
+          "alt": "February 27–28 two-year anniversary show flyer with sponsor logos",
+          "altEs": "Flyer del show de aniversario del 27 y 28 de febrero con los logos de los patrocinadores"
+        }
+      ]
     },
     {
       "show": "2026-11-28",
