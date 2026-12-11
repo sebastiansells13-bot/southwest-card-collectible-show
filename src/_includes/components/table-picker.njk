@@ -18,6 +18,7 @@
     <li><i class="swatch swatch--selected"></i><span data-i18n="picker.yourPick">Your pick</span></li>
     <li><i class="swatch swatch--pending"></i><span data-i18n="picker.requested">Requested</span></li>
     <li><i class="swatch swatch--taken"></i><span data-i18n="picker.taken">Taken</span></li>
+    {% if floorLayout.flow.length %}<li><svg class="swatch-flow" viewBox="0 0 28 14" aria-hidden="true" focusable="false"><path d="M2 7H20" /><path class="head" d="M17 2 L25 7 L17 12 Z" /></svg><span data-i18n="picker.flow">Traffic flow</span></li>{% endif %}
   </ul>
   {% if booking.takenNote %}<p class="floor-taken-note">{{ bilingual(booking.takenNote, booking.takenNoteEs) }}</p>{% endif %}
 
@@ -32,6 +33,19 @@
       <div class="floor__landmark{% if l.muted %} floor__landmark--muted{% endif %}{% if l.entrance %} floor__landmark--entrance{% endif %}" style="left:{{ floorLayout.pct(l.x, W) }};top:{{ floorLayout.pct(l.y, H) }};width:{{ floorLayout.pct(l.w, W) }};height:{{ floorLayout.pct(l.h, H) }}" aria-hidden="true"><span data-i18n="landmark.{{ l.label | slugify }}">{{ l.label }}</span></div>
       {% endif %}
       {% endfor %}
+      {% if floorLayout.flow.length %}
+      <svg class="floor__flow" viewBox="0 0 {{ W }} {{ H }}" aria-hidden="true" focusable="false">
+        <defs>
+          <marker id="flow-head" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="40" markerHeight="40" orient="auto"><path d="M0 0 L10 5 L0 10 Z" class="floor__flow-head"/></marker>
+          <marker id="flow-head-case" viewBox="0 0 10 10" refX="6" refY="5" markerUnits="userSpaceOnUse" markerWidth="40" markerHeight="40" orient="auto"><path d="M0 0 L10 5 L0 10 Z" class="floor__flow-head-case"/></marker>
+        </defs>
+        {% for f in floorLayout.flow %}
+        <path class="floor__flow-case" d="{{ f.path }}" marker-end="url(#flow-head-case)"/>
+        <path class="floor__flow-line" d="{{ f.path }}" marker-end="url(#flow-head)"/>
+        {% endfor %}
+      </svg>
+      <p class="sr-only" data-i18n="picker.flowSr">Arrows show the walkway route to and from the entrance.</p>
+      {% endif %}
       {% for t in floorLayout.tables %}
       {% set r = reserved[t.n] %}
       {% set status = (r.status | slugify) if r else "open" %}

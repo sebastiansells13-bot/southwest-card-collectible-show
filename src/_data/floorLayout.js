@@ -56,6 +56,17 @@ const landmarks = [
   { label: "Entrance", x: 1290, y: 677, w: 196, h: 32, entrance: true },
 ];
 
+// Traffic-flow arrows, drawn as an SVG overlay in floor units. Each `path` is
+// an SVG path ending at the arrowhead. They sit in the walkway band (y 745-857,
+// between the two table rows) and, for the second one, in the clear strip
+// above the walkway's right end, so they never cover a table number or the
+// "Walkway to entrance" label. Straight arrow first, then the one that turns
+// up into the Entrance.
+const flow = [
+  { path: "M 150 801 H 450" },
+  { path: "M 960 801 H 1310 C 1365 801 1390 785 1390 745 V 726" },
+];
+
 export default {
   width,
   height,
@@ -64,5 +75,6 @@ export default {
   minWidth: "68rem",
   tables,
   landmarks,
+  flow,
   pct: (v, total) => ((v / total) * 100).toFixed(3) + "%",
 };
