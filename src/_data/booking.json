@@ -440,6 +440,24 @@
       "status": "Pending",
       "vendor": "TCGDLV",
       "category": "Toys & Other Collectibles"
+    },
+    {
+      "number": 117,
+      "status": "Pending",
+      "vendor": "Lazy Boy Comics",
+      "category": "Comics"
+    },
+    {
+      "number": 118,
+      "status": "Pending",
+      "vendor": "Lazy Boi Comics",
+      "category": "Comics"
+    },
+    {
+      "number": 80,
+      "status": "Pending",
+      "vendor": "Roadrunner Collectibles",
+      "category": "Pokémon"
     }
   ],
   "categories": [
