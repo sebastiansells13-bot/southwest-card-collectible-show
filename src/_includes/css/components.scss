@@ -1076,6 +1076,24 @@
   &--taken { background: $red-x, $color-table-off; }
 }
 
+.swatch-flow {
+  width: 1.75rem;
+  height: 0.9rem;
+
+  path {
+    fill: none;
+    stroke: $color-flow;
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+
+  .head {
+    fill: $color-flow;
+    stroke-width: 1;
+    stroke-linejoin: round;
+  }
+}
+
 .floor-scroll {
   overflow-x: auto;
   border-radius: 1rem;
@@ -1121,6 +1139,29 @@
       font-size: 1rem;
     }
   }
+
+  // Traffic-flow arrows: same viewBox as the floor, so they scale with it, and
+  // never take clicks from the tables.
+  &__flow {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+  }
+
+  &__flow-case,
+  &__flow-line {
+    fill: none;
+    stroke-linecap: butt;
+    stroke-linejoin: round;
+  }
+
+  &__flow-case { stroke: $color-flow-case; stroke-width: 17; }
+  &__flow-line { stroke: $color-flow; stroke-width: 9; }
+  &__flow-head { fill: $color-flow; }
+  &__flow-head-case { fill: $color-flow-case; stroke: $color-flow-case; stroke-width: 3; stroke-linejoin: round; }
 
   &__art {
     position: absolute;

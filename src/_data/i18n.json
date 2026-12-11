@@ -84,6 +84,8 @@
   "picker.yourPick": { "en": "Your pick", "es": "Tu elección" },
   "picker.requested": { "en": "Requested", "es": "Solicitada" },
   "picker.taken": { "en": "Taken", "es": "Ocupada" },
+  "picker.flow": { "en": "Traffic flow", "es": "Flujo de visitantes" },
+  "picker.flowSr": { "en": "Arrows show the walkway route to and from the entrance.", "es": "Las flechas muestran el recorrido del pasillo hacia y desde la entrada." },
   "picker.status.open": { "en": "open", "es": "disponible" },
   "picker.status.taken": { "en": "taken", "es": "ocupada" },
   "picker.status.pending": { "en": "requested", "es": "solicitada" },

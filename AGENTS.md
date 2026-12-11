@@ -88,7 +88,7 @@ the site diverges from the template.
 - **Table picker**: `/vendors/#pick-a-table`. Floor geometry is in
   `src/_data/floorLayout.js` (traced from the February 27–28, 2027 show map, 155
   tables, in the map image's own 2000×893 pixel units; the October 2026 layout is in
-  git history). A landmark with `image` draws decorative art (the logo) in the empty
+  git history). `flow` in the same file lists SVG paths (floor units) drawn as cream traffic-flow arrows in the walkway and into the Entrance, in a click-through overlay; keep them off table numbers. A landmark with `image` draws decorative art (the logo) in the empty
   corner, and `minWidth` keeps the map wide enough to read on phones (it scrolls).
   Taken tables get a red X (`$red-x` in `variables.scss`). Each reserved table can
   carry a `category` (one of `booking.categories`); the home page's "What's on the

@@ -34,6 +34,10 @@ $color-pending-a: #6b5a1f;
 $color-pending-b: #3a3216;
 $color-pending-text: #f0e2b0;
 $color-taken: #ff4d33;
+// Traffic-flow arrows: the logo's cream with a near-black casing, so they stay
+// distinct from the pink picks and the red-orange Taken X.
+$color-flow: $color-text;
+$color-flow-case: $color-bg;
 $pending-stripes: repeating-linear-gradient(135deg, $color-pending-a 0 4px, $color-pending-b 4px 8px);
 
 // Two corner-to-corner strokes: the red X on booked tables in the floor map.
