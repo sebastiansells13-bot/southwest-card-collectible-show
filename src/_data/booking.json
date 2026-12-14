@@ -470,6 +470,29 @@
       "status": "Pending",
       "vendor": "CrazyRaysCollectorsCave",
       "category": "Sports Cards"
+    },
+    {
+      "number": 89,
+      "status": "Taken",
+      "vendor": "Infinite Combo Cards",
+      "category": "Other TCG"
+    },
+    {
+      "number": 24,
+      "status": "Taken",
+      "vendor": "575 collector",
+      "category": "Clothing & Memorabilia"
+    },
+    {
+      "number": 25,
+      "status": "Taken",
+      "vendor": "575 Collector",
+      "category": "Clothing & Memorabilia"
+    },
+    {
+      "number": 68,
+      "status": "Pending",
+      "category": "Pokémon"
     }
   ],
   "categories": [
