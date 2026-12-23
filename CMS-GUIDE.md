@@ -20,7 +20,7 @@ You can update the Southwest Card & Collectible Show website yourself — no cod
   show page, and the most recent show's photos appear on the home page too. Upcoming
   shows get "Add to calendar" buttons and a countdown on the home page automatically,
   as long as Hours looks like "10 AM – 5 PM". Don't know the hours yet? Leave Hours
-  blank: the site shows "Hours TBA" and calendar invites are all-day until you fill it in.
+  blank: the site shows "Hours coming soon" and calendar invites are all-day until you fill it in.
   For a show that runs more than one day, set **Last Day** to the final day; the hours
   then apply to each day. If the last day has different hours, put them in **Last Day
   Hours** and the site lists each day separately (and calendars get one entry per day).
@@ -58,7 +58,7 @@ You can update the Southwest Card & Collectible Show website yourself — no cod
     they sell and the link they'd like on their **Vendor Directory** listing; replying
     goes straight to the vendor. Copy that link into the vendor's Instagram or Website
     field under Vendor Directory.
-- **Vendors Page** — the intro, last show's vendor map image and the FAQ.
+- **Vendors Page** — the intro, the official show map image and the FAQ.
 - **Vendor Directory** — the shops that set up at your shows, with their specialty,
   Instagram and website. Add new vendors as they book; the page has search and filters.
 - **Plan Your Visit Page** — the "What to bring" list and the visitor FAQ.

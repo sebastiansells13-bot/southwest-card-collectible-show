@@ -419,7 +419,7 @@ content:
         label: Intro (Spanish)
         type: text
       - name: map
-        label: Last Show's Vendor Map Image
+        label: Official Show Map Image
         type: image
         description: Shown below the Pick-a-Table map for reference. Remove it to hide that section.
         options:

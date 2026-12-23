@@ -65,8 +65,8 @@
     <input type="hidden" name="show" value="{{ booking.showName }} ({{ booking.showDate }})">
     <input type="hidden" name="language" value="en">
     <div class="booking-form__tables">
-      <label for="tables-input"><span data-i18n="picker.tablesLabel">Tables you want</span> <small data-i18n="picker.upTo" data-i18n-vars="{{ { max: booking.maxTables } | dump }}">(up to {{ booking.maxTables }})</small> <small class="req" data-i18n="form.required">(required)</small></label>
-      <input id="tables-input" name="tables" type="text" inputmode="numeric" maxlength="40" placeholder="Tap tables on the map, or type e.g. 42, 43" data-i18n-placeholder="picker.tablesPlaceholder" autocomplete="off" required>
+      <label for="tables-input"><span><span data-i18n="picker.tablesLabel">Tables you want</span> <small data-i18n="picker.upTo" data-i18n-vars="{{ { max: booking.maxTables } | dump }}">(up to {{ booking.maxTables }})</small> <small class="req" data-i18n="form.required">(required)</small></span></label>
+      <input id="tables-input" name="tables" type="text" inputmode="numeric" maxlength="40" placeholder="Tap the map or type 42, 43" data-i18n-placeholder="picker.tablesPlaceholder" autocomplete="off" required>
       <p class="booking-form__msg" id="tables-msg" aria-live="polite"></p>
     </div>
     <div class="booking-form__grid">

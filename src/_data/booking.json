@@ -2,10 +2,10 @@
   "open": true,
   "openStatus": "Table requests are open for the next show",
   "openStatusEs": "La reserva de mesas para el próximo show está abierta",
-  "closedMessage": "Table requests open Monday, December 7. Join the Discord or follow us on Instagram — we announce it there first.",
-  "closedMessageEs": "La reserva de mesas abre el lunes 7 de diciembre. Únete al Discord o síguenos en Instagram — ahí lo anunciamos primero.",
-  "showName": "Southwest Card & Collectible Show",
-  "showNameEs": "Southwest Card & Collectible Show",
+  "closedMessage": "Join the Discord or follow us on Instagram — we announce table sales there first.",
+  "closedMessageEs": "Únete al Discord o síguenos en Instagram — ahí anunciamos primero la venta de mesas.",
+  "showName": "Winter Card & Collectible Show",
+  "showNameEs": "Card & Collectible Show de Invierno",
   "showDate": "Saturday, February 27 – Sunday, February 28, 2027",
   "showDateEs": "Sábado 27 y domingo 28 de febrero de 2027",
   "venue": "Las Cruces Convention Center",
@@ -19,8 +19,8 @@
       "price": "$150"
     }
   ],
-  "takenNote": "Tables marked Taken are held by our sponsors and returning sponsors.",
-  "takenNoteEs": "Las mesas marcadas como ocupadas están apartadas para nuestros patrocinadores y patrocinadores recurrentes.",
+  "takenNote": "Some of the tables marked Taken are held by our sponsors and returning sponsors.",
+  "takenNoteEs": "Algunas de las mesas marcadas como ocupadas están apartadas para nuestros patrocinadores y patrocinadores recurrentes.",
   "tables": [
     {
       "number": 57,
