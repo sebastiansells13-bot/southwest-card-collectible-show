@@ -305,18 +305,6 @@
       "category": "Pokémon"
     },
     {
-      "number": 45,
-      "status": "Pending",
-      "vendor": "Kick It Collectibles",
-      "category": "Pokémon"
-    },
-    {
-      "number": 46,
-      "status": "Pending",
-      "vendor": "Kick it Collectibles",
-      "category": "Other TCG"
-    },
-    {
       "number": 88,
       "status": "Pending",
       "vendor": "PandaPartyMan",
@@ -336,7 +324,7 @@
     },
     {
       "number": 56,
-      "status": "Pending",
+      "status": "Taken",
       "vendor": "Vee Collectibles",
       "category": "Other TCG"
     },
@@ -414,7 +402,7 @@
     },
     {
       "number": 69,
-      "status": "Pending",
+      "status": "Taken",
       "vendor": "Limitless Rise",
       "category": "Toys & Other Collectibles"
     },
@@ -426,48 +414,48 @@
     },
     {
       "number": 87,
-      "status": "Pending",
+      "status": "Taken",
       "vendor": "Aiden & Jason’s Cards"
     },
     {
       "number": 119,
-      "status": "Pending",
+      "status": "Taken",
       "vendor": "TCGDLV",
       "category": "Toys & Other Collectibles"
     },
     {
       "number": 120,
-      "status": "Pending",
+      "status": "Taken",
       "vendor": "TCGDLV",
       "category": "Toys & Other Collectibles"
     },
     {
       "number": 117,
-      "status": "Pending",
+      "status": "Taken",
       "vendor": "Lazy Boy Comics",
       "category": "Comics"
     },
     {
       "number": 118,
-      "status": "Pending",
+      "status": "Taken",
       "vendor": "Lazy Boi Comics",
       "category": "Comics"
     },
     {
       "number": 80,
-      "status": "Pending",
+      "status": "Taken",
       "vendor": "Roadrunner Collectibles",
       "category": "Pokémon"
     },
     {
       "number": 70,
-      "status": "Pending",
+      "status": "Taken",
       "vendor": "Limitless Rise",
       "category": "Toys & Other Collectibles"
     },
     {
       "number": 5,
-      "status": "Pending",
+      "status": "Taken",
       "vendor": "CrazyRaysCollectorsCave",
       "category": "Sports Cards"
     },
@@ -491,14 +479,9 @@
     },
     {
       "number": 68,
-      "status": "Pending",
+      "status": "Taken",
+      "vendor": "Big dogpkm ",
       "category": "Pokémon"
-    },
-    {
-      "number": 47,
-      "status": "Pending",
-      "vendor": "Pending",
-      "category": "Sports Cards"
     }
   ],
   "categories": [
