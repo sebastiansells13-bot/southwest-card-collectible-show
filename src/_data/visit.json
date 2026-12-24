@@ -93,8 +93,8 @@
     {
       "q": "I want a vendor table. Where do I start?",
       "qEs": "Quiero una mesa de vendedor. ¿Por dónde empiezo?",
-      "a": "Head to the Vendors page. When table requests are open you can pick your spot on the floor map and send us a request.",
-      "aEs": "Ve a la página de Vendedores. Cuando la reserva de mesas esté abierta, puedes elegir tu lugar en el mapa y enviarnos tu solicitud."
+      "a": "Head to the Vendors page, pick your spot on the floor map and send us a request.",
+      "aEs": "Ve a la página de Vendedores, elige tu lugar en el mapa y envíanos tu solicitud."
     },
     {
       "q": "Who do I ask about anything else?",

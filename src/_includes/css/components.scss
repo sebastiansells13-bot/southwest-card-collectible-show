@@ -443,6 +443,7 @@
   &::after {
     content: "";
     flex: 1;
+    min-width: 1.5rem;
     height: 2px;
     background: linear-gradient(90deg, transparent, $color-accent);
   }
@@ -509,6 +510,13 @@
     border: 1px solid rgba($color-accent, 0.35);
   }
 
+  // Two columns on phones: an odd last box fills its row.
+  @media (max-width: 28rem) {
+    li:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+
   b {
     display: block;
     font-family: $font-heading;
@@ -560,7 +568,6 @@
   h3 {
     margin: 0.25rem 0 0.5rem;
     font-size: 1.4rem;
-    padding-right: 3.5rem;
 
     a {
       color: $color-text;
@@ -727,7 +734,7 @@
     position: absolute;
     inset: auto 0 0 0;
     padding: 2.5rem 0.75rem 0.75rem;
-    background: linear-gradient(transparent, rgba($color-bg, 0.94));
+    background: linear-gradient(transparent, rgba($color-bg, 0.92) 2.5rem, rgba($color-bg, 0.96));
     color: $color-text;
     font-weight: 600;
     font-size: 0.9rem;
@@ -861,8 +868,20 @@
     }
   }
 
+  // Centred, so one or two flyers sit under the centred heading.
   &__flyers {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     margin: 1.5rem 0 0;
+
+    .feed-tile {
+      width: calc((100% - 1rem) / 2);
+
+      @media (min-width: 40rem) {
+        width: calc((100% - 2rem) / 3);
+      }
+    }
   }
 
   & + & {
@@ -979,6 +998,11 @@
     li {
       margin-bottom: 0.4rem;
     }
+  }
+
+  ul a {
+    display: inline-block;
+    padding-block: 2px;
   }
 
   a {
@@ -1301,6 +1325,11 @@
     font-size: 1.15rem;
     font-weight: 600;
     color: $color-accent-hot;
+
+    &::placeholder {
+      font-size: 1rem;
+      font-weight: 400;
+    }
   }
 
   &__msg {
@@ -1408,6 +1437,10 @@
   .event-detail__info &,
   .visit-card & {
     justify-content: flex-start;
+
+    .cal-buttons__label {
+      text-align: left;
+    }
   }
 }
 
@@ -1667,11 +1700,19 @@
 .tally--stats {
   max-width: 48rem;
   margin: 0 auto;
-  // Four stats: 2x2 on phones, one row on wider screens (never one orphan).
+  // Pairs on phones (an odd last box fills its row), one row on wider screens.
   grid-template-columns: repeat(2, 1fr);
 
+  @media (max-width: 39.99rem) {
+    li:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+
   @media (min-width: 40rem) {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
   }
 }
 

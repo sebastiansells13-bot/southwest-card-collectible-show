@@ -55,7 +55,6 @@ $gutter: 1rem;
 // Flat sticker shadows, not neon: big pink type gets a hard offset in a deep
 // pink, and panels a pink outline with a faint soft halo.
 $glow: 3px 3px 0 $color-accent-shade;
-$glow-soft: 0 0 14px rgba($color-accent, 0.3);
 $glow-box: 0 0 0 2px $color-accent, 0 0 22px rgba($color-accent, 0.16);
 // The logo's layered outline (pink, black gap, cream) for the hero panels.
 $sticker-box: 0 0 0 2px $color-accent, 0 0 0 6px $color-bg, 0 0 0 8px rgba($color-text, 0.9), 0 0 30px 8px rgba($color-accent, 0.12);

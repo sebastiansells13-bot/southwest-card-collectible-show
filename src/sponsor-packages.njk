@@ -43,17 +43,9 @@ permalink: /sponsors/packages/
   </div>
 </section>
 {% endif %}
-<section class="wrapper section">
-  <div class="cta-panel">
-    <h2 data-i18n="sponsors.ctaTitle">Want to sponsor a show?</h2>
-    <p>{{ bilingual(pk.contactNote, pk.contactNoteEs) }}</p>
-    <p class="actions">
-      <a class="btn" href="#sponsor-form-section" data-i18n="sponsorForm.cta">Send a sponsor inquiry</a>
-    </p>
-  </div>
-</section>
 <section class="wrapper section" id="sponsor-form-section">
   <h2 class="section-title"><span data-i18n="sponsorForm.title">Sponsor inquiry</span></h2>
+  {% if pk.contactNote %}<p class="center muted">{{ bilingual(pk.contactNote, pk.contactNoteEs) }}</p>{% endif %}
   {% include "components/sponsor-form.njk" %}
   <p class="center"><a href="/sponsors/" data-i18n="packages.current">See our current sponsors</a></p>
 </section>

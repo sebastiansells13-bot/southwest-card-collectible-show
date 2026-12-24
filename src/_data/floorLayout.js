@@ -37,10 +37,12 @@ for (const run of runs) {
   }
 }
 
-// Right wall, 147 (back) to 155 (front), tables turned sideways
+// Right wall, 147 (back) to 155 (front), tables turned sideways. Wider than the
+// printed boxes so the three-digit numbers fit inside.
+const SIDE_W = 40;
 for (let n = 147; n <= 155; n++) {
   const cy = 114.5 + (n - 147) * 64.25;
-  tables.push({ n, x: 1963 - TABLE_H / 2, y: cy - TABLE_W / 2, w: TABLE_H, h: TABLE_W });
+  tables.push({ n, x: 1963 - SIDE_W / 2, y: cy - TABLE_W / 2, w: SIDE_W, h: TABLE_W });
 }
 
 tables.sort((a, b) => a.n - b.n);

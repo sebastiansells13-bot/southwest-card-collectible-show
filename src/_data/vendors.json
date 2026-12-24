@@ -1,27 +1,21 @@
 {
-  "intro": "Our October 2026 show sold out every table, and February 27–28, 2027 is our first two-day show: 155 tables at the Las Cruces Convention Center. When table requests are open, pick your spot on the floor map below and send us a request. We're always working on ways to add more tables so more vendors can be part of SWCCS.",
-  "introEs": "En nuestro show de octubre de 2026 se agotaron todas las mesas, y el 27 y 28 de febrero de 2027 será nuestro primer show de dos días: 155 mesas en el Las Cruces Convention Center. Cuando la reserva de mesas esté abierta, elige tu lugar en el mapa y envíanos tu solicitud. Siempre buscamos agregar más mesas para que más vendedores formen parte de SWCCS.",
+  "intro": "Our October 2026 show sold out every table, and February 27–28, 2027 is our first two-day show: 155 tables at the Las Cruces Convention Center. Pick your spot on the floor map and send us a request. We're always working on ways to add more tables so more vendors can be part of SWCCS.",
+  "introEs": "En nuestro show de octubre de 2026 se agotaron todas las mesas, y el 27 y 28 de febrero de 2027 será nuestro primer show de dos días: 155 mesas en el Las Cruces Convention Center. Elige tu lugar en el mapa y envíanos tu solicitud. Siempre buscamos agregar más mesas para que más vendedores formen parte de SWCCS.",
   "map": "/img/posts/2027-february-vendor-map.jpg",
   "mapCaption": "Official show map, February 27–28, 2027 — Las Cruces Convention Center.",
   "mapCaptionEs": "Mapa oficial del show del 27 y 28 de febrero de 2027 — Las Cruces Convention Center.",
   "faqs": [
     {
       "q": "How do I reserve a table?",
-      "a": "Pick open tables on the floor map, fill in the short form and send your request. Table requests are made with the form on this page, and we reply by email, usually within 2–4 hours, to confirm your table and payment. We confirm every spot ourselves, so nobody gets double-booked. We announce table sales first on Instagram and in our Discord.",
+      "a": "Pick open tables on the floor map, fill in the short form and send your request. We reply by email, usually within 2–4 hours; see \"How it works\" above for the deposit and payment. We confirm every spot ourselves, so nobody gets double-booked. We announce table sales first on Instagram and in our Discord.",
       "qEs": "¿Cómo reservo una mesa?",
-      "aEs": "Elige mesas disponibles en el mapa, llena el formulario y envía tu solicitud. Las solicitudes de mesa se hacen con el formulario de esta página y te respondemos por correo, normalmente en 2 a 4 horas, para confirmar tu mesa y el pago. Nosotros confirmamos cada lugar personalmente, así nadie queda con la misma mesa. Anunciamos primero la venta de mesas en Instagram y en nuestro Discord."
-    },
-    {
-      "q": "What can I sell?",
-      "a": "Collectibles only: Funko Pops, TCG, sports cards, Hot Wheels, comics, action figures, event-related artwork and signed memorabilia. Nothing else is permitted. See the table details above.",
-      "qEs": "¿Qué puedo vender?",
-      "aEs": "Solo coleccionables: Funko Pops, TCG, cartas deportivas, Hot Wheels, cómics, figuras de acción, arte relacionado con el evento y memorabilia firmada. No se permite nada más. Consulta los detalles de las mesas arriba."
+      "aEs": "Elige mesas disponibles en el mapa, llena el formulario y envía tu solicitud. Te respondemos por correo, normalmente en 2 a 4 horas; arriba, en \"Cómo funciona\", explicamos el depósito y el pago. Nosotros confirmamos cada lugar personalmente, así nadie queda con la misma mesa. Anunciamos primero la venta de mesas en Instagram y en nuestro Discord."
     },
     {
       "q": "Is there public seating for trading?",
-      "a": "Trade Days include public seating so collectors can trade without a table. Shows are vendor tables only.",
+      "a": "Public seating varies by venue and event, so check the show's page before you come.",
       "qEs": "¿Hay asientos para intercambiar?",
-      "aEs": "Los Trade Days tienen asientos para el público, así los coleccionistas pueden intercambiar sin mesa. En los shows solo hay mesas de vendedores."
+      "aEs": "Los asientos para el público varían según el lugar y el evento, así que revisa la página del show antes de venir."
     }
   ],
   "terms": {
@@ -67,8 +61,8 @@
       {
         "title": "Taxes & insurance",
         "titleEs": "Impuestos y seguro",
-        "text": "Vendors are responsible for reporting and paying their own taxes. That includes following New Mexico Gross Receipts Tax rules and getting a New Mexico Business Tax ID (CRS number) when one is required. We encourage vendors to carry their own insurance, subject to venue requirements.",
-        "textEs": "Cada vendedor es responsable de declarar y pagar sus propios impuestos. Esto incluye cumplir con las reglas del Impuesto sobre Ingresos Brutos (Gross Receipts Tax) de Nuevo México y obtener un número de identificación fiscal de negocios de Nuevo México (número CRS) cuando se requiera. Recomendamos que los vendedores tengan su propio seguro, sujeto a los requisitos del recinto."
+        "text": "Vendors are responsible for reporting and paying their own taxes. That includes following New Mexico Gross Receipts Tax rules and getting a New Mexico Business Tax Identification Number when one is required. We encourage vendors to carry their own insurance, subject to venue requirements.",
+        "textEs": "Cada vendedor es responsable de declarar y pagar sus propios impuestos. Esto incluye cumplir con las reglas del Impuesto sobre Ingresos Brutos (Gross Receipts Tax) de Nuevo México y obtener un número de identificación fiscal de negocios de Nuevo México cuando se requiera. Recomendamos que los vendedores tengan su propio seguro, sujeto a los requisitos del recinto."
       }
     ]
   }

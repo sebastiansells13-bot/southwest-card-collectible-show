@@ -54,7 +54,7 @@ the site diverges from the template.
   page, home hero, calendar text, computed description and JSON-LD
   (`isAccessibleForFree`, offer price) all follow it. Optional `endDate` makes a
   multi-day show (it stays upcoming through its last day; dates render via
-  `macros/event-when.njk`). A blank `time` shows "Hours TBA", skips the countdown and
+  `macros/event-when.njk`). A blank `time` shows "Hours coming soon", skips the countdown and
   makes the .ics/Google entries all-day. `time` is general-entry hours; optional
   `endTime` is the last day's hours when they differ. VIP early entry was removed in
   Dec 2026; see VIP-EARLY-ENTRY.md to restore. `eventTimes(date, time, endDate, endTime)` returns `days`
@@ -99,14 +99,15 @@ the site diverges from the template.
   A response counts as sent only when its JSON says `success: "true"`, since FormSubmit
   returns 200 before the inbox has activated the form. `_honey` is FormSubmit's honeypot
   and `_template=table` formats the email. With no endpoint it falls back to a
-  copy-and-DM summary. Spots are confirmed by the organizer, never auto-reserved —
+  prefilled email or a copyable summary. Spots are confirmed by the organizer, never auto-reserved —
   there's no backend.
 - **Spanish toggle**: same contract as julia-ketsaa-remax. `src/_includes/js/i18n.js`
   + `i18n-runtime.js` (passthrough-copied to `/js/`) swap `data-i18n` keys from
   `src/_data/i18n.json` (inlined as `#i18n-data`), plus `data-i18n-attr`,
   `data-i18n-placeholder`, `data-i18n-date` and `data-i18n-title-es`. CMS content uses
   optional `…Es` fields rendered with `macros/bilingual.njk` (`data-i18n-lang`). Any new
-  visitor-facing string needs a key in `i18n.json` or an `Es` field. The choice is
+  visitor-facing string needs a key in `i18n.json` or an `Es` field. English visitors
+  see the text in the template, not the key's `en` value, so change both. The choice is
   stored in localStorage; `base.njk` hides the page (`i18n-pending`) until Spanish is
   applied so there's no English flash. Client-side only, so no Spanish SEO.
 - **Booking on/off**: `booking.open` (CMS "Taking Vendor Requests") decides whether

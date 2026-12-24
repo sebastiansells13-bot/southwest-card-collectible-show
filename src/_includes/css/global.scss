@@ -59,6 +59,7 @@ h3 {
   line-height: 1.1;
   letter-spacing: 0.02em;
   text-transform: uppercase;
+  text-wrap: balance;
 }
 
 // !important so component rules (e.g. form `input[type="text"] { width: 100% }`)
