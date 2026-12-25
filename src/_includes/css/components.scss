@@ -32,6 +32,17 @@
     font-size: 0.9rem;
     padding: 0.45rem 1rem;
   }
+
+  // Holds the long Instagram handle: smaller on the narrowest phones, and it
+  // can break if a visitor widens the text spacing.
+  &--handle {
+    overflow-wrap: anywhere;
+
+    @media (max-width: 22rem) {
+      font-size: 0.95rem;
+      padding-inline: 1rem;
+    }
+  }
 }
 
 .actions {
@@ -551,6 +562,7 @@
     text-transform: uppercase;
     letter-spacing: 0.08em;
     font-weight: 600;
+    overflow-wrap: anywhere;
   }
 }
 
@@ -573,6 +585,11 @@
     box-shadow: $glow-box;
   }
 
+  // The badge hangs over the photo's bottom edge.
+  &__flyer {
+    position: relative;
+  }
+
   &__flyer img {
     aspect-ratio: 4 / 5;
     object-fit: cover;
@@ -580,7 +597,6 @@
   }
 
   &__body {
-    position: relative;
     padding: 1.25rem 1.25rem 1.5rem;
   }
 
@@ -591,6 +607,13 @@
     a {
       color: $color-text;
       text-decoration: none;
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+      }
     }
   }
 
@@ -612,7 +635,7 @@
 .date-badge {
   position: absolute;
   right: 1rem;
-  top: -2rem;
+  top: calc(100% - 2rem);
   width: 3.75rem;
   text-align: center;
   background: $color-bg;
@@ -713,6 +736,7 @@
 
 .prose {
   font-size: 1.05rem;
+  overflow-wrap: anywhere;
 
   p:first-child {
     margin-top: 0;
@@ -1022,6 +1046,7 @@
   ul a {
     display: inline-block;
     padding-block: 2px;
+    overflow-wrap: anywhere;
   }
 
   a {
@@ -1255,13 +1280,12 @@
       background: $color-table-off;
     }
 
-    // Booked tables get a red X over the number, like a marked-up paper map.
-    &.is-taken::after {
-      content: "";
-      position: absolute;
-      inset: 2px;
-      background: $red-x;
-      pointer-events: none;
+    // Booked tables get a red X behind the number, like a marked-up paper map.
+    // The number's dark edge keeps it readable where the lines cross.
+    &.is-taken {
+      background: $red-x, $color-table-off;
+      color: $color-text;
+      text-shadow: 0 0 2px $color-table-off, 0 0 2px $color-table-off, 0 0 3px $color-table-off, 0 0 3px $color-table-off, 0 0 4px $color-table-off;
     }
 
     &.is-pending {
@@ -1579,7 +1603,7 @@
 
   &__img {
     max-width: 100%;
-    max-height: 82vh;
+    max-height: 76vh;
     margin: 0 auto;
     border-radius: 0.5rem;
     box-shadow: $glow-box;
@@ -1590,6 +1614,16 @@
     text-align: center;
     margin: 0.75rem 0 0;
     font-size: 0.9rem;
+  }
+
+  &__more {
+    text-align: center;
+    margin: 0.35rem 0 0;
+
+    a {
+      display: inline-block;
+      padding: 0.25rem 0.5rem;
+    }
   }
 
   &__btn {

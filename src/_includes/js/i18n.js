@@ -36,6 +36,7 @@
     longNoYear: { weekday: "long", month: "long", day: "numeric" },
     weekdayDay: { weekday: "long", day: "numeric" },
     weekdayShort: { weekday: "short" },
+    weekday: { weekday: "long" },
     readable: { day: "2-digit", month: "short", year: "numeric" },
     month: { month: "short" },
   };

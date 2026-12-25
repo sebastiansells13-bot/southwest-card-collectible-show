@@ -11,13 +11,15 @@ document.addEventListener("DOMContentLoaded", () => {
   dialog.setAttribute("aria-label", t("gallery.viewer"));
   dialog.innerHTML =
     '<img class="lightbox__img" alt="">' +
-    '<p class="lightbox__caption"></p>' +
-    '<button type="button" class="lightbox__btn lightbox__prev" data-label="gallery.prev">‹</button>' +
+    '<p class="lightbox__caption" aria-live="polite"></p>' +
+    '<p class="lightbox__more"><a class="lightbox__full"></a></p>' +
+    '<button type="button" autofocus class="lightbox__btn lightbox__prev" data-label="gallery.prev">‹</button>' +
     '<button type="button" class="lightbox__btn lightbox__next" data-label="gallery.next">›</button>' +
     '<button type="button" class="lightbox__btn lightbox__close" data-label="gallery.close">×</button>';
   document.body.appendChild(dialog);
   const img = dialog.querySelector(".lightbox__img");
   const caption = dialog.querySelector(".lightbox__caption");
+  const full = dialog.querySelector(".lightbox__full");
   let items = [];
   let index = 0;
 
@@ -25,6 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
     index = (i + items.length) % items.length;
     const thumb = items[index].querySelector("img");
     img.src = items[index].href;
+    full.href = items[index].href;
     img.alt = thumb.alt;
     caption.textContent = `${thumb.alt} (${index + 1}/${items.length})`;
   }
@@ -53,6 +56,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // again on every language switch.
   const label = () => {
     dialog.setAttribute("aria-label", t("gallery.viewer"));
+    full.textContent = t("gallery.full");
     dialog.querySelectorAll("[data-label]").forEach((b) => b.setAttribute("aria-label", t(b.dataset.label)));
   };
   label();

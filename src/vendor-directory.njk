@@ -37,8 +37,8 @@ permalink: /vendors/directory/
       {% if v.specialty %}<p class="tag">{{ bilingual(v.specialty, specialtyEs[v.specialty]) }}</p>{% endif %}
       {% if v.instagram or v.website %}
       <p class="directory__links">
-        {% if v.instagram %}<a href="{{ v.instagram | safeUrl }}" rel="noopener">Instagram</a>{% endif %}
-        {% if v.website %}<a href="{{ v.website | safeUrl }}" rel="noopener" data-i18n="directory.website">Website</a>{% endif %}
+        {% if v.instagram %}<a href="{{ v.instagram | safeUrl }}" rel="noopener" aria-label="{{ v.name }} on Instagram" data-i18n-attr="aria-label:directory.instagramOf" data-i18n-vars="{{ { name: v.name } | dump }}">Instagram</a>{% endif %}
+        {% if v.website %}<a href="{{ v.website | safeUrl }}" rel="noopener" aria-label="{{ v.name }} website" data-i18n="directory.website" data-i18n-attr="aria-label:directory.websiteOf" data-i18n-vars="{{ { name: v.name } | dump }}">Website</a>{% endif %}
       </p>
       {% endif %}
     </li>

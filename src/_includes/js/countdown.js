@@ -18,6 +18,9 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   if (windows.some(([s, e]) => isNaN(s) || isNaN(e))) return;
   const t = window.t || ((key) => key);
+  // "63 days", "1 hour": whole words, in the right singular or plural.
+  const amount = (value, unit) =>
+    new Intl.NumberFormat(window.i18nLang && window.i18nLang() === "es" ? "es-MX" : "en-US", { style: "unit", unit, unitDisplay: "long" }).format(value);
   const out = el.querySelector("[data-countdown-text]");
 
   function render() {
@@ -37,8 +40,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const days = Math.floor(mins / 1440);
     const hours = Math.floor((mins % 1440) / 60);
     out.textContent = days > 0
-      ? t("countdown.days", { days, hours })
-      : t("countdown.hours", { hours, mins: mins % 60 });
+      ? t("countdown.days", { days: amount(days, "day"), hours: amount(hours, "hour") })
+      : t("countdown.hours", { hours: amount(hours, "hour"), mins: amount(mins % 60, "minute") });
   }
 
   render();

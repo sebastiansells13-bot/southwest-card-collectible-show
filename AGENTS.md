@@ -109,6 +109,9 @@ the site diverges from the template.
     update it whenever the floor plan changes, along with `vendors.mapAlt`.
   - Posts take `imageAlt`/`imageAltEs` (blank uses the title). Names and details that
     are only on a flyer or map go in the post's text, in both languages.
+  - Event cards have one link, in the title, stretched over the whole card; don't link the
+    flyer separately. Links that repeat (directory, calendar) name the shop or day, and a
+    link that opens a new tab says so (`link.newTab`).
 - **Spanish toggle**: same contract as julia-ketsaa-remax. `src/_includes/js/i18n.js`
   + `i18n-runtime.js` (passthrough-copied to `/js/`) swap `data-i18n` keys from
   `src/_data/i18n.json` (inlined as `#i18n-data`), plus `data-i18n-attr`,
