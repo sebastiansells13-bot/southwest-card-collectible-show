@@ -58,6 +58,33 @@ const landmarks = [
   { label: "Entrance", x: 1290, y: 677, w: 196, h: 32, entrance: true },
 ];
 
+// The same layout in words, for anyone who can't use the map (rendered above
+// it by table-picker.njk). Update these whenever the runs or landmarks change.
+const zones = [
+  {
+    text: "1–23 and 24–43: along the two sides of the walkway to the entrance, numbered in the direction visitors walk in. 23 and 43 are closest to the entrance.",
+    textEs: "1–23 y 24–43: a los dos lados del pasillo a la entrada, numeradas en el sentido en que entran los visitantes. La 23 y la 43 son las más cercanas a la entrada.",
+  },
+  {
+    text: "44–58 and 59–73: front rows of the main hall. 44–58 face the entrance, and 50 and 51 are straight ahead as you walk in.",
+    textEs: "44–58 y 59–73: filas del frente del salón principal. Las mesas 44–58 dan a la entrada, y la 50 y la 51 quedan justo enfrente al entrar.",
+  },
+  { text: "74–88 and 89–103: middle rows.", textEs: "74–88 y 89–103: filas de en medio." },
+  { text: "104–118 and 119–133: back rows.", textEs: "104–118 y 119–133: filas de atrás." },
+  {
+    text: "134–146: back wall, with a gap between 140 and 141 that isn't for sale.",
+    textEs: "134–146: pared del fondo, con un espacio entre la 140 y la 141 que no está a la venta.",
+  },
+  {
+    text: "147–155: right wall, from the back corner (147) toward the front (155).",
+    textEs: "147–155: pared derecha, desde la esquina del fondo (147) hacia el frente (155).",
+  },
+  {
+    text: "Food, bar and rest area: left side of the hall, food and bar at the back. The lowest number in each row is the closest to them.",
+    textEs: "Comida, bar y área de descanso: lado izquierdo del salón, con la comida y el bar al fondo. El número más bajo de cada fila es el más cercano.",
+  },
+];
+
 // Traffic-flow arrows, drawn as an SVG overlay in floor units. Each `path` is
 // an SVG path ending at the arrowhead. They sit in the walkway band (y 745-857,
 // between the two table rows) and, for the second one, in the clear strip
@@ -77,6 +104,7 @@ export default {
   minWidth: "68rem",
   tables,
   landmarks,
+  zones,
   flow,
   pct: (v, total) => ((v / total) * 100).toFixed(3) + "%",
 };

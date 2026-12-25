@@ -52,7 +52,7 @@ description: Get a vendor table at the Southwest Card & Collectible Show in Las 
 <section class="wrapper section">
   <h2 class="section-title"><span data-i18n="vendors.lastMap">Official show map</span></h2>
   <figure class="map">
-    <a href="{{ vendors.map | safeUrl }}"><img src="{{ vendors.map }}" alt="Official vendor floor map" data-i18n-attr="alt:vendors.lastMapAlt" loading="lazy"></a>
+    <a href="{{ vendors.map | safeUrl }}"><img src="{{ vendors.map }}" alt="{{ vendors.mapAlt or 'Official vendor floor map' }}" data-i18n-attr="alt:{{ 'img.altEs' if vendors.mapAltEs else 'vendors.lastMapAlt' }}"{% if vendors.mapAltEs %} data-i18n-vars="{{ { text: vendors.mapAltEs } | dump }}"{% endif %} loading="lazy"></a>
     <figcaption>{{ bilingual(vendors.mapCaption, vendors.mapCaptionEs) }}</figcaption>
   </figure>
 </section>

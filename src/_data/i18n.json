@@ -93,6 +93,7 @@
   "picker.tableLabel": { "en": "Table {n}, {status}{vendor}", "es": "Mesa {n}, {status}{vendor}" },
   "picker.mapLabel": { "en": "Floor map, scrolls sideways", "es": "Mapa del piso, se desplaza hacia los lados" },
   "picker.hint": { "en": "On a phone? Scroll the map sideways, or just type table numbers in the form.", "es": "¿Estás en el celular? Desliza el mapa hacia los lados o escribe los números de mesa en el formulario." },
+  "picker.zonesTitle": { "en": "Table locations in words", "es": "Ubicación de las mesas en palabras" },
   "picker.skipMap": { "en": "Skip the map — type table numbers instead", "es": "Omite el mapa — escribe los números de mesa" },
   "picker.tablesLabel": { "en": "Tables you want", "es": "Mesas que quieres" },
   "picker.upTo": { "en": "(up to {max})", "es": "(hasta {max})" },
@@ -126,7 +127,10 @@
   "form.directoryLinkHint": { "en": "(website, Instagram or online shop — optional)", "es": "(sitio web, Instagram o tienda en línea — opcional)" },
   "form.linkPlaceholder": { "en": "https://", "es": "https://" },
   "form.submit": { "en": "Request my tables", "es": "Solicitar mis mesas" },
-  "form.needContact": { "en": "Please add your name and a valid email.", "es": "Agrega tu nombre y un correo válido." },
+  "form.err.name": { "en": "Enter your name.", "es": "Escribe tu nombre." },
+  "form.err.business": { "en": "Enter your business or shop name.", "es": "Escribe el nombre de tu negocio." },
+  "form.err.email": { "en": "Enter a valid email, like name@example.com.", "es": "Escribe un correo válido, como nombre@ejemplo.com." },
+  "form.err.package": { "en": "Choose a package. If you're undecided, choose \"Not sure yet\".", "es": "Elige un paquete. Si no te decides, elige \"Todavía no sé\"." },
 
   "done.title": { "en": "Request ready!", "es": "¡Solicitud lista!" },
   "done.thanks": { "en": "Thanks — we got your request for", "es": "Gracias — recibimos tu solicitud para" },
@@ -142,7 +146,7 @@
 
   "sponsors.soon": { "en": "Sponsors for this show are being lined up now. Want your shop on this list?", "es": "Estamos reuniendo a los patrocinadores de este show. ¿Quieres que tu negocio aparezca aquí?" },
   "sponsors.ctaTitle": { "en": "Want to sponsor a show?", "es": "¿Quieres patrocinar un show?" },
-  "sponsors.ctaText": { "en": "155 tables and free entry. 12 local shops sponsored our October show. Put your shop in front of the crowd — and help fund the giveaways.", "es": "155 mesas y entrada gratis. 12 negocios locales patrocinaron nuestro show de octubre. Pon tu negocio frente al público — y ayuda a financiar los regalos." },
+  "sponsors.ctaText": { "en": "155 tables and free entry. More than 20 local shops sponsored our October show. Put your shop in front of the crowd — and help fund the giveaways.", "es": "155 mesas y entrada gratis. Más de 20 negocios locales patrocinaron nuestro show de octubre. Pon tu negocio frente al público — y ayuda a financiar los regalos." },
   "tier.presenting-sponsor": { "en": "Presenting Sponsor", "es": "Patrocinador principal" },
   "tier.sponsor": { "en": "Sponsor", "es": "Patrocinador" },
   "tier.giveaway-sponsor": { "en": "Giveaway Sponsor", "es": "Patrocinador de regalos" },
@@ -154,7 +158,6 @@
   "about.contactText": { "en": "Questions about tables, sponsorships or the next show? Email us at tables@swccshows.com. To request a table, use the form on the Vendors page and we'll reply by email. For show news, follow us on Instagram, join our Discord or find us in our Facebook group.", "es": "¿Preguntas sobre mesas, patrocinios o el próximo show? Escríbenos por correo a tables@swccshows.com. Para pedir una mesa, usa el formulario de la página de Vendedores y te respondemos por correo. Para las novedades del show, síguenos en Instagram, únete a nuestro Discord o encuéntranos en nuestro grupo de Facebook." },
 
   "img.flyerOf": { "en": "{name} flyer", "es": "Flyer de {name}" },
-  "img.postImage": { "en": "{name}", "es": "{name}" },
 
   "img.altEs": { "en": "{text}", "es": "{text}" },
 
@@ -222,7 +225,6 @@
   "sponsorForm.doneTitle": { "en": "Thanks!", "es": "¡Gracias!" },
   "sponsorForm.manualTitle": { "en": "One more step: send it to us", "es": "Un paso más: envíanoslo" },
   "sponsorForm.copyIntro": { "en": "We couldn't send your inquiry automatically. Tap the button to email it to us with your details already filled in, or copy it below.", "es": "No pudimos enviar tu solicitud automáticamente. Toca el botón para enviárnosla por correo con tus datos ya escritos, o cópiala abajo." },
-  "sponsorForm.needContact": { "en": "Please add your name, business, a valid email and the package you're interested in.", "es": "Agrega tu nombre, tu negocio, un correo válido y el paquete que te interesa." },
 
   "notFound.title": { "en": "Page not found", "es": "Página no encontrada" },
   "notFound.text": { "en": "Sorry, that page doesn't exist.", "es": "Lo sentimos, esa página no existe." },

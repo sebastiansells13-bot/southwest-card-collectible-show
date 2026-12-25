@@ -101,6 +101,10 @@ it yet.
   the flyer. When tables sell out, turn off "Taking Vendor Requests" and set the closed banner to "Tables are SOLD OUT".
 - **Images**: use the upload button. Your Instagram flyers work great as-is. Keep files
   under ~1MB — the site compresses them further when it publishes.
+- **Flyers and maps with names on them** (vendors, sponsors, rules): type the names and
+  details in the post too. Blind visitors, and anyone who can't read small print in a
+  picture, only get what's in the text. Use **Image Description** to say what the image
+  is, like "Mini TCG Show vendor map; the vendors are listed below".
 
 ## 6. Getting help
 

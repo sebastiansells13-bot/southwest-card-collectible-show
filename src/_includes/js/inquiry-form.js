@@ -7,23 +7,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.querySelectorAll("[data-inquiry-form]").forEach((form) => {
     const done = form.nextElementSibling;
-    const err = form.querySelector("[data-form-error]");
     const submit = form.querySelector('[type="submit"]');
-    let errKey = null;
-
-    function showError(key) {
-      errKey = key;
-      err.textContent = key ? t(key) : "";
-      err.hidden = !key;
-    }
-    window.addEventListener("lang:changed", () => { if (errKey) showError(errKey); });
-    // Mark the fields the error is about; cleared as soon as they're edited.
-    if (!err.id) err.id = `${form.id || "inquiry"}-error`;
-    const clearInvalid = (f) => { f.removeAttribute("aria-invalid"); f.removeAttribute("aria-describedby"); };
-    form.querySelectorAll("[required]").forEach((f) => {
-      f.addEventListener("input", () => clearInvalid(f));
-      f.addEventListener("change", () => clearInvalid(f));
-    });
+    const errors = window.fieldErrors(form);
 
     // The summary goes to the organizers, so it stays in English.
     function summary(data) {
@@ -58,19 +43,18 @@ document.addEventListener("DOMContentLoaded", () => {
       const area = done.querySelector("[data-form-summary]");
       try { await navigator.clipboard.writeText(area.value); } catch { area.select(); document.execCommand("copy"); }
       e.target.textContent = t("done.copied");
+      done.querySelector("[data-copy-status]").textContent = t("done.copied");
     });
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const missing = [...form.querySelectorAll("[required]")].filter((f) => !f.value.trim() || !f.checkValidity());
-      form.querySelectorAll("[aria-invalid]").forEach(clearInvalid);
+      errors.clearAll();
       if (missing.length) {
-        showError("sponsorForm.needContact");
-        missing.forEach((f) => { f.setAttribute("aria-invalid", "true"); f.setAttribute("aria-describedby", err.id); });
+        missing.forEach((f) => errors.show(f, `form.err.${f.name}`));
         missing[0].focus();
         return;
       }
-      showError(null);
       form.elements.language.value = window.i18nLang ? window.i18nLang() : "en";
       const data = new FormData(form);
       if (!form.dataset.endpoint) return finish(false, data);

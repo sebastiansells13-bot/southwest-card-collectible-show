@@ -161,6 +161,11 @@
         radial-gradient(ellipse 60% 40% at 50% 38%, rgba($color-accent, 0.1), transparent 70%),
         $hero-gradient;
     }
+
+    // Keeps the line above the logo clear of the curved corners on phones
+    @media (max-width: 29.99rem) {
+      .kicker { padding-inline: 2.25rem; }
+    }
   }
 
   &--flyer img,
@@ -259,6 +264,11 @@
     &:focus-visible {
       outline-offset: -3px;
     }
+
+    // The pink ring disappears on the pink pressed button
+    &[aria-pressed="true"]:focus-visible {
+      outline-color: $color-on-accent;
+    }
   }
 }
 
@@ -336,6 +346,12 @@
     background: $color-bg;
     border-bottom: 2px solid $color-accent;
     padding: 1rem $gutter 1.5rem;
+    // The header is sticky, so a menu taller than the screen (landscape
+    // phones, browser zoom) has to scroll on its own.
+    max-height: calc(100vh - 4.25rem);
+    max-height: calc(100dvh - 4.25rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   .nav-open .site-header nav {
@@ -393,8 +409,11 @@
     font-size: clamp(1.4rem, 5.5vw, 2.3rem);
     margin-top: 0.6rem !important;
 
-    // A two-day range wraps between the days, not inside one
-    time { white-space: nowrap; }
+    // A two-day range wraps between the days, not inside one. Phones let it
+    // wrap anywhere so long Spanish dates aren't cut off by the arch.
+    @media (min-width: 30rem) {
+      time { white-space: nowrap; }
+    }
   }
 
   &__time > span {
@@ -1270,6 +1289,22 @@
   margin: 0 0 1rem;
 }
 
+.floor-words {
+  max-width: 48rem;
+  margin: 0 auto 1rem;
+
+  summary {
+    cursor: pointer;
+    text-align: center;
+    font-weight: 600;
+    padding: 0.35rem 0;
+  }
+
+  li {
+    margin-bottom: 0.4rem;
+  }
+}
+
 .floor-skip {
   text-align: center;
   margin: 0 0 0.75rem;
@@ -1387,6 +1422,15 @@
   &__error {
     color: $color-error;
     font-weight: 600;
+    font-size: 0.95rem;
+    margin: 0.35rem 0 0;
+  }
+
+  // Room for the sticky header, the label and the error message when a failed
+  // submit moves focus to a field.
+  input,
+  select {
+    scroll-margin: 8rem 0 4rem;
   }
 }
 
@@ -1610,6 +1654,12 @@
   gap: 1rem;
   margin-bottom: 1.5rem;
 
+  label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+  }
+
   input[type="search"] {
     font: inherit;
     color: $color-text;
@@ -1721,8 +1771,16 @@
   color: $color-muted;
 }
 
-.booking-form [aria-invalid="true"] {
+.booking-form input[aria-invalid="true"],
+.booking-form select[aria-invalid="true"] {
   border-color: $color-taken;
+  box-shadow: 0 0 0 1px $color-taken;
+}
+
+.booking-form ::placeholder,
+.directory-tools ::placeholder {
+  color: $color-muted;
+  opacity: 1;
 }
 
 .page-notice {

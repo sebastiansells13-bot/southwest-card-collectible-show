@@ -32,7 +32,7 @@ document.addEventListener("DOMContentLoaded", () => {
     input.value = picked.join(", ");
     if (picked.length) say(picked.length > 1 ? "picker.selectedN" : "picker.selected1", { count: picked.length });
     else say(null);
-    if (picked.length) clearInvalid(input);
+    if (picked.length) errors.clear(input);
   }
 
   buttons.forEach((b, n) => {
@@ -94,42 +94,27 @@ document.addEventListener("DOMContentLoaded", () => {
     const area = document.getElementById("done-summary");
     try { await navigator.clipboard.writeText(area.value); } catch { area.select(); document.execCommand("copy"); }
     e.target.textContent = t("done.copied");
+    document.getElementById("copy-status").textContent = t("done.copied");
   });
 
-  const err = document.getElementById("form-error");
-  let errKey = null;
-  function showError(key) {
-    errKey = key;
-    err.textContent = key ? t(key, { max }) : "";
-    err.hidden = !key;
-  }
-  // Mark the fields the error message is about (cleared as soon as they're edited).
-  function clearInvalid(f) {
-    f.removeAttribute("aria-invalid");
-    f.removeAttribute("aria-describedby");
-  }
-  function markInvalid(fields) {
-    form.querySelectorAll("[aria-invalid]").forEach(clearInvalid);
-    fields.forEach((f) => {
-      f.setAttribute("aria-invalid", "true");
-      f.setAttribute("aria-describedby", "form-error");
-    });
-  }
-  form.querySelectorAll("[required]").forEach((f) => f.addEventListener("input", () => clearInvalid(f)));
+  const errors = window.fieldErrors(form);
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     input.dispatchEvent(new Event("change"));
     const missing = [...form.querySelectorAll("[required]")].filter((f) => !f.value.trim() || !f.checkValidity());
     if (!picked.length || tooMany || missing.length) {
-      showError(tooMany ? "picker.tooMany" : !picked.length ? "picker.pickOne" : "form.needContact");
       const bad = !picked.length || tooMany ? [input, ...missing.filter((f) => f !== input)] : missing;
-      markInvalid(bad);
+      errors.clearAll();
+      bad.forEach((f) => {
+        if (f !== input) errors.show(f, `form.err.${f.name}`);
+        else errors.show(f, tooMany ? "picker.tooMany" : "picker.pickOne", { max });
+      });
+      if (bad[0] === input) say(null); // the field's own message covers it
       bad[0].focus();
       return;
     }
-    markInvalid([]);
-    showError(null);
+    errors.clearAll();
     form.elements.language.value = window.i18nLang ? window.i18nLang() : "en";
     const data = new FormData(form);
     data.set("tables", picked.join(", "));
@@ -154,7 +139,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   window.addEventListener("lang:changed", () => {
     if (note) say(note[0], note[1]);
-    if (errKey) showError(errKey);
     document.querySelectorAll("[data-done-tables]").forEach((el) => { if (el.textContent) el.textContent = tablesText(); });
   });
 });

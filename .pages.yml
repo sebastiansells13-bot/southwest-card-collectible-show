@@ -309,6 +309,13 @@ content:
         description: Shown in the news grid and at the top of the post.
         options:
           path: posts
+      - name: imageAlt
+        label: Image Description
+        type: string
+        description: Says what the image is, for people who can't see it. Names and details on a flyer or map belong in the body too. Blank uses the title.
+      - name: imageAltEs
+        label: Image Description (Spanish)
+        type: string
       - name: body
         label: Body
         type: rich-text
@@ -445,6 +452,8 @@ content:
               - { name: titleEs, label: Title (Spanish), type: string }
               - { name: text, label: Text, type: text }
               - { name: textEs, label: Text (Spanish), type: text }
+      - { name: mapAlt, label: Map Description for Screen Readers, type: string }
+      - { name: mapAltEs, label: Map Description for Screen Readers (Spanish), type: string }
       - { name: mapCaption, label: Map Caption, type: string }
       - { name: mapCaptionEs, label: Map Caption (Spanish), type: string }
       - name: faqs

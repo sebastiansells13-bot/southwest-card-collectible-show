@@ -216,6 +216,48 @@
           "logo": ""
         },
         {
+          "name": "The House That Rips",
+          "tier": "Sponsor",
+          "link": "",
+          "logo": ""
+        },
+        {
+          "name": "Southwest Card Collecting",
+          "tier": "Sponsor",
+          "link": "",
+          "logo": ""
+        },
+        {
+          "name": "915 Cards",
+          "tier": "Sponsor",
+          "link": "",
+          "logo": ""
+        },
+        {
+          "name": "Helados Estrella",
+          "tier": "Sponsor",
+          "link": "",
+          "logo": ""
+        },
+        {
+          "name": "The Card Playground",
+          "tier": "Sponsor",
+          "link": "",
+          "logo": ""
+        },
+        {
+          "name": "Mesilla Valley Sportz Cardz",
+          "tier": "Sponsor",
+          "link": "",
+          "logo": ""
+        },
+        {
+          "name": "LV Collectibles",
+          "tier": "Sponsor",
+          "link": "",
+          "logo": ""
+        },
+        {
           "name": "Cross Town Cards",
           "tier": "Giveaway Sponsor",
           "link": "",
@@ -232,23 +274,53 @@
           "tier": "Giveaway Sponsor",
           "link": "",
           "logo": ""
+        },
+        {
+          "name": "Packs & PRs",
+          "tier": "Giveaway Sponsor",
+          "link": "",
+          "logo": ""
+        },
+        {
+          "name": "Violet City Market",
+          "tier": "Giveaway Sponsor",
+          "link": "",
+          "logo": ""
+        },
+        {
+          "name": "Gravity Guard",
+          "tier": "Giveaway Sponsor",
+          "link": "",
+          "logo": ""
+        },
+        {
+          "name": "Zia Pulls",
+          "tier": "Giveaway Sponsor",
+          "link": "",
+          "logo": ""
+        },
+        {
+          "name": "Back to the Past",
+          "tier": "Giveaway Sponsor",
+          "link": "",
+          "logo": ""
         }
       ],
       "flyers": [
         {
           "image": "/img/posts/sponsors.jpg",
-          "alt": "Sponsors flyer for the October 24 show",
-          "altEs": "Flyer de patrocinadores del show del 24 de octubre"
+          "alt": "Sponsors flyer for the October 24 show; the names are listed above",
+          "altEs": "Flyer de patrocinadores del show del 24 de octubre; los nombres están en la lista de arriba"
         },
         {
           "image": "/img/posts/giveaway-sponsors.jpg",
-          "alt": "Giveaway sponsors flyer",
-          "altEs": "Flyer de patrocinadores de regalos"
+          "alt": "Giveaway sponsors flyer; the names are listed above",
+          "altEs": "Flyer de patrocinadores de regalos; los nombres están en la lista de arriba"
         },
         {
           "image": "/img/posts/more-giveaways.jpg",
-          "alt": "More giveaway sponsors flyer",
-          "altEs": "Más patrocinadores de regalos"
+          "alt": "More giveaway sponsors flyer; the names are listed above",
+          "altEs": "Más patrocinadores de regalos; los nombres están en la lista de arriba"
         }
       ]
     }
