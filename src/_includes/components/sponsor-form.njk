@@ -10,24 +10,35 @@
   <input type="hidden" name="_template" value="table">
   <input type="hidden" name="language" value="en">
   <div class="booking-form__grid">
-    <label><span><span data-i18n="form.name">Your name</span> <small class="req" data-i18n="form.required">(required)</small></span><input name="name" type="text" autocomplete="name" maxlength="100" required></label>
-    <label><span><span data-i18n="form.business">Business / shop name</span> <small class="req" data-i18n="form.required">(required)</small></span><input name="business" type="text" autocomplete="organization" maxlength="120" required></label>
-    <label><span><span data-i18n="form.email">Email</span> <small class="req" data-i18n="form.required">(required)</small></span><input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+    <div class="booking-form__field">
+      <label><span><span data-i18n="form.name">Your name</span> <small class="req" data-i18n="form.required">(required)</small></span><input name="name" type="text" autocomplete="name" maxlength="100" required></label>
+      <p class="booking-form__error" id="sponsor-name-error" data-error-for="name" hidden></p>
+    </div>
+    <div class="booking-form__field">
+      <label><span><span data-i18n="form.business">Business / shop name</span> <small class="req" data-i18n="form.required">(required)</small></span><input name="business" type="text" autocomplete="organization" maxlength="120" required></label>
+      <p class="booking-form__error" id="sponsor-business-error" data-error-for="business" hidden></p>
+    </div>
+    <div class="booking-form__field">
+      <label><span><span data-i18n="form.email">Email</span> <small class="req" data-i18n="form.required">(required)</small></span><input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+      <p class="booking-form__error" id="sponsor-email-error" data-error-for="email" hidden></p>
+    </div>
     <label><span data-i18n="form.phone">Phone</span><input name="phone" type="tel" autocomplete="tel" maxlength="30"></label>
-    <label class="booking-form__wide"><span><span data-i18n="sponsorForm.package">Package you're interested in</span> <small class="req" data-i18n="form.required">(required)</small></span>
-      <select name="package" required>
-        <option value="" data-i18n="sponsorForm.choose">Choose one…</option>
-        {% for tier in pk.tiers %}<option value="{{ tier.name }}">{{ tier.name }}{% if tier.nameEs %} / {{ tier.nameEs }}{% endif %}</option>{% endfor %}
-        <option value="Not sure yet" data-i18n="sponsorForm.notSure">Not sure yet</option>
-      </select>
-    </label>
+    <div class="booking-form__field booking-form__wide">
+      <label><span><span data-i18n="sponsorForm.package">Package you're interested in</span> <small class="req" data-i18n="form.required">(required)</small></span>
+        <select name="package" required>
+          <option value="" data-i18n="sponsorForm.choose">Choose one…</option>
+          {% for tier in pk.tiers %}<option value="{{ tier.name }}">{{ tier.name }}{% if tier.nameEs %} / {{ tier.nameEs }}{% endif %}</option>{% endfor %}
+          <option value="Not sure yet" data-i18n="sponsorForm.notSure">Not sure yet</option>
+        </select>
+      </label>
+      <p class="booking-form__error" id="sponsor-package-error" data-error-for="package" hidden></p>
+    </div>
     <label class="booking-form__wide"><span><span data-i18n="sponsorForm.link">Link for your Sponsors page listing</span> <small data-i18n="form.directoryLinkHint">(website, Instagram or online shop — optional)</small></span><input name="sponsor_link" type="text" inputmode="url" autocomplete="url" maxlength="300" placeholder="https://" data-i18n-placeholder="form.linkPlaceholder"></label>
   </div>
   <label class="booking-form__notes"><span><span data-i18n="form.notes">Anything else?</span> <small data-i18n="sponsorForm.notesHint">(giveaway ideas, which show, questions)</small></span><textarea name="notes" rows="3" maxlength="1000"></textarea></label>
   <input type="text" name="_honey" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
   <p class="booking-form__fine" data-i18n="sponsorForm.logoNote">We'll ask for your logo by email once we've talked.</p>
   <p class="booking-form__fine" data-i18n="sponsorForm.privacy{{ 'Sent' if endpoint else 'Local' }}">{% if endpoint %}We only use these details to talk with you about sponsoring. They're emailed to the show organizers through our form service and never sold or shared.{% else %}Nothing is sent from this page: you'll copy your inquiry and send it to us yourself. We only use your details to talk with you about sponsoring.{% endif %}</p>
-  <p class="booking-form__error" data-form-error role="alert" hidden></p>
   <button class="btn" type="submit" data-i18n="sponsorForm.submit">Send sponsor inquiry</button>
 </form>
 <div class="booking-done" data-form-done hidden tabindex="-1">
@@ -43,6 +54,8 @@
       <!--email_off--><a class="btn" data-form-email href="mailto:{{ business.email }}?subject={{ 'Sponsor inquiry' | urlencode }}" data-email="{{ business.email }}" data-i18n="done.openEmail">Email tables@swccshows.com</a><!--/email_off-->
       <button class="btn btn--ghost" type="button" data-form-copy data-i18n="done.copy">Copy request</button>
     </p>
+    <p class="sr-only" data-copy-status role="status"></p>
   </div>
 </div>
+<script src="/js/field-errors.js" defer></script>
 <script src="/js/inquiry-form.js" defer></script>

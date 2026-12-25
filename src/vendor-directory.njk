@@ -18,8 +18,10 @@ permalink: /vendors/directory/
 </section>
 <section class="wrapper section">
   <div class="directory-tools">
-    <label class="sr-only" for="directory-search" data-i18n="directory.searchLabel">Search vendors</label>
-    <input id="directory-search" type="search" placeholder="Search vendors" data-i18n-placeholder="directory.searchLabel" autocomplete="off">
+    <div>
+      <label for="directory-search" data-i18n="directory.searchLabel">Search vendors</label>
+      <input id="directory-search" type="search" autocomplete="off">
+    </div>
     <div class="directory-filters" role="group" aria-label="Filter by specialty" data-i18n-attr="aria-label:directory.filterLabel">
       <button type="button" class="chip is-active" data-filter="" aria-pressed="true" data-i18n="directory.all">All</button>
       {% for c in booking.categories %}

@@ -101,6 +101,14 @@ the site diverges from the template.
   and `_template=table` formats the email. With no endpoint it falls back to a
   prefilled email or a copyable summary. Spots are confirmed by the organizer, never auto-reserved —
   there's no backend.
+- **Accessibility** (WCAG 2.2 AA; audited December 2026):
+  - Each checked form field has its own `data-error-for` message, filled by
+    `js/field-errors.js` from `form.err.<field name>` in `i18n.json`. A new required
+    field needs both.
+  - `zones` in `floorLayout.js` describes the table layout in words above the map;
+    update it whenever the floor plan changes, along with `vendors.mapAlt`.
+  - Posts take `imageAlt`/`imageAltEs` (blank uses the title). Names and details that
+    are only on a flyer or map go in the post's text, in both languages.
 - **Spanish toggle**: same contract as julia-ketsaa-remax. `src/_includes/js/i18n.js`
   + `i18n-runtime.js` (passthrough-copied to `/js/`) swap `data-i18n` keys from
   `src/_data/i18n.json` (inlined as `#i18n-data`), plus `data-i18n-attr`,

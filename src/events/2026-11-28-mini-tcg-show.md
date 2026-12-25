@@ -17,8 +17,8 @@ promos:
     alt: "Mini TCG Show giveaway raffles flyer"
     altEs: "Flyer de las rifas de regalos del Mini Show de TCG"
   - image: /img/posts/mini-tcg-vendor-map.jpg
-    alt: "Official Mini TCG Show vendor map"
-    altEs: "Mapa oficial de vendedores del Mini Show de TCG"
+    alt: "Mini TCG Show vendor map; the vendor list is linked on this page"
+    altEs: "Mapa de vendedores del Mini Show de TCG; esta página enlaza la lista de vendedores"
 highlights:
   - 26 tables of Pokémon, One Piece, Dragon Ball, Magic, Lorcana, Naruto, Riftbound & more
   - $2 entry — kids 12 & under free
@@ -38,6 +38,7 @@ bodyEs: |
   <p>🍖 La comida corre por cuenta de <strong>Mad Street BBQ</strong> — ven con hambre.</p>
   <p>Patrocinadores de regalos: Casual Collectibles, Violet City Market, Packs &amp; PRs, Kosmek TCG y Geek Shack.</p>
   <p>Presentado por Pink Flamingo Collectables, Zenkai Rips TCG, Violet City Market, Mintys TCG, Casual Collectibles, Geek Shack y Jays Collectibles.</p>
+  <p><a href="/news/mini-tcg-vendor-map/">Mira la lista de vendedores y dónde estuvo cada uno</a>.</p>
 ---
 Our first-ever Mini TCG Show! Come buy, sell, trade and collect with 26 tables filled with Pokémon, One Piece, Dragon Ball, Magic, Lorcana, Naruto and everything else TCG — the perfect way to walk off all that turkey. 🦃
 
@@ -46,3 +47,5 @@ Our first-ever Mini TCG Show! Come buy, sell, trade and collect with 26 tables f
 Giveaway sponsors: Casual Collectibles, Violet City Market, Packs & PRs, Kosmek TCG and Geek Shack.
 
 Powered by Pink Flamingo Collectables, Zenkai Rips TCG, Violet City Market, Mintys TCG, Casual Collectibles, Geek Shack and Jays Collectibles.
+
+[See the full vendor list and where everyone set up](/news/mini-tcg-vendor-map/).
