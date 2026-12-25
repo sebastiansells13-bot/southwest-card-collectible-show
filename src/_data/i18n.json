@@ -144,6 +144,7 @@
   "done.copied": { "en": "Copied!", "es": "¡Copiado!" },
   "done.openEmail": { "en": "Email tables@swccshows.com", "es": "Escribir a tables@swccshows.com" },
 
+  "link.newTab": { "en": "(opens in a new tab)", "es": "(se abre en una pestaña nueva)" },
   "sponsors.soon": { "en": "Sponsors for this show are being lined up now. Want your shop on this list?", "es": "Estamos reuniendo a los patrocinadores de este show. ¿Quieres que tu negocio aparezca aquí?" },
   "sponsors.ctaTitle": { "en": "Want to sponsor a show?", "es": "¿Quieres patrocinar un show?" },
   "sponsors.ctaText": { "en": "155 tables and free entry. More than 20 local shops sponsored our October show. Put your shop in front of the crowd — and help fund the giveaways.", "es": "155 mesas y entrada gratis. Más de 20 negocios locales patrocinaron nuestro show de octubre. Pon tu negocio frente al público — y ayuda a financiar los regalos." },
@@ -162,10 +163,10 @@
   "img.altEs": { "en": "{text}", "es": "{text}" },
 
   "cal.label": { "en": "Add to calendar", "es": "Agregar al calendario" },
-  "cal.google": { "en": "Google", "es": "Google" },
+  "cal.google": { "en": "Google Calendar", "es": "Google Calendar" },
   "cal.apple": { "en": "Apple / Outlook", "es": "Apple / Outlook" },
-  "countdown.days": { "en": "Doors open in {days}d {hours}h", "es": "Abrimos en {days} d {hours} h" },
-  "countdown.hours": { "en": "Doors open in {hours}h {mins}m", "es": "Abrimos en {hours} h {mins} min" },
+  "countdown.days": { "en": "Doors open in {days}, {hours}", "es": "Abrimos en {days} y {hours}" },
+  "countdown.hours": { "en": "Doors open in {hours}, {mins}", "es": "Abrimos en {hours} y {mins}" },
   "countdown.open": { "en": "Doors are open now!", "es": "¡Ya estamos abiertos!" },
   "date.rangeSep": { "en": " – ", "es": " y " },
 
@@ -176,6 +177,7 @@
   "gallery.credit": { "en": "Photos by", "es": "Fotos de" },
   "gallery.prev": { "en": "Previous photo", "es": "Foto anterior" },
   "gallery.next": { "en": "Next photo", "es": "Foto siguiente" },
+  "gallery.full": { "en": "Open full size", "es": "Abrir en tamaño completo" },
   "gallery.close": { "en": "Close", "es": "Cerrar" },
   "gallery.viewer": { "en": "Photo viewer", "es": "Visor de fotos" },
 
@@ -193,6 +195,8 @@
   "directory.filterLabel": { "en": "Filter by specialty", "es": "Filtrar por especialidad" },
   "directory.all": { "en": "All", "es": "Todos" },
   "directory.website": { "en": "Website", "es": "Sitio web" },
+  "directory.instagramOf": { "en": "{name} on Instagram", "es": "{name} en Instagram" },
+  "directory.websiteOf": { "en": "{name} website", "es": "Sitio web de {name}" },
   "directory.none": { "en": "No vendors match that search.", "es": "Ningún vendedor coincide con esa búsqueda." },
   "directory.shown1": { "en": "1 vendor shown", "es": "1 vendedor mostrado" },
   "directory.shownN": { "en": "{count} vendors shown", "es": "{count} vendedores mostrados" },

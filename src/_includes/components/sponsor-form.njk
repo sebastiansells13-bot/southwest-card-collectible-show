@@ -27,7 +27,7 @@
       <label><span><span data-i18n="sponsorForm.package">Package you're interested in</span> <small class="req" data-i18n="form.required">(required)</small></span>
         <select name="package" required>
           <option value="" data-i18n="sponsorForm.choose">Choose one…</option>
-          {% for tier in pk.tiers %}<option value="{{ tier.name }}">{{ tier.name }}{% if tier.nameEs %} / {{ tier.nameEs }}{% endif %}</option>{% endfor %}
+          {% for tier in pk.tiers %}<option value="{{ tier.name }}"{% if tier.nameEs %} data-i18n="img.altEs" data-i18n-vars="{{ { text: tier.nameEs } | dump }}"{% endif %}>{{ tier.name }}</option>{% endfor %}
           <option value="Not sure yet" data-i18n="sponsorForm.notSure">Not sure yet</option>
         </select>
       </label>

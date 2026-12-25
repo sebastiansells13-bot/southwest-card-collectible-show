@@ -10,13 +10,13 @@
 <div class="cal-buttons" role="group" aria-label="Add to calendar" data-i18n-attr="aria-label:cal.label">
   <span class="cal-buttons__label" data-i18n="cal.label">Add to calendar</span>
   {%- if times.allDay %}
-  <a class="btn btn--small btn--ghost" href="{{ gcalBase }}&dates={{ times.start | icsDate }}/{{ times.end | icsEndDate }}" rel="noopener" data-i18n="cal.google">Google</a>
+  <a class="btn btn--small btn--ghost" href="{{ gcalBase }}&dates={{ times.start | icsDate }}/{{ times.end | icsEndDate }}" rel="noopener" data-i18n="cal.google">Google Calendar</a>
   {%- elif times.days.length > 1 %}
   {%- for day in times.days %}
-  <a class="btn btn--small btn--ghost" href="{{ gcalBase }}&dates={{ day.start | utcStamp }}/{{ day.end | utcStamp }}" rel="noopener">Google · <time datetime="{{ day.date }}" data-i18n-date="weekdayShort">{{ day.date | weekdayShort }}</time></a>
+  <a class="btn btn--small btn--ghost" href="{{ gcalBase }}&dates={{ day.start | utcStamp }}/{{ day.end | utcStamp }}" rel="noopener">Google Calendar · <time aria-hidden="true" datetime="{{ day.date }}" data-i18n-date="weekdayShort">{{ day.date | weekdayShort }}</time><time class="sr-only" datetime="{{ day.date }}" data-i18n-date="weekday">{{ day.date | weekdayLong }}</time></a>
   {%- endfor %}
   {%- else %}
-  <a class="btn btn--small btn--ghost" href="{{ gcalBase }}&dates={{ times.start | utcStamp }}/{{ times.end | utcStamp }}" rel="noopener" data-i18n="cal.google">Google</a>
+  <a class="btn btn--small btn--ghost" href="{{ gcalBase }}&dates={{ times.start | utcStamp }}/{{ times.end | utcStamp }}" rel="noopener" data-i18n="cal.google">Google Calendar</a>
   {%- endif %}
   <a class="btn btn--small btn--ghost" href="/shows/{{ ev.date | htmlDateString }}-{{ ev.fileSlug }}.ics" download data-i18n="cal.apple">Apple / Outlook</a>
 </div>

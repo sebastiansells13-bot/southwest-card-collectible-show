@@ -75,6 +75,10 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter("weekdayShort", (date) =>
     (date instanceof Date ? DateTime.fromJSDate(date, { zone: "utc" }) : DateTime.fromISO(String(date))).toFormat("ccc")
   );
+  // "Saturday": the same label in full, for screen readers.
+  eleventyConfig.addFilter("weekdayLong", (date) =>
+    (date instanceof Date ? DateTime.fromJSDate(date, { zone: "utc" }) : DateTime.fromISO(String(date))).toFormat("cccc")
+  );
   eleventyConfig.addFilter("yearNum", (dateObj) =>
     DateTime.fromJSDate(dateObj, { zone: "utc" }).year
   );
