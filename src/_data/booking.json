@@ -482,6 +482,30 @@
       "status": "Taken",
       "vendor": "Big dogpkm ",
       "category": "Pokémon"
+    },
+    {
+      "number": 45,
+      "status": "Taken",
+      "vendor": "Jesus B",
+      "category": "Other TCG"
+    },
+    {
+      "number": 46,
+      "status": "Taken",
+      "vendor": "Jesus B",
+      "category": "Other TCG"
+    },
+    {
+      "number": 47,
+      "status": "Taken",
+      "vendor": "Jesus B",
+      "category": "Other TCG"
+    },
+    {
+      "number": 65,
+      "status": "Taken",
+      "vendor": "Samuel B",
+      "category": "Other TCG"
     }
   ],
   "categories": [
