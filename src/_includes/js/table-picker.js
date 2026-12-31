@@ -1,6 +1,8 @@
 // Floor-map table picker on /vendors/ (markup: components/table-picker.njk).
-// Vendors tap open tables or type numbers, then send a request. Nothing is
-// reserved here — the organizer confirms and marks tables in the CMS.
+// Vendors tap open tables or type numbers, then send a request. The
+// organizer confirms it and marks tables in the CMS. With a show desk connected
+// (data-desk, see worker/README.md) a request also holds its tables, so two
+// vendors can't ask for the same one; without it, nothing is reserved here.
 // Runs after DOMContentLoaded so i18n-runtime.js (window.t) is loaded even
 // though this script tag comes first in the page.
 document.addEventListener("DOMContentLoaded", () => {
@@ -46,6 +48,77 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  // --- Show desk: tables other vendors have on hold show as "requested". ---
+  const desk = (form.dataset.desk || "").replace(/\/+$/, "");
+  const show = form.dataset.show;
+  let heldUntil = null;
+
+  function markHeld(numbers) {
+    numbers.map(String).filter(isOpen).forEach((n) => {
+      const b = buttons.get(n);
+      b.disabled = true;
+      b.classList.remove("is-open", "is-selected");
+      b.classList.add("is-pending");
+      b.removeAttribute("aria-pressed");
+      // Same markup contract as the server-rendered labels (see i18n.js).
+      b.dataset.i18nVars = JSON.stringify({ n, status: "solicitada", vendor: "" });
+      b.dataset.i18nAttrEn_arialabel = `Table ${n}, requested`;
+      b.setAttribute("aria-label", window.i18nLang() === "es" ? `Mesa ${n}, solicitada` : `Table ${n}, requested`);
+    });
+    const lost = picked.filter((n) => !isOpen(n));
+    if (!lost.length) return;
+    picked = picked.filter(isOpen);
+    render();
+    say("picker.notAvailable", { list: lost.join(", ") });
+  }
+
+  // Returns false only when the desk says no. If it can't be reached, the
+  // request still goes out by email, the way it works without a desk.
+  async function holdTables(data) {
+    let res, body;
+    try {
+      res = await fetch(`${desk}/holds`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ show, tables: picked.map(Number), name: data.get("name"), business: data.get("business"), email: data.get("email") }),
+        signal: AbortSignal.timeout(8000),
+      });
+      body = await res.json();
+    } catch {
+      return true;
+    }
+    if (res.status === 409 && body.error === "tables_held") {
+      markHeld(body.tables);
+      input.focus();
+      return false;
+    }
+    if (res.status === 429) {
+      errors.show(input, "picker.holdLimit", { max: body.max });
+      input.focus();
+      return false;
+    }
+    if (res.ok) {
+      heldUntil = new Date(body.expiresAt);
+      data.set("held_until", heldUntil.toLocaleString("en-US", { timeZone: "America/Denver", dateStyle: "medium", timeStyle: "short" }));
+    }
+    return true;
+  }
+
+  function renderHeld() {
+    const el = document.getElementById("done-held");
+    if (!el || !heldUntil) return;
+    const when = heldUntil.toLocaleString(window.i18nLang() === "es" ? "es-MX" : "en-US", { timeZone: "America/Denver", weekday: "long", month: "long", day: "numeric", hour: "numeric", minute: "2-digit" });
+    el.textContent = t("done.held", { when });
+    el.hidden = false;
+  }
+
+  if (desk) {
+    fetch(`${desk}/holds?show=${encodeURIComponent(show)}`)
+      .then((res) => (res.ok ? res.json() : { tables: [] }))
+      .then((body) => markHeld(body.tables))
+      .catch(() => {}); // the map still works; the hold itself is checked on submit
+  }
+
   let tooMany = false; // typed more open tables than the max allows
   input.addEventListener("change", () => {
     // "07" counts as table 7.
@@ -78,6 +151,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function done(sent, data) {
     form.hidden = true;
+    renderHeld();
     const box = document.getElementById("booking-done");
     box.hidden = false;
     box.querySelectorAll("[data-done-tables]").forEach((el) => (el.textContent = tablesText()));
@@ -118,11 +192,15 @@ document.addEventListener("DOMContentLoaded", () => {
     form.elements.language.value = window.i18nLang ? window.i18nLang() : "en";
     const data = new FormData(form);
     data.set("tables", picked.join(", "));
-    if (!form.dataset.endpoint) return done(false, data);
     // One request per click: block double submits while it's in flight.
     const submit = form.querySelector('[type="submit"]');
     if (submit.disabled) return;
     submit.disabled = true;
+    if (desk && !data.get("_honey") && !(await holdTables(data))) {
+      submit.disabled = false;
+      return;
+    }
+    if (!form.dataset.endpoint) return done(false, data);
     try {
       const res = await fetch(form.dataset.endpoint, { method: "POST", body: data, headers: { Accept: "application/json" } });
       // FormSubmit answers 200 with {"success": "false"} while the inbox
@@ -139,6 +217,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   window.addEventListener("lang:changed", () => {
     if (note) say(note[0], note[1]);
+    renderHeld();
     document.querySelectorAll("[data-done-tables]").forEach((el) => { if (el.textContent) el.textContent = tablesText(); });
   });
 });

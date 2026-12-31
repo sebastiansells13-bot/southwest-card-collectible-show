@@ -69,7 +69,7 @@
   </div>
   <p class="floor-hint" data-i18n="picker.hint">On a phone? Scroll the map sideways, or just type table numbers in the form.</p>
 
-  <form class="booking-form" id="booking-form" method="POST"{% set endpoint = booking.formEndpoint | safeUrl({ httpsOnly: true }) %}{% if endpoint %} action="{{ endpoint }}"{% endif %} data-endpoint="{{ endpoint }}" data-max="{{ booking.maxTables }}" novalidate>
+  <form class="booking-form" id="booking-form" method="POST"{% set endpoint = booking.formEndpoint | safeUrl({ httpsOnly: true }) %}{% if endpoint %} action="{{ endpoint }}"{% endif %} data-endpoint="{{ endpoint }}" data-max="{{ booking.maxTables }}"{% set desk = booking.deskEndpoint | safeUrl({ httpsOnly: true }) %}{% if desk %} data-desk="{{ desk }}" data-show="{{ booking.showDate | slugify }}"{% endif %} novalidate>
     <input type="hidden" name="_subject" value="Table request: {{ booking.showName }}">
     <input type="hidden" name="_template" value="table">
     <input type="hidden" name="show" value="{{ booking.showName }} ({{ booking.showDate }})">
@@ -111,6 +111,7 @@
     <h3 class="glow" data-i18n="done.title">Request ready!</h3>
     <div id="done-sent" hidden>
       <p><span data-i18n="done.thanks">Thanks — we got your request for</span> <b data-done-tables></b>. {{ bilingual(booking.confirmNote, booking.confirmNoteEs) }}</p>
+      {% if desk %}<p id="done-held" hidden></p>{% endif %}
       {% if booking.paymentLink %}
       <p>{% if booking.paymentNote %}{{ bilingual(booking.paymentNote, booking.paymentNoteEs) }}{% else %}<span data-i18n="done.payNote">Lock it in faster by paying your table fee now:</span>{% endif %}</p>
       <p class="actions"><a class="btn" href="{{ booking.paymentLink | safeUrl }}" rel="noopener" data-i18n="done.pay">Pay table fee</a></p>

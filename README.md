@@ -23,5 +23,6 @@ Visit http://localhost:8080/.
 |---|---|
 | `CMS-GUIDE.md` | Plain-language guide for the client editing content in Pages CMS |
 | `AGENTS.md` | Architecture and conventions for developers and AI assistants |
+| `worker/README.md` | Setting up the optional show desk: table holds and giveaway drawings |
 | `CONTRIBUTING.md` | Dev conventions |
 | `.pages.yml` | Pages CMS content model |

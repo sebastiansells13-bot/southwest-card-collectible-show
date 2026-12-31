@@ -1,0 +1,35 @@
+---
+layout: layouts/page.njk
+title: Giveaway Entry
+titleEs: Participa en el sorteo
+description: Enter the current Southwest Card & Collectible Show giveaway. Free, one entry per person.
+permalink: /giveaway/
+noindex: true
+eleventyExcludeFromCollections: true
+# Only built once the show desk (worker/) is connected: see _data/deskPages.js.
+pagination:
+  data: deskPages
+  size: 1
+---
+<section class="page-hero wrapper">
+  <h1 class="glow" data-i18n="giveaway.heading">Enter the giveaway</h1>
+  <p class="lede" id="giveaway-status" role="status" data-i18n="giveaway.loading">Checking for an open giveaway…</p>
+</section>
+<section class="wrapper section">
+  <form class="booking-form" id="giveaway-form" data-endpoint="{{ booking.deskEndpoint | safeUrl({ httpsOnly: true }) }}" novalidate hidden>
+    <div class="booking-form__grid">
+      <div class="booking-form__field">
+        <label><span><span data-i18n="form.name">Your name</span> <small class="req" data-i18n="form.required">(required)</small></span><input name="name" type="text" autocomplete="name" maxlength="100" required></label>
+        <p class="booking-form__error" id="giveaway-name-error" data-error-for="name" hidden></p>
+      </div>
+      <div class="booking-form__field">
+        <label><span><span data-i18n="form.email">Email</span> <small class="req" data-i18n="form.required">(required)</small></span><input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+        <p class="booking-form__error" id="giveaway-email-error" data-error-for="email" hidden></p>
+      </div>
+    </div>
+    <p class="booking-form__fine" data-i18n="giveaway.fine">Free to enter, one entry per email. We only use these details to run the drawing and contact the winners, and delete them 60 days after it.</p>
+    <button class="btn" type="submit" data-i18n="giveaway.submit">Enter</button>
+  </form>
+</section>
+<script src="/js/field-errors.js" defer></script>
+<script src="/js/giveaway.js" defer></script>
