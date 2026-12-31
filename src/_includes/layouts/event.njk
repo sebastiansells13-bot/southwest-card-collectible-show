@@ -40,6 +40,7 @@ layout: layouts/base.njk
     {% set ev = collections.events | getCollectionItem(page) %}
     {% if ev %}{% include "components/calendar-buttons.njk" %}{% endif %}
     {% endif %}
+    {% include "components/share.njk" %}
   </div>
 </div>
 {% if promos and promos.length %}
