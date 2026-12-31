@@ -1,0 +1,5 @@
+{#- Share button for a page's own link and image. Expects title/titleEs from the page. -#}
+<div class="share" data-share hidden data-icons="/js/vendor/share-icons.svg" data-title="{{ title }}"{% if titleEs %} data-title-es="{{ titleEs }}"{% endif %} data-brand="{{ business.shortName or business.name }}" data-background="#0b090a" data-ink="#fcf0d7" data-accent="#fa6599"></div>
+<script src="/js/vendor/share-links-browser.js" defer></script>
+<script src="/js/vendor/share-bar-browser.js" defer></script>
+<script src="/js/share-init.js" defer></script>

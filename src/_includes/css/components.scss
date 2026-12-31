@@ -1901,3 +1901,25 @@
 .nowrap {
   white-space: nowrap;
 }
+
+// Share button on show and news pages. The bar itself is vendored
+// (css/_share-bar.scss); it takes its colours and type from these properties.
+.share {
+  margin-top: 1rem;
+  --share-surface: #{$color-surface};
+  --share-ink: #{$color-text};
+  --share-display: #{$font-heading};
+  --share-weight: 400;
+  --share-case: uppercase;
+  --share-action: #{$color-accent};
+  --share-on-action: #{$color-on-accent};
+
+  > [data-share-open] {
+    padding: 0.5rem 1.1rem;
+    border: 2px solid $color-accent;
+    border-radius: 999px;
+    background: transparent;
+    color: $color-text;
+    font-weight: 700;
+  }
+}

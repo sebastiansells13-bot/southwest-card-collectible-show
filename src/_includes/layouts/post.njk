@@ -10,6 +10,7 @@ layout: layouts/base.njk
     <div>
       <div class="prose"{% if bodyEs %} data-i18n-lang="en"{% endif %}>{{ content | safe }}</div>
       {% if bodyEs %}<div class="prose" data-i18n-lang="es" hidden>{{ bodyEs | safe }}</div>{% endif %}
+      {% include "components/share.njk" %}
     </div>
   </div>
   <p class="actions"><a class="btn btn--ghost" href="/news/" data-i18n="post.allNews">All news</a></p>

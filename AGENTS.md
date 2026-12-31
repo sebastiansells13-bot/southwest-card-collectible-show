@@ -85,6 +85,11 @@ the site diverges from the template.
   no "presenting sponsor" banner any more.
 - **News**: `src/posts/*.md`, served at `/news/<file-slug>/`, shown as an
   Instagram-style grid.
+- **Share button**: `components/share.njk` on show and news pages. The bar in
+  `js/vendor/` and `css/_share-bar.scss` is vendored unmodified (see
+  `js/vendor/NOTICE.md`); `js/share-init.js` mounts it and remounts on a language switch.
+  Its Instagram option draws a Story or Post image in the browser from the page's
+  `og:image`. The bar brings its own English and Spanish labels, so they aren't in `i18n.json`.
 - **Table picker**: `/vendors/#pick-a-table`. Floor geometry is in
   `src/_data/floorLayout.js` (traced from the February 27–28, 2027 show map, 155
   tables, in the map image's own 2000×893 pixel units; the October 2026 layout is in
