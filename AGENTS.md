@@ -104,8 +104,16 @@ the site diverges from the template.
   A response counts as sent only when its JSON says `success: "true"`, since FormSubmit
   returns 200 before the inbox has activated the form. `_honey` is FormSubmit's honeypot
   and `_template=table` formats the email. With no endpoint it falls back to a
-  prefilled email or a copyable summary. Spots are confirmed by the organizer, never auto-reserved —
-  there's no backend.
+  prefilled email or a copyable summary. Spots are confirmed by the organizer, never auto-booked.
+- **Show desk (optional, off by default)**: `worker/` is a separate Cloudflare Worker with
+  D1 that holds requested tables for 48 hours and runs free giveaway drawings. The site
+  uses it only when `booking.deskEndpoint` is set; blank means no requests to it, no
+  `/giveaway/` page and no CSP change. If it can't be reached, table requests still go
+  out by email, so keep that path working on its own. Holds are grouped by a slug of
+  `booking.showDate`, so rewording that date mid-show drops current holds from the map.
+  `MAX_TABLES` and `TABLE_COUNT` in `worker/wrangler.toml` must match `booking.maxTables`
+  and the floor plan. It isn't deployed by CI; setup is in `worker/README.md`, tests are
+  `npm run test:worker`.
 - **Accessibility** (WCAG 2.2 AA; audited December 2026):
   - Each checked form field has its own `data-error-for` message, filled by
     `js/field-errors.js` from `form.err.<field name>` in `i18n.json`. A new required
@@ -217,6 +225,7 @@ the site diverges from the template.
 ## What NOT to do
 
 - Don't commit `dev/` or `docs/` — both are build output
-- Don't add a runtime backend/server — this is a static site by design
+- Don't make the site depend on a backend: it's static by design, and the show desk in
+  `worker/` is an optional extra
 - Don't remove the `assetPaths` content-hashing — it's what makes the CDN cache safe
   to set far-future/immutable

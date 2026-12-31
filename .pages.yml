@@ -120,6 +120,10 @@ content:
         label: Form Endpoint (developer setting)
         type: string
         description: "Where requests are emailed. Currently FormSubmit sending to tables@swccshows.com (https://formsubmit.co/ajax/tables@swccshows.com). If blank, vendors get a copy-and-email summary instead."
+      - name: deskEndpoint
+        label: Show Desk Address (developer setting)
+        type: string
+        description: "Turns on automatic table holds and the giveaway page. Leave blank until the show desk is set up (steps are in worker/README.md)."
       - name: paymentLink
         label: Payment Link
         type: string

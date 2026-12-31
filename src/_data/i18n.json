@@ -103,6 +103,7 @@
   "picker.max": { "en": "You can request up to {max} tables — tap one to remove it first.", "es": "Puedes pedir hasta {max} mesas — toca una para quitarla primero." },
   "picker.tooMany": { "en": "You can request up to {max} tables, so we kept the first {max}. Check your list before you send it.", "es": "Puedes pedir hasta {max} mesas, así que dejamos las primeras {max}. Revisa tu lista antes de enviarla." },
   "picker.notAvailable": { "en": "Not available: {list}. Pick an open table on the map.", "es": "No disponibles: {list}. Elige una mesa disponible en el mapa." },
+  "picker.holdLimit": { "en": "You can have up to {max} tables requested at once. Email us if you need more.", "es": "Puedes tener hasta {max} mesas solicitadas a la vez. Escríbenos si necesitas más." },
   "picker.pickOne": { "en": "Pick at least one open table.", "es": "Elige al menos una mesa disponible." },
 
   "landmark.food-bar": { "en": "Food / Bar", "es": "Comida / Bar" },
@@ -136,6 +137,7 @@
   "done.thanks": { "en": "Thanks — we got your request for", "es": "Gracias — recibimos tu solicitud para" },
   "done.tables1": { "en": "table {list}", "es": "la mesa {list}" },
   "done.tablesN": { "en": "tables {list}", "es": "las mesas {list}" },
+  "done.held": { "en": "No one else can request these tables until {when}, while we look at your request.", "es": "Nadie más puede solicitar estas mesas hasta el {when}, mientras revisamos tu solicitud." },
   "done.payNote": { "en": "Lock it in faster by paying your table fee now:", "es": "Asegura tu lugar más rápido pagando tu mesa ahora:" },
   "done.pay": { "en": "Pay table fee", "es": "Pagar mesa" },
   "done.copyIntro": { "en": "We couldn't send your request automatically. Tap the button to email it to us with your details already filled in, or copy it below.", "es": "No pudimos enviar tu solicitud automáticamente. Toca el botón para enviárnosla por correo con tus datos ya escritos, o cópiala abajo." },
@@ -229,6 +231,16 @@
   "sponsorForm.doneTitle": { "en": "Thanks!", "es": "¡Gracias!" },
   "sponsorForm.manualTitle": { "en": "One more step: send it to us", "es": "Un paso más: envíanoslo" },
   "sponsorForm.copyIntro": { "en": "We couldn't send your inquiry automatically. Tap the button to email it to us with your details already filled in, or copy it below.", "es": "No pudimos enviar tu solicitud automáticamente. Toca el botón para enviárnosla por correo con tus datos ya escritos, o cópiala abajo." },
+
+  "giveaway.heading": { "en": "Enter the giveaway", "es": "Participa en el sorteo" },
+  "giveaway.loading": { "en": "Checking for an open giveaway…", "es": "Buscando un sorteo abierto…" },
+  "giveaway.open": { "en": "{title}", "es": "{title}" },
+  "giveaway.none": { "en": "There's no giveaway open right now. Check back at the next show!", "es": "No hay ningún sorteo abierto en este momento. ¡Vuelve en el próximo show!" },
+  "giveaway.fine": { "en": "Free to enter, one entry per email. We only use these details to run the drawing and contact the winners, and delete them 60 days after it.", "es": "Participar es gratis, una participación por correo. Solo usamos estos datos para hacer el sorteo y contactar a los ganadores, y los borramos 60 días después." },
+  "giveaway.submit": { "en": "Enter", "es": "Participar" },
+  "giveaway.done": { "en": "You're in! Your entry for {title} is counted. Good luck!", "es": "¡Listo! Tu participación en {title} está registrada. ¡Suerte!" },
+  "giveaway.closed": { "en": "Entries for {title} just closed.", "es": "Las participaciones para {title} acaban de cerrar." },
+  "giveaway.error": { "en": "Something went wrong. Please try again in a minute.", "es": "Algo salió mal. Inténtalo de nuevo en un minuto." },
 
   "notFound.title": { "en": "Page not found", "es": "Página no encontrada" },
   "notFound.text": { "en": "Sorry, that page doesn't exist.", "es": "Lo sentimos, esa página no existe." },

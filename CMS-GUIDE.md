@@ -58,6 +58,13 @@ You can update the Southwest Card & Collectible Show website yourself — no cod
     they sell and the link they'd like on their **Vendor Directory** listing; replying
     goes straight to the vendor. Copy that link into the vendor's Instagram or Website
     field under Vendor Directory.
+  - **Show Desk Address** is a developer setting, blank for now. Once it's set, a request
+    holds its tables for 48 hours: they show as striped "Requested" right away and nobody
+    else can ask for them. Confirm or release holds on the show desk page. You still add
+    booked tables to **Reserved Tables**, and still get every request by email.
+- **Giveaways** — with the show desk set up, start a giveaway there and send people to
+  swccshows.com/giveaway/ (a QR code at the door works well). It takes one free entry
+  per email, then draws the winners and a list of alternates at random.
 - **Vendors Page** — the intro, the official show map image and the FAQ.
 - **Vendor Directory** — the shops that set up at your shows, with their specialty,
   Instagram and website. Add new vendors as they book; the page has search and filters.

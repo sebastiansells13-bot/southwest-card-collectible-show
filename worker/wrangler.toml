@@ -1,0 +1,24 @@
+name = "swccs-show-desk"
+main = "src/index.js"
+compatibility_date = "2026-10-27"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGINS = "https://swccshows.com,https://www.swccshows.com"
+# How long a table stays on hold before it opens up again.
+HOLD_HOURS = "48"
+# Keep these two in step with the floor map and "Most Tables Per Vendor" in the CMS.
+TABLE_COUNT = "155"
+MAX_TABLES = "6"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "swccs-show-desk"
+# Replace with the id printed by `wrangler d1 create` (see README.md).
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[triggers]
+crons = ["15 9 * * *"]
+
+# Secret: ADMIN_TOKEN (24+ characters), set with `wrangler secret put ADMIN_TOKEN`.

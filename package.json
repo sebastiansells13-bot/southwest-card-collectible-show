@@ -8,6 +8,7 @@
     "start": "node scripts/start.js",
     "build": "npm run clean && npm run sass && cross-env ELEVENTY_ENV=production eleventy",
     "build:ci": "npm run build && node scripts/optimize-media.mjs",
+    "test:worker": "node --test worker/test/*.test.js",
     "clean": "rimraf dev docs",
     "sass": "sass --style=compressed --no-source-map --quiet-deps src/_includes/css/index.scss src/_includes/css/index.css",
     "watch:eleventy": "cross-env ELEVENTY_ENV=development eleventy --serve",
