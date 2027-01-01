@@ -5,7 +5,7 @@ date: 2026-12-29
 tags: announcement
 image: /img/posts/2027-february-hotel-rate.jpg
 titleEs: Hospédate frente al show con nuestra tarifa de grupo
-descriptionEs: Courtyard by Marriott Las Cruces tiene una tarifa de grupo de $149 por noche para el show del 27 y 28 de febrero. Reserva antes del 12 de febrero de 2027.
+descriptionEs: Courtyard by Marriott Las Cruces tiene una tarifa de grupo de $149 por noche para el show del 27 y 28 de febrero. Reserva a más tardar el 12 de febrero de 2027.
 bodyEs: |
   <p>🏨 <strong>¡Haz un fin de semana completo de esto!</strong> ¿Vienes de fuera de la ciudad al Southwest Card & Collectible Show? Nos asociamos con Courtyard by Marriott para ofrecer una tarifa de hotel con descuento para vendedores y asistentes.</p>
   <p>Hospédate justo enfrente del Las Cruces Convention Center y disfruta un fin de semana entero de comprar, vender, intercambiar y coleccionar.</p>
@@ -15,7 +15,7 @@ bodyEs: |
     <li><strong>Fechas de la tarifa:</strong> del 26 de febrero al 1 de marzo de 2027</li>
     <li><strong>Fechas del show:</strong> 27 y 28 de febrero de 2027</li>
   </ul>
-  <p>🚨 Las reservaciones deben hacerse <strong>antes del 12 de febrero de 2027</strong>. Mándanos un mensaje por Instagram para pedir el enlace de reservación exclusivo.</p>
+  <p>🚨 Las reservaciones deben hacerse <strong>a más tardar el 12 de febrero de 2027</strong>. Mándanos un mensaje por Instagram para pedir el enlace de reservación exclusivo.</p>
   <p>Ya tenemos los detalles de la <a href="/news/trade-night-courtyard/">Trade Night en el Courtyard by Marriott</a> la noche del 27 de febrero. Todos los detalles del <a href="/shows/2027-02-27-winter-show/">show del 27 y 28 de febrero</a> están en su página.</p>
 ---
 🏨 **Make a weekend out of it!** Coming from out of town for the Southwest Card & Collectible Show? We've partnered with Courtyard by Marriott to offer an exclusive discounted hotel rate for vendors and attendees.

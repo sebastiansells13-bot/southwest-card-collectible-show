@@ -5,9 +5,9 @@ date: 2026-12-30
 tags: announcement
 image: /img/posts/2027-february-trade-night.jpg
 imageAlt: "Trade Night at Courtyard by Marriott flyer: Saturday, February 27, 2027, 6:30 to 9:00 PM, 456 E. University next to the convention center, free entry, bar open, exclusive giveaways"
-imageAltEs: "Flyer de la Trade Night en Courtyard by Marriott: sábado 27 de febrero de 2027, de 6:30 a 9:00 PM, 456 E. University junto al centro de convenciones, entrada gratis, bar abierto y sorteos exclusivos"
+imageAltEs: "Flyer de la Trade Night en Courtyard by Marriott: sábado 27 de febrero de 2027, de 6:30 a 9:00 PM, 456 E. University junto al centro de convenciones, entrada gratis, servicio de bar y sorteos exclusivos"
 titleEs: Trade Night en el Courtyard después del show de febrero
-descriptionEs: Trade Night gratis después del show en el patio del Courtyard by Marriott, sábado 27 de feb, de 6:30 a 9 PM. Bar abierto, sorteos exclusivos y tus carpetas.
+descriptionEs: Trade Night gratis después del show en el patio del Courtyard by Marriott, sábado 27 de feb, de 6:30 a 9 PM. Servicio de bar y sorteos exclusivos; trae tus carpetas.
 bodyEs: |
   <p>🤝 <strong>¡El show termina, pero el coleccionismo sigue!</strong> El sábado 27 de febrero, después del show, únete a nuestra <strong>Trade Night</strong> oficial en el acogedor patio del Courtyard by Marriott, justo frente al Las Cruces Convention Center.</p>
   <ul>
