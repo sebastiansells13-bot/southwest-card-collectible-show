@@ -16,7 +16,7 @@ bodyEs: |
     <li><strong>Fechas del show:</strong> 27 y 28 de febrero de 2027</li>
   </ul>
   <p>🚨 Las reservaciones deben hacerse <strong>antes del 12 de febrero de 2027</strong>. Mándanos un mensaje por Instagram para pedir el enlace de reservación exclusivo.</p>
-  <p>Pronto daremos información sobre la Trade Night en el Courtyard by Marriott la noche del 27 de febrero. Todos los detalles del <a href="/shows/2027-02-27-winter-show/">show del 27 y 28 de febrero</a> están en su página.</p>
+  <p>Ya tenemos los detalles de la <a href="/news/trade-night-courtyard/">Trade Night en el Courtyard by Marriott</a> la noche del 27 de febrero. Todos los detalles del <a href="/shows/2027-02-27-winter-show/">show del 27 y 28 de febrero</a> están en su página.</p>
 ---
 🏨 **Make a weekend out of it!** Coming from out of town for the Southwest Card & Collectible Show? We've partnered with Courtyard by Marriott to offer an exclusive discounted hotel rate for vendors and attendees.
 
@@ -29,4 +29,4 @@ Stay directly across the street from the Las Cruces Convention Center and enjoy 
 
 🚨 Reservations must be made **by February 12, 2027**. DM us on Instagram for the exclusive booking link.
 
-Trade Night info is coming soon for Courtyard by Marriott on the night of February 27. Full details for the [February 27–28 show](/shows/2027-02-27-winter-show/) are on its page.
+Trade Night at the Courtyard is set for the night of February 27: see the [Trade Night details](/news/trade-night-courtyard/). Full details for the [February 27–28 show](/shows/2027-02-27-winter-show/) are on its page.
