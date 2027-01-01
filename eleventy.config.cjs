@@ -65,9 +65,15 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter("usDate", (dateObj) =>
     DateTime.fromJSDate(dateObj, { zone: "utc" }).toFormat("LLL d, yyyy")
   );
-  eleventyConfig.addFilter("esDate", (dateObj) =>
-    DateTime.fromJSDate(dateObj, { zone: "utc" }).setLocale("es").toFormat("d LLL yyyy")
-  );
+  // Spanish page titles: "27–28 feb 2027", "27 feb – 1 mar 2027" or "3 abr 2027"
+  eleventyConfig.addFilter("esDateRange", (dateObj, endObj) => {
+    const es = (d) => DateTime.fromJSDate(d, { zone: "utc" }).setLocale("es");
+    const a = es(dateObj);
+    const b = endObj ? es(endObj) : a;
+    if (a.hasSame(b, "day")) return a.toFormat("d LLL yyyy");
+    if (a.hasSame(b, "month")) return `${a.toFormat("d")}–${b.toFormat("d LLL yyyy")}`;
+    return `${a.toFormat(a.hasSame(b, "year") ? "d LLL" : "d LLL yyyy")} – ${b.toFormat("d LLL yyyy")}`;
+  });
   eleventyConfig.addFilter("monthShort", (dateObj) =>
     DateTime.fromJSDate(dateObj, { zone: "utc" }).toFormat("LLL")
   );
@@ -276,6 +282,27 @@ module.exports = function (eleventyConfig) {
   // JSON for an inline <script> data block (JSON-LD, the i18n dictionary);
   // escaping "<" keeps CMS text from ever closing the script tag.
   eleventyConfig.addFilter("jsonld", (obj) => JSON.stringify(obj).replace(/</g, "\\u003c"));
+
+  // .ics files need CRLF line endings and lines of at most 75 bytes (RFC 5545);
+  // longer lines continue on the next one after a space.
+  eleventyConfig.addTransform("ics-lines", function (content) {
+    if (!(this.page.outputPath || "").endsWith(".ics")) return content;
+    const fold = (line) => {
+      const rows = [""];
+      let bytes = 0;
+      for (const ch of line) {
+        const size = Buffer.byteLength(ch);
+        if (bytes + size > 75) {
+          rows.push(" ");
+          bytes = 1;
+        }
+        rows[rows.length - 1] += ch;
+        bytes += size;
+      }
+      return rows.join("\r\n");
+    };
+    return content.trim().split(/\r?\n/).map(fold).join("\r\n") + "\r\n";
+  });
 
   // "2026-10-24T10:00:00-06:00" → "20261024T160000Z", the UTC form .ics files
   // and Google Calendar links expect.

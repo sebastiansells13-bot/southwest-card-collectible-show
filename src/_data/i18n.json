@@ -221,7 +221,7 @@
   "sponsorForm.cta": { "en": "Send a sponsor inquiry", "es": "Envía una solicitud de patrocinio" },
   "sponsorForm.package": { "en": "Package you're interested in", "es": "Paquete que te interesa" },
   "sponsorForm.notSure": { "en": "Not sure yet", "es": "Todavía no sé" },
-  "sponsorForm.choose": { "en": "Choose one…", "es": "Elige una…" },
+  "sponsorForm.choose": { "en": "Choose one…", "es": "Elige uno…" },
   "sponsorForm.link": { "en": "Link for your Sponsors page listing", "es": "Enlace para tu perfil en la página de patrocinadores" },
   "sponsorForm.notesHint": { "en": "(giveaway ideas, which show, questions)", "es": "(ideas de regalos, qué show, preguntas)" },
   "sponsorForm.logoNote": { "en": "We'll ask for your logo by email once we've talked.", "es": "Te pediremos tu logo por correo después de platicar." },
@@ -229,6 +229,7 @@
   "sponsorForm.privacyLocal": { "en": "Nothing is sent from this page: you'll copy your inquiry and send it to us yourself. We only use your details to talk with you about sponsoring.", "es": "Esta página no envía nada: tú copias tu solicitud y nos la mandas. Solo usamos tus datos para platicar contigo sobre el patrocinio." },
   "sponsorForm.submit": { "en": "Send sponsor inquiry", "es": "Enviar solicitud de patrocinio" },
   "sponsorForm.doneTitle": { "en": "Thanks!", "es": "¡Gracias!" },
+  "sponsorForm.doneText": { "en": "We got your inquiry.", "es": "Recibimos tu solicitud." },
   "sponsorForm.manualTitle": { "en": "One more step: send it to us", "es": "Un paso más: envíanoslo" },
   "sponsorForm.copyIntro": { "en": "We couldn't send your inquiry automatically. Tap the button to email it to us with your details already filled in, or copy it below.", "es": "No pudimos enviar tu solicitud automáticamente. Toca el botón para enviárnosla por correo con tus datos ya escritos, o cópiala abajo." },
 

@@ -69,7 +69,9 @@ the site diverges from the template.
   540px thumbnails with sharp (outside `/img` so the dev server finds them).
 - **Calendar + countdown**: `shows-ics.njk` paginates events into
   `/shows/<slug>.ics`; `components/calendar-buttons.njk` adds Google Calendar and .ics
-  links on upcoming shows (`isUpcoming` filter). `js/countdown.js` runs on the home hero.
+  links on upcoming shows (`isUpcoming` filter). The `ics-lines` transform folds the
+  files' long lines and writes CRLF endings. "Get a table" shows only on the next show's
+  page, since the table map covers one show. `js/countdown.js` runs on the home hero.
 - **Other pages**: `/visit/` (`visit.json`), `/vendors/directory/`
   (`vendorDirectory.json`, `js/directory.js` search/filter; specialties reuse
   `booking.categories` for Spanish labels via `toMap`), `/sponsors/packages/`

@@ -44,7 +44,7 @@
 <div class="booking-done" data-form-done hidden tabindex="-1">
   <div data-form-sent hidden>
     <h3 class="glow" data-i18n="sponsorForm.doneTitle">Thanks!</h3>
-    <p>{{ bilingual(pk.contactNote, pk.contactNoteEs) }}</p>
+    <p><span data-i18n="sponsorForm.doneText">We got your inquiry.</span>{% if pk.replyTime %} {{ bilingual(pk.replyTime, pk.replyTimeEs) }}{% endif %}</p>
   </div>
   <div data-form-manual hidden>
     <h3 class="glow" data-i18n="sponsorForm.manualTitle">One more step: send it to us</h3>

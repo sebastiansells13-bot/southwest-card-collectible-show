@@ -8,8 +8,8 @@ layout: layouts/base.njk
   <h1 class="glow">{{ bilingual(title, titleEs) }}</h1>
 </section>
 {% set showUpcoming = (endDate or page.date) | isUpcoming %}
-{% if not showUpcoming %}
 {% set nextShow = collections.events | upcoming | first %}
+{% if not showUpcoming %}
 <div class="wrapper"><p class="page-notice" role="note"><b data-i18n="event.ended">This show has ended.</b> {% if nextShow %}<a href="{{ nextShow.url }}" data-i18n="event.seeNext">See the next show</a>{% else %}<a href="/shows/" data-i18n="event.seeAll">See all shows</a>{% endif %}</p></div>
 {% endif %}
 <div class="wrapper event-detail">
@@ -31,7 +31,8 @@ layout: layouts/base.njk
     <div class="prose"{% if bodyEs %} data-i18n-lang="en"{% endif %}>{{ content | safe }}</div>
     {% if bodyEs %}<div class="prose" data-i18n-lang="es" hidden>{{ bodyEs | safe }}</div>{% endif %}
     <p class="actions">
-      {% if showUpcoming and booking.open %}<a class="btn" href="/vendors/#pick-a-table" data-i18n="event.getTable">Get a table</a>{% endif %}
+      {#- The table map takes requests for the next show only, so later shows don't link to it. #}
+      {% if nextShow and nextShow.url == page.url and booking.open %}<a class="btn" href="/vendors/#pick-a-table" data-i18n="event.getTable">Get a table</a>{% endif %}
       {% if mapLink %}<a class="btn" href="{{ mapLink | safeUrl }}" rel="noopener" data-i18n="event.directions">Get directions</a>{% endif %}
       <a class="btn btn--ghost" href="/visit/" data-i18n="event.planVisit">Plan your visit</a>
       <a class="btn btn--ghost" href="/shows/" data-i18n="event.allShows">All shows</a>
