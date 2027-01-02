@@ -524,6 +524,22 @@
       "status": "Pending",
       "vendor": "Vera vibez ",
       "category": "Sports Cards"
+    },
+    {
+      "number": 38,
+      "status": "Taken",
+      "vendor": "Desertgemz"
+    },
+    {
+      "number": 39,
+      "status": "Taken",
+      "vendor": "Desertgemz"
+    },
+    {
+      "number": 65,
+      "status": "Taken",
+      "vendor": "Stambaugh",
+      "category": "Pokémon"
     }
   ],
   "categories": [
