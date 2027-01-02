@@ -506,6 +506,24 @@
       "status": "Taken",
       "vendor": "Samuel B",
       "category": "Other TCG"
+    },
+    {
+      "number": 132,
+      "status": "Taken",
+      "vendor": "Chase united",
+      "category": "Pokémon"
+    },
+    {
+      "number": 133,
+      "status": "Taken",
+      "vendor": "Chase united",
+      "category": "Pokémon"
+    },
+    {
+      "number": 71,
+      "status": "Pending",
+      "vendor": "Vera vibez ",
+      "category": "Sports Cards"
     }
   ],
   "categories": [
@@ -540,6 +558,5 @@
   ],
   "confirmNote": "We reply by email, usually within 2–4 hours, to confirm your table and payment options. Your table isn't reserved until we confirm it. Once we do, we hold it for 24 hours while we wait for your 50% deposit.",
   "confirmNoteEs": "Te respondemos por correo, normalmente en 2 a 4 horas, para confirmar tu mesa y las opciones de pago. Tu mesa no está apartada hasta que la confirmemos. Cuando lo hagamos, la apartamos por 24 horas mientras esperamos tu depósito del 50%.",
-  "formEndpoint": "https://formsubmit.co/ajax/tables@swccshows.com",
-  "deskEndpoint": ""
+  "formEndpoint": "https://formsubmit.co/ajax/tables@swccshows.com"
 }
